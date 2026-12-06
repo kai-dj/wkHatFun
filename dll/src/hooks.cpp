@@ -39,6 +39,7 @@
 #include "config.h"
 #include "log.h"
 #include "scan.h"
+#include "sync.h"
 
 #include <windows.h>
 #include <cmath>
@@ -67,8 +68,10 @@ static std::map<int, std::string> g_spriteNames;               // sprite id → 
 static std::vector<const SpriteAnchors *> g_anchorsById;       // sprite id → anchors (worm sprites)
 
 static const char *g_loadingFile = nullptr;   // sprite file being loaded (for ProcessSprite)
-constexpr int CUSTOM_ID_BASE = 1000;          // LoadSprite accepts ids 1..1023; wkJellyWorm uses 700+,
-                                              // wkTerrainSync 698/699
+// Sprite ids for our own hats: LoadSprite accepts 1..1023; the game's own end at 619 (3.8.1, logged), wkTerrainSync
+// takes 698/699, wkJellyWorm 700+. 900..1023 = 124 hats per game – enough for 8 teams × 8 worms
+// with a hat each, plus other players' teams. Ids someone else loaded a sprite into are skipped.
+constexpr int CUSTOM_ID_BASE = 900, CUSTOM_ID_LAST = 1023;
 static const char CUSTOM_PREFIX[] = "wkhatfun:";
 static void loadCustomHats(DWORD display, DWORD edx, int palette, int a4, int vfs);
 static DWORD g_display = 0;                   // DD_Display (from LoadSprite) – palettes at +0x311C
@@ -592,17 +595,47 @@ static void dumpSpritePalette() {
 
 static void loadCustomHats(DWORD display, DWORD edx, int palette, int a4, int vfs) {
     logf("custom hats into palette #%d\n", palette);
+    syncGameStarted();
     g_hatSlotsTaken = 0;
     if (!g_origOpenVfs) return;
+    // Only hats somebody actually wears (our team list, what other players sent, the default and the
+    // easter egg), most important first: if the ids run out, worm-specific hats go before team hats.
+    // Hats that share a sprite file share its id.
+    std::vector<std::string> order = {g_config.defaultHat, g_config.easterEggHat};
+    for (auto &[team, t] : g_config.teams) order.push_back(t.hat);
+    for (auto &[team, byNick] : g_remoteTeams)
+        for (auto &[nick, t] : byNick) order.push_back(t.hat);
+    for (auto &[team, t] : g_config.teams)
+        for (auto &[worm, hat] : t.worms) order.push_back(hat);
+    for (auto &[team, byNick] : g_remoteTeams)
+        for (auto &[nick, t] : byNick)
+            for (auto &[worm, hat] : t.worms) order.push_back(hat);
+    static std::set<int> ourIds;                    // ids we used (in this or an earlier game)
+    int highestForeign = 0;                         // highest id loaded by the game or other modules
+    for (auto &[i, file] : g_spriteNames)
+        if (!ourIds.count(i)) highestForeign = std::max(highestForeign, i);
+    logf("highest sprite id of the game/other modules: %d\n", highestForeign);
+    std::map<std::string, int> idOfSprite;
+    for (auto &[name, hat] : g_config.hats)        // ids of the last game are void now
+        if (!hat.sprite.compare(0, sizeof CUSTOM_PREFIX - 1, CUSTOM_PREFIX)) hat.spriteId = -1;
     int id = CUSTOM_ID_BASE;
-    for (auto &[name, hat] : g_config.hats) {
+    std::set<std::string> done;
+    for (const std::string &name : order) {
+        auto it = g_config.hats.find(name);
+        if (it == g_config.hats.end() || !done.insert(name).second) continue;
+        Hat &hat = it->second;
         if (hat.sprite.compare(0, sizeof CUSTOM_PREFIX - 1, CUSTOM_PREFIX)) continue;
-        if (id > 1023) { logf("too many custom hats\n"); break; }
+        auto known = idOfSprite.find(hat.sprite);
+        if (known != idOfSprite.end()) { hat.spriteId = known->second; continue; }
+        while (id <= CUSTOM_ID_LAST && g_spriteNames.count(id) && !ourIds.count(id)) id++;   // taken by someone else
+        if (id > CUSTOM_ID_LAST) { logf("too many custom hats – %s not loaded\n", name.c_str()); continue; }
         DWORD ok = origLoadSprite(display, edx, palette, id, a4, vfs, hat.sprite.c_str());
         logf("custom hat %s → id %d: %s\n", name.c_str(), id, ok ? "loaded" : "FAILED");
         if (ok) {
+            idOfSprite[hat.sprite] = id;
             hat.spriteId = id;
             g_spriteNames[id] = hat.sprite;
+            ourIds.insert(id);
         }
         id++;
     }
@@ -737,6 +770,7 @@ void installHooks() {
         logf("CTaskWorm vtable at %p, HandleMessage at 0x%08lX\n", vtable, vtable[2]);
         hook("CTaskWorm::HandleMessage", vtable[2], (void *)&hookWormHandleMessage, (void **)&origWormHandleMessage);
     }
+    installSync();   // hat sync in the game lobby (sync.cpp)
 }
 
 }  // namespace wkhat

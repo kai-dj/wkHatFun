@@ -8,10 +8,10 @@
 
 A WormKit module for **Worms Armageddon 3.8.1** that puts hats on worms, like Worms Reloaded did,
 but in W:A's own pixel style. It is purely cosmetic and only draws locally, so it can't desync
-games and also works in replays. Other players see your hats only if they run the module with the
-same hat assignment.
+games and also works in replays. Other players see your hats if they run wkHatFun too: the **hat
+sync** sends your team hats – including hats you made yourself – to everyone in the game room.
 
-![The ten hats of the alpha](docs/hats.png)
+![The eleven hats that ship with wkHatFun](docs/hats.png)
 
 The game's own sprites work as hats too – here the helmeted sheep from the Sheep Launcher in a replay:
 
@@ -136,9 +136,28 @@ game, but please don't commit, share or upload them (or hats made from them).
 
 ### Not only the shipped hats
 
-The ten hats in the alpha are a starter set, not the limit: any hat you make (your own art, or one
-from your own Reloaded copy) works the same way. A network sync is planned for later, so other
-players see your hats without installing them – see STATUS.md.
+The eleven shipped hats are a starter set, not the limit: any hat you make (your own art, or one
+from your own Reloaded copy) works the same way, and the hat sync shows it to the other players.
+
+## Hat sync
+
+When you play online (WormNET or Direct IP) and the others run wkHatFun too, everybody sees
+everybody's hats – nothing to set up:
+
+- In the game room, the host's wkHatFun greets every player a few seconds after they join. Each side
+  tells the others which of their teams wear which hat, and sends the hat files the others don't
+  have yet. You'll see **"hats synced with …"** in the lobby chat.
+- Received hat files are checked (size, checksum, sprite header) and kept in `wkHatFun\sync\`, named
+  by their checksum. A hat both sides have already is recognised and not sent again.
+- **Your own `wkHatFun-hats.ini` always wins** on your screen: what others send only fills teams
+  you haven't listed yourself.
+- `Share=0` in a hat's `[Hat:…]` section keeps it private; `[Sync] Enabled=0` turns the sync off.
+- If someone in the room has a **newer wkHatFun**, the lobby chat tells you, with a link to the
+  [changes](CHANGELOG.md).
+- Nothing is sent during a match, and players without wkHatFun never get a packet from it.
+
+Known limit: if two players have a team with the same name, only one of their hat choices can be
+shown for it (the lobby chat warns you). Rename a team or give it a hat in your own ini.
 
 **Wanted: hat art.** More hats are very welcome. Please contribute only your own work, under
 CC BY 4.0.
@@ -161,7 +180,10 @@ Use them in fun games, not in league or high-score games.
 - Code: [MIT](LICENSE). Hat graphics in `hats/`: [CC BY 4.0](hats/LICENSE.md).
 - Byte patterns for some hooked game functions come from **wkTerrainSync**, **wkRealTime** and
   **wkJellyWorm** by rm-rf-worms (nizikawa), WTFPL. Thank you!
-- [MinHook](https://github.com/TsudaKageyu/minhook) © Tsuda Kageyu, BSD-2-Clause, see [THIRD_PARTY.md](THIRD_PARTY.md).
+- [MinHook](https://github.com/TsudaKageyu/minhook) © Tsuda Kageyu, BSD-2-Clause, and
+  [JSON for Modern C++](https://github.com/nlohmann/json) © Niels Lohmann, MIT – see [THIRD_PARTY.md](THIRD_PARTY.md).
+- The hat sync waits a few seconds before greeting a new player because **WormForge** found out that
+  W:A drops players who get unknown packets while they are still joining. Thanks!
 - Worms Armageddon © Team17. This is an unofficial fan project and is not affiliated with Team17.
 - Written with AI assistance (Claude). [STATUS.md](STATUS.md#who-made-what) lists which parts are
   handmade, which were checked by hand, and which are AI output that hasn't been reviewed in detail yet.

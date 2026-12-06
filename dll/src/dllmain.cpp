@@ -10,6 +10,7 @@
 #include "hooks.h"
 #include "log.h"
 #include "MinHook.h"
+#include "version.h"
 
 using namespace wkhat;
 
@@ -25,7 +26,7 @@ BOOL WINAPI DllMain(HINSTANCE self, DWORD reason, LPVOID) {
     if (reason == DLL_PROCESS_ATTACH) {
         loadConfig(moduleDir(self));            // wkHatFun.ini next to the DLL
         logOpen(g_paths.dataDir.c_str());
-        logf("wkHatFun loaded\n");
+        logf("wkHatFun " WKHATFUN_VERSION " loaded\n");
         logConfig();
         loadTeamHats(g_paths.teamHats);
         loadAnchors(g_paths.dataDir);

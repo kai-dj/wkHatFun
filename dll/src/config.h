@@ -17,6 +17,7 @@ struct Hat {
     int direction = 1;         // 1 = frame index increases clockwise, -1 = counter-clockwise
     int height = 6;            // hat centre this many px above the hat line
     int spriteId = -1;         // resolved at runtime when the game loads the sprite
+    bool share = true;         // Share=0: never sent to other players by the hat sync
 };
 
 // Hats of one team (hats.ini section = team name, UTF-8).
@@ -27,6 +28,7 @@ struct TeamHats {
 
 struct Config {
     bool hatsEnabled = true;
+    bool syncEnabled = true;   // [Sync] Enabled=: exchange hats with other wkHatFun players in the lobby
     // [General] ToggleKey=Ctrl+H: in-game hotkey that switches hats on/off (empty or "none" = no hotkey).
     // Stored as a Windows virtual-key code plus the modifiers that must be held with it.
     int toggleVk = 'H';
@@ -68,6 +70,11 @@ struct FrameMask {
 };
 
 extern Config g_config;
+// Team hats received from other players in the lobby (sync.cpp). Only used for teams that are not in
+// our own wkHatFun-hats.ini – your own choices always win on your screen.
+// Team name → player nickname → their hats: two players may both have a team called "Spanky".
+typedef std::map<std::string, std::map<std::string, TeamHats>> RemoteTeams;
+extern RemoteTeams g_remoteTeams;
 extern std::map<std::string, std::vector<FrameMask>> g_masks;   // sprite file name → masks
 extern std::map<std::string, SpriteAnchors> g_anchors;   // sprite file name → anchors
 

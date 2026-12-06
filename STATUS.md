@@ -1,8 +1,8 @@
-# Status – alpha (0.1.0-alpha)
+# Status – alpha (0.2.0-alpha)
 
 Short version: hats are drawn on worms in game, follow the worm through most animations, and can be
-assigned per team and per worm. The hat *positions* are hand-placed for the animations you see most
-(~82 % of all worm frames). Ten hats ship. Layering and masks are still missing.
+assigned per team and per worm; other wkHatFun players in the lobby see your hats (hat sync). The hat *positions* are hand-placed for the animations you see most
+(~82 % of all worm frames). Eleven hats ship. Layering and masks are still missing.
 
 Tested only with W:A **3.8.1 (CD and Steam) under Wine/Proton on Linux**. Native Windows has not been
 tested yet; feedback there is very welcome.
@@ -17,6 +17,10 @@ tested yet; feedback there is very welcome.
 - Own hat sprites: `.png` → rotation sheet → `.spr` in the game palette, loaded from the data folder.
 - Hat-line editor with animation families, interpolation, smoothing, copy between slope variants.
 - Purely local and cosmetic: no desync, works online and in replays.
+- **Hat sync** in the lobby (since 0.2.0): team hats and hat files go to the other wkHatFun players;
+  tested with two games on one machine (Direct IP), not yet over the internet. Version notice when
+  someone has a newer wkHatFun.
+- **Web hat maker** ([kai.dj/worms/hatmaker](https://kai.dj/worms/hatmaker/), source in `hatmaker/`): picture → hat `.spr`.
 
 ## Still open
 
@@ -35,8 +39,11 @@ tested yet; feedback there is very welcome.
 - [x] **Hotkey** to toggle hats in game: Ctrl+H (`ToggleKey=` in the ini).
 - [ ] **Hats cover labels above the worm**: name/health, and the jetpack fuel display too. Not decided
       yet; one idea is to move the labels up by the hat's height.
-- [ ] **More hats.** Ten ship (mushroom helmet, black / purple / party top hat, red and green bobble hat,
-      pirate hat, crown, wizard hat, calibration). Contributions welcome.
+- [ ] **More hats.** Eleven ship (mushroom helmet, black / purple / party top hat, red and green bobble
+      hat, pirate hat, crown, wizard hat, tin foil hat, calibration). Contributions welcome.
+- [ ] **Hat sync over the internet**: only tested between two games on one machine so far.
+- [ ] Same team name for two players: the sync can't tell their teams apart in game yet (it warns
+      in the lobby). Idea: find which machine owns which team.
 - [ ] Tidy up the tools and document the editor properly.
 - [ ] Native Windows test, prebuilt release zip with install notes.
 
@@ -69,9 +76,10 @@ If you know W:A's renderer: answers in the TUS thread or an issue are very welco
 
 - More reference lines (eyes, mouth) so glasses and the like don't hang on the brow line.
 - Several items per worm, body items, reskins.
-- Hat sync via the lobby (planned), so others see your hats without setting them up – not just the
-  shipped ones. For hats made from Worms Reloaded the idea is to send only "Reloaded #30 + settings"
-  and let the other side build it from its own copy (if it has one), so no Team17 graphics travel.
+- Hats made from Worms Reloaded: today the sync sends them like any other hat (or not at all with
+  `Share=0`). Idea: send only "Reloaded #30 + settings" and let the other side build it from its
+  own copy.
+- Soundbank sync and a voice per worm (side quest, being considered).
 - Hats on weapons as an easter egg.
 - Editor previews from any hat you have (e.g. synced ones), with a choice of which hats to preview.
 
@@ -93,7 +101,7 @@ checked by a human (aik):
 | Hat lines in `anchors.json` – 445 sprites / 7,706 frames | ✋ | placed by aik in the editor; copy/interpolation helped, every family was looked at (aik's wrists can confirm). "Confirmed" means *good enough for the beta*, not pixel-perfect – hats can still jitter |
 | Hat lines for the other 129 sprites | 🤖 | automatic brow detection (calibrated against 48 frames aik marked by hand, median error 0.6 px) |
 | Animation families | 👀 | grouped automatically (`tools/families.py`), reviewed and corrected by aik while editing |
-| DLL (`dll/src/`) | ✅ | written with AI to aik's design; every line read and checked by aik (except the Ctrl+H hotkey, added after the alpha: tested in game, code not yet reviewed). Behaviour also tested in game: assignment per team/worm, rotations (aiming, backflip, roll), breathing loop, own hat sprites and palette, the "hat flips when aiming up" fix |
+| DLL (`dll/src/`) | ✅ | written with AI to aik's design; every line read and checked by aik (except the Ctrl+H hotkey and the hat sync `sync.cpp`, added after the alpha: tested in game, code not yet reviewed). Behaviour also tested in game: assignment per team/worm, rotations (aiming, backflip, roll), breathing loop, own hat sprites and palette, the "hat flips when aiming up" fix |
 | `HideHeadwear` + `masks.txt` / `tools/masks.py` | 🤖 | experimental, off by default; aik had a quick look |
 | Editor (`editor/`) | 🤖 | vibe-coded to aik's spec; used by aik for many hours of hat-line work, bugs found that way were fixed. Code not reviewed |
 | `tools/wadir.py`, `tools/waspr.py` | ✅ | read by aik, who had worked out Team17's sprite compression years ago, before LLMs; automatic round trip over all 770 game sprites (`tools/test_waspr.py`) |
@@ -101,6 +109,9 @@ checked by a human (aik):
 | `tools/export_editor.py`, `export_anchors.py`, `brows.py`, `families.py`, `motion.py`, `spin.py` | 👀 | AI-written, but calibrated against and adapted to aik's manual work (hand-marked frames, family corrections); outputs checked in the editor and in game |
 | Hat `mushroom-helmet`, `purple-top-hat`, `party-top-hat` | 👀 | shapes from aik's Worms Reloaded favourites, shrunk to game size and recoloured to the W:A palette (colours chosen by aik) |
 | Hats `black-top-hat`, `bobble-hat(-green)`, `pirate-hat`, `crown`, `wizard-hat` | 👀 | aik's picks (pirate captain, second bobble hat …), drawn from scratch by script (`hats/source/*.py`), checked by aik in game |
+| Hat sync (`dll/src/sync.cpp`, sprite id handling in `hooks.cpp`) | 👀 | AI-written to aik's spec, tested by aik with two games (transfer, own and web-made hats, several rounds, leaving and rejoining); code not yet reviewed |
+| Web hat maker (`hatmaker/`) | 👀 | vibe-coded; output compared with `hatgen.py` + `hat2spr.py`, used by aik to make the tin foil hat, checked in game |
+| Hat `tinfoil-hat` | 👀 | idea by FoxHound (TUS); drawn by script (`hats/source/tinfoil-hat.py`), made into a sprite by aik with the web hat maker, checked in game |
 | `tools/pixelhat.py` | 🤖 | pixel-exact variant of hatgen; used once for a test; aik had a quick look |
 | Hat `calibration` | 🤖 | test hat: grey dome, red brim line, green = face side; aik had a quick look |
 | Docs | ✅ / ✋ | AI-drafted from aik's development notes and sources aik had read; parts written by aik; all read by aik |

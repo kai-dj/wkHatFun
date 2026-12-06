@@ -9,6 +9,7 @@
 namespace wkhat {
 
 Config g_config;
+RemoteTeams g_remoteTeams;
 Paths g_paths;
 std::map<std::string, SpriteAnchors> g_anchors;
 std::map<std::string, std::vector<FrameMask>> g_masks;
@@ -101,6 +102,9 @@ void loadConfig(const std::string &dllDir) {
                 else if (k == "DataDir" && !v.empty()) g_paths.dataDir = v;      // development override
                 else if (k == "TeamHats" && !v.empty()) g_paths.teamHats = v;    // development override
             }
+        } else if (section == "Sync") {
+            for (auto &[k, v] : keys)
+                if (k == "Enabled") c.syncEnabled = toInt(v, 1) != 0;
         } else if (section == "Default") {
             for (auto &[k, v] : keys) {
                 if (k == "Hat") c.defaultHat = v;
@@ -115,6 +119,7 @@ void loadConfig(const std::string &dllDir) {
                 else if (k == "BaseFrame") h.baseFrame = toInt(v, 0);
                 else if (k == "Direction") h.direction = toInt(v, 1);
                 else if (k == "Height") h.height = toInt(v, 6);
+                else if (k == "Share") h.share = toInt(v, 1) != 0;
             }
             c.hats[h.name] = h;
         }
@@ -150,11 +155,24 @@ const Hat *hatFor(const std::string &team, const std::string &worm) {
         auto it = c.hats.find(name);
         return it == c.hats.end() ? nullptr : &it->second;
     };
+    auto hatNamed = [&](const std::string &name) { return name == "none" || name.empty() ? nullptr : find(name); };
+    // 1. our own wkHatFun-hats.ini
     auto t = c.teams.find(team);
     if (t != c.teams.end()) {
         auto w = t->second.worms.find(worm);
-        if (w != t->second.worms.end()) return w->second == "none" ? nullptr : find(w->second);
-        if (!t->second.hat.empty()) return t->second.hat == "none" ? nullptr : find(t->second.hat);
+        if (w != t->second.worms.end()) return hatNamed(w->second);
+        if (!t->second.hat.empty()) return hatNamed(t->second.hat);
+    }
+    // 2. what other players sent (an empty name = a hat they keep private → no hat, not our default).
+    // Several players with a team of this name: the one that names this very worm wins, else the
+    // first nickname in alphabetical order – the sync prints a note in the lobby when that happens.
+    auto r = g_remoteTeams.find(team);
+    if (r != g_remoteTeams.end() && !r->second.empty()) {
+        for (auto &[nick, th] : r->second) {
+            auto w = th.worms.find(worm);
+            if (w != th.worms.end()) return hatNamed(w->second);
+        }
+        return hatNamed(r->second.begin()->second.hat);
     }
     if (team == c.easterEggTeam)
         if (const Hat *h = find(c.easterEggHat)) return h;   // 🍄
