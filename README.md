@@ -78,13 +78,19 @@ dll/build.sh                 # → dll/build/wkHatFun.dll
 
 ## Editing hat lines
 
+**In the browser: [kai.dj/worms/hateditor](https://kai.dj/worms/hateditor/)** (alpha – it reads the worm
+graphics from your own `Gfx.dir`, nothing is uploaded). Contributions welcome: see
+[CONTRIBUTING.md](CONTRIBUTING.md). It also runs locally: `tools/setup.py --editor`, then open
+`editor/index.html` through a local web server.
+
 The *hat line* is a short line along the worm's brow; the hat sits on it, turns with it and is
 mirrored with the worm.
 
 > [!NOTE]
 > **Hats can jitter**, even on animations whose lines were placed by hand with care. Placing a line
 > on thousands of frames, pixel by pixel, is slow and tedious work, and even the most worked-on
-> animations are still a bit rough in places. A smoothing pass is planned; corrections are welcome. Lines are set per **animation family** (sprites that share their frames'
+> animations are still a bit rough in places. Partly that is a matter of taste: worm animations are
+> hand-drawn, heads squash and wobble, and where a hat "should" sit is often ambiguous. Corrections are welcome. Lines are set per **animation family** (sprites that share their frames'
 head positions, e.g. all "get weapon" animations), with interpolation and copy tools in the editor.
 
 ```sh

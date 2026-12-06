@@ -193,6 +193,8 @@
 <script src="smooth.js"></script>
 <script src="usage.js"></script>  <!-- optional: tools/usage.py (animation usage in real games) -->
 <script src="spin.js"></script>   <!-- optional: tools/spin.py (rigidly rotating families, key R) -->
+<script src="gamefiles.js"></script>
+<script src="web.js"></script>    <!-- web build only: sprites from the user's own Gfx.dir -->
 <script>
 "use strict";
 // Data from tools/export_editor.py:
@@ -397,6 +399,7 @@ function lineFrom(mx, my, t, len) {                    // centre, angle (ccw), l
   return [mx - h * vx, my - h * vy, mx + h * vx, my + h * vy].map(v => Math.round(v * 10) / 10);
 }
 function spriteImage(n) {
+  if (window.WKHAT_WEB) return WKHAT_GFX[n] || (WKHAT_GFX[n] = Object.assign(document.createElement("canvas"), { complete: true }));
   if (!spriteImages[n]) { spriteImages[n] = new Image(); spriteImages[n].onload = draw; spriteImages[n].src = "sheets/" + n + ".png"; }
   return spriteImages[n];
 }
@@ -929,9 +932,8 @@ document.getElementById("file").onchange = e => {
          .catch(err => message("not loaded: " + err.message));
 };
 
-load();
-showOffset();
-draw();
+// the web build first needs the user's Gfx.dir (web.js); the local editor starts at once
+(window.WKHAT_WEB ? WKHAT_WEB.start : run => run())(() => { load(); showOffset(); draw(); });
 </script>
 </body>
 </html>
