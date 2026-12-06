@@ -55,6 +55,31 @@ static int toInt(const std::string &s, int fallback) {
 }
 
 // ---------------------------------------------------------------- wkHatFun.ini
+// "Ctrl+H", "Alt+Shift+F9", "Ctrl+0x48", "none" → virtual-key code + modifiers. Letters and digits are
+// their own VK codes ('A' = 0x41 …), F1–F24 start at VK_F1 (0x70); anything else can be given as hex.
+static void parseToggleKey(const std::string &spec, Config &c) {
+    c.toggleVk = 0; c.toggleCtrl = c.toggleAlt = c.toggleShift = false;
+    std::string s;
+    for (char ch : spec) s += (char)toupper((unsigned char)ch);
+    if (s.empty() || s == "NONE") return;
+    size_t start = 0;
+    while (true) {
+        size_t plus = s.find('+', start);
+        std::string part = trim(s.substr(start, plus == std::string::npos ? std::string::npos : plus - start));
+        if (plus == std::string::npos) {          // last part = the key itself
+            if (part.size() == 1 && isalnum((unsigned char)part[0])) c.toggleVk = part[0];
+            else if (part.size() >= 2 && part[0] == 'F' && isdigit((unsigned char)part[1]))
+                c.toggleVk = VK_F1 + atoi(part.c_str() + 1) - 1;
+            else if (part.rfind("0X", 0) == 0) c.toggleVk = (int)strtol(part.c_str(), nullptr, 16);
+            return;
+        }
+        if (part == "CTRL") c.toggleCtrl = true;
+        else if (part == "ALT") c.toggleAlt = true;
+        else if (part == "SHIFT") c.toggleShift = true;
+        start = plus + 1;
+    }
+}
+
 static std::string g_configPath;
 
 void loadConfig(const std::string &dllDir) {
@@ -66,6 +91,7 @@ void loadConfig(const std::string &dllDir) {
         if (section == "General") {
             for (auto &[k, v] : keys) {
                 if (k == "HatsEnabled") c.hatsEnabled = toInt(v, 1) != 0;
+                else if (k == "ToggleKey") parseToggleKey(v, c);
                 else if (k == "LayerDelta") c.layerDelta = toInt(v, -1);
                 else if (k == "LogHats") c.logHats = toInt(v, 40);
                 else if (k == "SnapToPixel") c.snapToPixel = toInt(v, 1) != 0;

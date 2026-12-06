@@ -2,7 +2,7 @@
 
 Short version: hats are drawn on worms in game, follow the worm through most animations, and can be
 assigned per team and per worm. The hat *positions* are hand-placed for the animations you see most
-(~82 % of all worm frames). Ten hats ship. Layering, masks and a hotkey are still missing.
+(~82 % of all worm frames). Ten hats ship. Layering and masks are still missing.
 
 Tested only with W:A **3.8.1 (CD and Steam) under Wine/Proton on Linux**. Native Windows has not been
 tested yet; feedback there is very welcome.
@@ -32,7 +32,7 @@ tested yet; feedback there is very welcome.
       turning away still show the hat from the side, etc. This is expected for now.
 - [ ] **Masks** for things that should cover the hat: hand, petrol bomb, white flag, welding mask, sheep
       launcher … (first proof of concept planned only for the most visible cases).
-- [ ] **Hotkey** to toggle hats in game (today: `HatsEnabled=0` in the ini).
+- [x] **Hotkey** to toggle hats in game: Ctrl+H (`ToggleKey=` in the ini).
 - [ ] **Hats cover labels above the worm**: name/health, and the jetpack fuel display too. Not decided
       yet; one idea is to move the labels up by the hat's height.
 - [ ] **More hats.** Ten ship (mushroom helmet, black / purple / party top hat, red and green bobble hat,
@@ -93,7 +93,7 @@ checked by a human (aik):
 | Hat lines in `anchors.json` – 445 sprites / 7,706 frames | ✋ | placed by aik in the editor; copy/interpolation helped, every family was looked at (aik's wrists can confirm). "Confirmed" means *good enough for the beta*, not pixel-perfect – hats can still jitter |
 | Hat lines for the other 129 sprites | 🤖 | automatic brow detection (calibrated against 48 frames aik marked by hand, median error 0.6 px) |
 | Animation families | 👀 | grouped automatically (`tools/families.py`), reviewed and corrected by aik while editing |
-| DLL (`dll/src/`) | ✅ | written with AI to aik's design; every line read and checked by aik. Behaviour also tested in game: assignment per team/worm, rotations (aiming, backflip, roll), breathing loop, own hat sprites and palette, the "hat flips when aiming up" fix |
+| DLL (`dll/src/`) | ✅ | written with AI to aik's design; every line read and checked by aik (except the Ctrl+H hotkey, added after the alpha: tested in game, code not yet reviewed). Behaviour also tested in game: assignment per team/worm, rotations (aiming, backflip, roll), breathing loop, own hat sprites and palette, the "hat flips when aiming up" fix |
 | `HideHeadwear` + `masks.txt` / `tools/masks.py` | 🤖 | experimental, off by default; aik had a quick look |
 | Editor (`editor/`) | 🤖 | vibe-coded to aik's spec; used by aik for many hours of hat-line work, bugs found that way were fixed. Code not reviewed |
 | `tools/wadir.py`, `tools/waspr.py` | ✅ | read by aik, who had worked out Team17's sprite compression years ago, before LLMs; automatic round trip over all 770 game sprites (`tools/test_waspr.py`) |

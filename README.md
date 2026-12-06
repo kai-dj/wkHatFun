@@ -56,7 +56,7 @@ Worms Armageddon\
 Without `wkHatFun-hats.ini` no worm wears a hat (`[Default] Hat=none`); assign hats per team or
 worm there, or set a default hat for everyone in `wkHatFun.ini`. After a game,
 `wkHatFun\log\known-teams.txt` lists the exact team and worm names for the assignment file.
-To switch hats off, set `HatsEnabled=0` in `wkHatFun.ini` (an in-game hotkey is still missing).
+Hats on/off while playing: **Ctrl+H** (change it with `ToggleKey=` in `wkHatFun.ini`; `HatsEnabled=0` starts with hats off).
 
 A prebuilt `wkHatFun.dll` is attached to the GitHub releases.
 

@@ -317,6 +317,35 @@ _hookDrawSprite:                    # called by the game → cdecl onDrawSprite(
 
 static int g_hatsLogged = 0;
 
+// In-game hotkey (ToggleKey, default Ctrl+H): switches hats on/off while playing.
+// W:A has no "key pressed" event we hook, so we simply ask Windows for the key state now and then
+// (GetAsyncKeyState = is the key down at this moment?). This runs inside the draw hook, i.e. many
+// thousand times per frame, so we only look every 30 ms. "Edge detection": we act when the key goes
+// from up to down, not while it is held – otherwise one press would toggle back and forth.
+// Only when the game window is in front: keys typed into other programs must not switch hats.
+// Purely local drawing, so toggling can never desync an online game or a replay.
+static void pollToggleKey() {
+    if (!g_config.toggleVk) return;
+    static DWORD lastPoll = 0;
+    static bool wasDown = false;
+    DWORD now = GetTickCount();
+    if (now - lastPoll < 30) return;
+    lastPoll = now;
+    DWORD pid = 0;
+    GetWindowThreadProcessId(GetForegroundWindow(), &pid);
+    if (pid != GetCurrentProcessId()) { wasDown = false; return; }
+    auto held = [](int vk) { return (GetAsyncKeyState(vk) & 0x8000) != 0; };   // high bit = down now
+    bool down = held(g_config.toggleVk) &&
+                held(VK_CONTROL) == g_config.toggleCtrl &&
+                held(VK_MENU) == g_config.toggleAlt &&         // VK_MENU = Alt
+                held(VK_SHIFT) == g_config.toggleShift;
+    if (down && !wasDown) {
+        g_config.hatsEnabled = !g_config.hatsEnabled;
+        logf("hotkey: hats %s\n", g_config.hatsEnabled ? "on" : "off");
+    }
+    wasDown = down;
+}
+
 
 // Called for every sprite the game draws (thousands per frame). First draw the original sprite,
 // then – if it is a worm sprite and the worm has a hat – queue the hat sprite right after it.
@@ -326,6 +355,7 @@ extern "C" DWORD __cdecl onDrawSprite(DWORD scene, DWORD y, DWORD layer, DWORD x
     static unsigned drawCalls = 0;
     if (++drawCalls == 1) { logPalettes("at the first sprite draw"); dumpSpritePalette(); }
     else if (drawCalls == 20000) logPalettes("after 20000 sprite draws");
+    pollToggleKey();
     if (!g_config.hatsEnabled) return ret;
 
     int id = (int)(sprite & 0xFFFF);              // low 16 bits: sprite id, higher bits: flags

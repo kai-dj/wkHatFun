@@ -27,6 +27,10 @@ struct TeamHats {
 
 struct Config {
     bool hatsEnabled = true;
+    // [General] ToggleKey=Ctrl+H: in-game hotkey that switches hats on/off (empty or "none" = no hotkey).
+    // Stored as a Windows virtual-key code plus the modifiers that must be held with it.
+    int toggleVk = 'H';
+    bool toggleCtrl = true, toggleAlt = false, toggleShift = false;
     int layerDelta = -1;       // render queue: smaller layer = drawn later → -1 puts the hat in front
     int logHats = 40;          // log this many hat draw calls (debugging)
     bool snapToPixel = true;   // whole-pixel offset hat ↔ worm (no 1 px wobble from sub-pixel worm positions)
