@@ -50,10 +50,11 @@ Worms Armageddon\
 │   ├── anchors.txt
 │   ├── masks.txt
 │   └── hats\<hat>\<hat>.spr          one folder per hat (only the .spr files are needed)
-└── User\Teams\wkHatFun-hats.ini      optional: who wears which hat (see config\wkHatFun-hats.example.ini)
+└── User\Teams\wkHatFun-hats.ini      who wears which hat (see config\wkHatFun-hats.example.ini)
 ```
 
-Without `wkHatFun-hats.ini` every worm wears the `[Default]` hat (the sheep). After a game,
+Without `wkHatFun-hats.ini` no worm wears a hat (`[Default] Hat=none`); assign hats per team or
+worm there, or set a default hat for everyone in `wkHatFun.ini`. After a game,
 `wkHatFun\log\known-teams.txt` lists the exact team and worm names for the assignment file.
 To switch hats off, set `HatsEnabled=0` in `wkHatFun.ini` (an in-game hotkey is still missing).
 

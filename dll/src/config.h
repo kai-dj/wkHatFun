@@ -33,7 +33,7 @@ struct Config {
     bool debugDump = false;    // log strings found in worm/team objects (research)
     bool hideHeadwear = true;  // clear the game's own headwear pixels listed in masks.txt
     int hatColourSlots = 0;    // free palette slots all hats together may take (0 = only colours the game already uses)
-    std::string defaultHat = "sheep";           // [Default] Hat=
+    std::string defaultHat = "none";            // [Default] Hat=  ("none" = no hat)
     std::string easterEggTeam = "Hazy McPhantasy";
     std::string easterEggHat = "mushroom-helmet";
     std::map<std::string, Hat> hats;            // [Hat:<name>] catalogue
