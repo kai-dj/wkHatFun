@@ -13,7 +13,7 @@ same hat assignment.
 
 ![The ten hats of the alpha](docs/hats.png)
 
-The game's own sprites work as hats too – here the Super Sheep in a replay:
+The game's own sprites work as hats too – here the helmeted sheep from the Sheep Launcher in a replay:
 
 ![Sheep hats in a replay](docs/sheep-hat.gif)
 
