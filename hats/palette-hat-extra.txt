@@ -1,0 +1,4 @@
+; colours hats may bring into the free slots of the game's sprite palette –
+; shared by all hats (tools/hat2spr.py --extra N); keep ≤ HatColourSlots
+x 74 32 85  party-top-hat
+x 200 162 214  party-top-hat

@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wkHatFun Anchor Editor</title>
+<style>
+  :root { --bg:#16181d; --panel:#1f232b; --line:#2e3440; --text:#e6e6e6; --muted:#9aa3b2;
+          --accent:#e0b44c; --ok:#6cc070; --face:#4cd28a; --back:#e86a6a; --frame:#c58af9; --cls:#5fb3f0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.4 system-ui,sans-serif;
+         display:grid; grid-template-columns:280px 1fr 624px; height:100vh; overflow:hidden; }
+  @media (max-width:1500px) { body { grid-template-columns:280px 1fr 324px; } #side { grid-template-columns:1fr; } }
+  aside, section { overflow:auto; }
+  #list { border-right:1px solid var(--line); padding:8px; }
+  #list input { width:100%; padding:6px; background:var(--panel); color:var(--text);
+                border:1px solid var(--line); border-radius:4px; margin-bottom:6px; }
+  .tabs { display:flex; gap:4px; margin-bottom:6px; }
+  .tabs button { flex:1; }
+  .tabs button.on { border-color:var(--accent); color:var(--accent); }
+  .row { display:flex; justify-content:space-between; gap:6px; padding:3px 6px; border-radius:4px; cursor:pointer;
+         white-space:nowrap; overflow:hidden; }
+  .row:hover { background:var(--panel); }
+  .row.active { background:#3a3220; color:var(--accent); }
+  .row .n { color:var(--muted); font-variant-numeric:tabular-nums; }
+  .row.done .n { color:var(--ok); }
+  .row .who { color:var(--muted); overflow:hidden; text-overflow:ellipsis; flex:1; font-size:12px; }
+  #centre { display:flex; flex-direction:column; align-items:center; padding:12px; gap:8px; }
+  #head { width:100%; display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+  #head h1 { font-size:18px; margin:0; }
+  canvas { image-rendering:pixelated; background:
+           repeating-conic-gradient(#262a33 0 25%, #20232a 0 50%) 0 0/16px 16px;
+           border:1px solid var(--line); border-radius:4px; }
+  #main { cursor:crosshair; }
+  #strip { display:flex; gap:2px; flex-wrap:wrap; max-width:100%; max-height:120px; overflow:auto; }
+  #strip span { width:12px; height:12px; border-radius:2px; background:#3a3f4b; cursor:pointer; }
+  #strip span.st-done { background:var(--ok); }
+  #strip span.st-likely { background:#d8c040; }
+  #strip span.st-todo { background:#d2554c; }
+  #strip span.fr { box-shadow: inset 0 0 0 2px var(--frame); }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; flex:none; align-self:center; }
+  .dot.st-done { background:var(--ok); } .dot.st-likely { background:#d8c040; } .dot.st-todo { background:#d2554c; }
+  .bar { display:flex; height:6px; border-radius:3px; overflow:hidden; margin:4px 4px 8px; background:#3a3f4b; }
+  .bar i { display:block; height:100%; }
+  #todo-only { margin:0 4px 6px; font-size:12px; color:var(--muted); display:flex; gap:6px; align-items:center; white-space:nowrap; }
+  #todo-only input { width:auto; margin:0; padding:0; }
+  #strip span.cur { outline:2px solid var(--accent); }
+  #side { border-left:1px solid var(--line); padding:12px; display:grid; grid-template-columns:1fr 1fr; gap:12px; align-content:start; }
+  #side .col { display:flex; flex-direction:column; gap:12px; min-width:0; }
+  .box { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:10px; }
+  .box h2 { font-size:13px; margin:0 0 6px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+  dl { display:grid; grid-template-columns:auto 1fr; gap:2px 10px; margin:0; }
+  dt { color:var(--muted); } dd { margin:0; font-variant-numeric:tabular-nums; }
+  .src-auto { color:var(--muted); } .src-class { color:var(--cls); } .src-frame { color:var(--frame); }
+  kbd { background:#2b303a; border:1px solid #444b58; border-bottom-width:2px; border-radius:3px;
+        padding:0 4px; font-size:12px; }
+  .keys div { display:flex; justify-content:space-between; gap:8px; padding:0; font-size:12px; line-height:1.3; white-space:nowrap; }
+  .keys kbd { font-size:11px; padding:0 3px; }
+  button, select { background:#2b303a; color:var(--text); border:1px solid #444b58; border-radius:4px;
+           padding:6px 10px; cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  select { width:100%; margin-bottom:8px; }
+  .buttons { display:flex; gap:6px; flex-wrap:wrap; }
+  input[type=range] { width:100%; }
+  .seg { display:flex; gap:0; margin:4px 0 8px; }
+  .seg button { flex:1; border-radius:0; padding:5px 4px; font-size:12px; }
+  .seg button:first-child { border-radius:4px 0 0 4px; } .seg button:last-child { border-radius:0 4px 4px 0; }
+  .seg button.on { background:#3a3220; border-color:var(--accent); color:var(--accent); }
+  .seg button.src { box-shadow: inset 0 -2px 0 var(--cls); }
+  .hint { color:var(--muted); font-size:12px; }
+  #comment { width:100%; min-height:54px; resize:vertical; background:#16181d; color:var(--text);
+             border:1px solid var(--line); border-radius:4px; padding:6px; font:13px/1.35 system-ui,sans-serif; }
+  #comment.suggested { color:var(--muted); font-style:italic; }
+  .row .note { color:var(--accent); flex:none; }
+  /* slope groups (X / Xd / Xu): one block in the list, a coloured bar on the left */
+  .row.grp { border-left:3px solid var(--gc); border-radius:0 4px 4px 0; }
+  .row.grp-first { margin-top:6px; }
+  .row .slope { flex:none; width:34px; font-size:11px; color:var(--gc); }
+  #siblings { display:flex; flex-wrap:wrap; gap:4px; max-width:100%; align-items:center; font-size:12px; color:var(--muted); }
+  #siblings button { padding:2px 7px; font-size:12px; border-left:3px solid var(--gc); }
+  #siblings button.on { color:var(--accent); }
+  #message { color:var(--accent); min-height:1.4em; }
+  #members { display:flex; flex-wrap:wrap; gap:4px; max-width:100%; }
+  #members button { padding:2px 7px; font-size:12px; }
+  #members button.on { border-color:var(--accent); color:var(--accent); }
+  #strip span.key { box-shadow: inset 0 -3px 0 #fff; }
+  #strip span.ref { background-image: radial-gradient(circle, #111 0 2.5px, transparent 3px); }
+  #coverage { color:var(--muted); font-size:12px; margin:0 0 6px 4px; }
+</style>
+</head>
+<body>
+<aside id="list">
+  <div class="tabs"><button id="tab-classes" class="on">Families</button><button id="tab-sprites">Sprites</button></div>
+  <input id="filter" placeholder="Filter: sprite name or comment … (e.g. rope, cap)">
+  <div id="coverage"></div>
+  <div class="bar" id="bar"></div>
+  <label id="todo-only"><input type="checkbox" id="todo"> only rows needing work</label>
+  <div id="rows"></div>
+</aside>
+
+<section id="centre">
+  <div id="head"><h1 id="title">–</h1><span id="subtitle" style="color:var(--muted)"></span></div>
+  <canvas id="main" width="480" height="480"></canvas>
+  <div id="strip"></div>
+  <div id="members"></div>
+  <div id="siblings"></div>
+  <div id="message"></div>
+</section>
+
+<aside id="side">
+  <div class="col">
+  <div class="box">
+    <h2>Preview (animated sprite)</h2>
+    <canvas id="preview" width="180" height="180"></canvas>
+  </div>
+  <div class="box">
+    <h2>Frame</h2>
+    <dl>
+      <dt>Sprite</dt><dd id="i-sprite">–</dd>
+      <dt>Brow line</dt><dd id="i-line">–</dd>
+      <dt>Source</dt><dd id="i-src">–</dd>
+      <dt>Angle</dt><dd id="i-angle">–</dd>
+      <dt>Head width</dt><dd id="i-width">–</dd>
+      <dt>View</dt><dd id="i-view">–</dd>
+      <dt>Hat</dt><dd id="i-vis">–</dd>
+      <dt>Family</dt><dd id="i-class">–</dd>
+    </dl>
+  </div>
+  <div class="box">
+    <h2>Family comment</h2>
+    <textarea id="comment" placeholder="free text, e.g. &quot;headwear: cap&quot; …"></textarea>
+    <div class="hint" id="comment-src"></div>
+  </div>
+  <div class="box">
+    <h2>Pose</h2>
+    <div class="hint">apply to</div>
+    <div class="seg" id="seg-scope"><button data-v="class">family</button><button data-v="sprite">whole sprite</button><button data-v="frame">this frame</button></div>
+    <div class="hint">view <kbd>W</kbd></div>
+    <div class="seg" id="seg-view"><button data-v="side">side</button><button data-v="front">front</button><button data-v="back">back</button></div>
+    <div class="hint">hat <kbd>S</kbd></div>
+    <div class="seg" id="seg-vis"><button data-v="front">in front</button><button data-v="behind">behind</button><button data-v="hidden">hidden</button></div>
+    <div class="hint" id="pose-src"></div>
+  </div>
+  </div>
+  <div class="col">
+  <div class="box">
+    <h2>Hat <kbd>T</kbd></h2>
+    <select id="hatselect"></select>
+    <label>Offset along "up" (this hat only): <b id="v-offset">0</b> px</label>
+    <input type="range" id="offset" min="-6" max="8" step="1" value="0">
+  </div>
+  <div class="box">
+    <h2>All hats – this frame</h2>
+    <canvas id="gallery" width="270" height="270" style="width:100%;height:auto"></canvas>
+  </div>
+  <div class="box keys">
+    <h2>Keys</h2>
+    <div><span>click L / R, drag</span><span>point L (face) / R (R also: any click ≤ 6 px from it)</span></div>
+    <div><span><kbd>Enter</kbd> / <kbd>Space</kbd></span><span>confirm frame &amp; next</span></div>
+    <div><span><kbd>Shift</kbd>+<kbd>Enter</kbd></span><span>confirm whole family</span></div>
+    <div><span><kbd>⌫</kbd> / <kbd>Shift</kbd>+<kbd>⌫</kbd></span><span>green → yellow: frame / whole family (lines kept)</span></div>
+    <div><span><kbd>←</kbd> <kbd>→</kbd></span><span>frame</span></div>
+    <div><span><kbd>↑</kbd> <kbd>↓</kbd></span><span>family / sprite</span></div>
+    <div><span><kbd>M</kbd> / <kbd>Shift</kbd>+<kbd>M</kbd></span><span>next / previous member</span></div>
+    <div><span><kbd>Tab</kbd></span><span>switch families / sprites</span></div>
+    <div><span><kbd>I</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd></span><span>move line</span></div>
+    <div><span><kbd>Q</kbd> / <kbd>E</kbd></span><span>rotate ccw / cw (one hat step)</span></div>
+    <div><span><kbd>D</kbd> / <kbd>Shift</kbd>+click strip</span><span>mark / unmark reference frame (●)</span></div>
+    <div><span><kbd>G</kbd></span><span>interpolate between references (else: set frames); between two of them: only that stretch</span></div>
+    <div><span><kbd>O</kbd> / <kbd>Shift</kbd>+<kbd>O</kbd></span><span>smoothing proposal / apply</span></div>
+    <div><span><kbd>B</kbd></span><span>lines from sibling (slope variant)</span></div>
+    <div><span><kbd>Shift</kbd>+<kbd>B</kbd></span><span>lines from any family (asks #)</span></div>
+    <div><span><kbd>R</kbd></span><span>rotate this line into all frames (spinning families)</span></div>
+    <div><span><kbd>C</kbd> / <kbd>V</kbd></span><span>copy previous / next frame</span></div>
+    <div><span><kbd>X</kbd></span><span>mix of previous &amp; next frame</span></div>
+    <div><span><kbd>N</kbd></span><span>next red</span></div>
+    <div><span><kbd>Ctrl</kbd>+<kbd>Z</kbd></span><span>undo (survives reload)</span></div>
+    <div><span><kbd>A</kbd></span><span>reset one level</span></div>
+    <div><span><kbd>W</kbd> / <kbd>S</kbd></span><span>cycle view / hat</span></div>
+    <div><span><kbd>F</kbd></span><span>edit this sprite frame only</span></div>
+    <div><span><kbd>H</kbd> / <kbd>T</kbd> / <kbd>P</kbd></span><span>hat on/off / next hat / pause</span></div>
+    <div><span><kbd>Shift</kbd>+<kbd>H</kbd></span><span>big view: hat see-through / solid</span></div>
+  </div>
+  <div class="box buttons">
+    <button id="export">save anchors.json</button>
+    <button id="import">load …</button>
+    <input type="file" id="file" accept=".json" hidden>
+  </div>
+  </div>
+</aside>
+
+<script src="data.js"></script>
+<script src="smooth.js"></script>
+<script src="usage.js"></script>  <!-- optional: tools/usage.py (animation usage in real games) -->
+<script src="spin.js"></script>   <!-- optional: tools/spin.py (rigidly rotating families, key R) -->
+<script>
+"use strict";
+// Data from tools/export_editor.py:
+//   WKHAT_DATA.sprites[name] = {w, h, n, auto, rotation, conf, note, fam: [family index, ±1]}
+//   WKHAT_DATA.families[k] = {id, n, members: [[name, ±1]], rep, auto, conf, note}
+//   WKHAT_DATA.hats = [{name, sheet, cell, frames}]
+// Animation family = sprites with the same worm drawing per frame (only the prop differs, maybe
+// played backwards) → one brow line per family frame serves all members (cell pixels, identical
+// for all members). Brow line: two points; L = face side; "up" = line rotated 90° ccw.
+// Resolution per sprite frame: sprite-frame exception → family frame → automatic (family rep).
+const D = window.WKHAT_DATA;
+const ZOOM = 8, PREVIEW_ZOOM = 3, R_SNAP = 6, HAT_ALPHA = 0.55;   // HAT_ALPHA: hat in the big view (Shift+H)
+let hatSeeThrough = true;   // R_SNAP: click radius of the red point (sprite px)
+const STORAGE_KEY = "wkhatfun-anchors-v4";
+const VIEWS = ["side", "front", "back"];
+const names = Object.keys(D.sprites).sort();
+const FAMS = D.families;
+const famIdOf = n => FAMS[D.sprites[n].fam[0]].id;
+const famOf = n => FAMS[D.sprites[n].fam[0]];
+// slope groups: a family and its slope variants (X flat, Xd, Xu – see "siblings" in data.js),
+// shown as one block in the list; ORDER = list order (family numbers stay as they are)
+const famIndexOf = id => FAMS.findIndex(G => G.id === id);
+const SLOPE_RANK = { flat: 0, d: 1, u: 2 };
+function slopeOf(F) {
+  const ids = [F.id, ...Object.keys(F.siblings || {})];
+  if (ids.length < 2) return "";
+  const base = ids.reduce((a, b) => a.length <= b.length ? a : b);
+  return F.id === base ? "flat" : F.id === base + "d" ? "d" : F.id === base + "u" ? "u" : "";
+}
+// usage in real games (usage.js from tools/usage.py): groups are listed most used first
+const USAGE = window.WKHAT_USAGE || null;
+const SPIN = window.WKHAT_SPIN || {};
+const usageOf = r => (USAGE && USAGE.families[FAMS[r].id]) ? USAGE.families[FAMS[r].id].draws : 0;
+const usageLabel = r => {
+  if (!USAGE) return "";
+  const d = usageOf(r), worm = Object.values(USAGE.families).reduce((a, f) => a + f.draws, 0) || 1;
+  return d ? (100 * d / worm >= 0.1 ? (100 * d / worm).toFixed(1) + "%" : "<0.1%") : "–";
+};
+const GROUP = [], ORDER = [];
+{
+  let g = 0;
+  const blocks = [];
+  FAMS.forEach((F, r) => {
+    if (GROUP[r] !== undefined) return;
+    const members = [r, ...Object.keys(F.siblings || {}).map(famIndexOf)].filter(x => x >= 0 && GROUP[x] === undefined)
+      .sort((a, b) => (SLOPE_RANK[slopeOf(FAMS[a])] ?? 3) - (SLOPE_RANK[slopeOf(FAMS[b])] ?? 3));
+    for (const m of members) GROUP[m] = members.length > 1 ? g : -1;
+    if (members.length > 1) g++;
+    blocks.push(members);
+  });
+  if (USAGE) blocks.sort((a, b) => b.reduce((s, r) => s + usageOf(r), 0) - a.reduce((s, r) => s + usageOf(r), 0));
+  for (const b of blocks) ORDER.push(...b);
+}
+const groupColour = r => GROUP[r] < 0 ? "transparent" : `hsl(${(GROUP[r] * 137.5) % 360} 55% 60%)`;
+const groupOf = r => GROUP[r] < 0 ? [r] : ORDER.filter(x => GROUP[x] === GROUP[r]);
+const orderPos = r => ORDER.indexOf(r);
+const nextFam = (pred) => { const p = orderPos(famIndex); const r = ORDER.find((x, q) => q > p && pred(FAMS[x], x)); return r === undefined ? -1 : r; };
+// sprite frame ↔ family frame
+const toFam = (n, i) => D.sprites[n].fam[1] > 0 ? i : D.sprites[n].n - 1 - i;
+const fromFam = (n, k) => toFam(n, k);           // the mapping is its own inverse
+const spriteImages = {}, hats = D.hats, hatImages = {};
+for (const h of hats) { const im = new Image(); im.onload = () => draw(); im.src = h.sheet; hatImages[h.name] = im; }
+
+// ---- state ---------------------------------------------------------------
+let families = {};     // family id → {lines: {k: {line, confirmed, interp?}}, comment?, view?, visibility?}
+let frames = {};       // sprite → {frameIndex: {line?, confirmed, view?, visibility?}}  (exceptions only)
+let spriteProps = {};  // sprite → {view?, visibility?}   (whole animation, e.g. wsvb crown = hidden)
+let scope = null;      // pose scope: "class" (= family) | "sprite" | "frame"; null = by mode
+let settings = { offset: {} };
+let mode = "classes";  // "classes" = families tab
+let famIndex = 0, famFrame = 0, memberIndex = 0;     // families mode
+let curSprite = names[0], curFrame = 0;              // sprites mode
+let hatOn = true, playing = true, previewFrame = 0, hatIndex = 0;
+let proposal = null;   // smoothing preview (O): {id: family id, lines: [line per family frame]} – not saved
+const hat = () => hats[hatIndex];
+const offsetOf = n => settings.offset[n] || 0;
+
+// ---- model -----------------------------------------------------------------
+const famState = id => families[id] || (families[id] = { lines: {} });
+const famLine = (id, k) => families[id] && families[id].lines[k];
+const frameException = (n, i) => frames[n] && frames[n][i];
+function poseOf(n, i, prop) {
+  const fx = frameException(n, i), sp = spriteProps[n], f = families[famIdOf(n)];
+  if (fx && fx[prop]) return [fx[prop], "frame"];
+  if (sp && sp[prop]) return [sp[prop], "sprite"];
+  if (f && f[prop]) return [f[prop], "family"];
+  return [{ view: "side", visibility: "front" }[prop], "default"];
+}
+function effective(n, i) {
+  const fx = frameException(n, i), F = famOf(n), k = toFam(n, i), fl = famLine(F.id, k);
+  let line, source, confirmed = false, interp = false;
+  if (fx && fx.line) { line = fx.line; source = "frame"; confirmed = !!fx.confirmed; }
+  else if (fl) { line = fl.line; source = "family"; confirmed = !!fl.confirmed; interp = !!fl.interp; }
+  else { line = F.auto[k].map(v => Math.round(v)); source = "auto"; }
+  let orig = null;
+  if (proposal && proposal.id === F.id && source !== "frame") { orig = line; line = proposal.lines[k]; }
+  return { line, source, confirmed, interp, orig,
+           visibility: poseOf(n, i, "visibility")[0], view: poseOf(n, i, "view")[0] };
+}
+const suggestedNote = F => F.note || "";
+const commentOf = F => (families[F.id] && families[F.id].comment !== undefined) ? families[F.id].comment : suggestedNote(F);
+const scopeNow = () => scope || (mode === "classes" ? "class" : "sprite");
+function setPose(n, i, prop, value) {
+  const sc = scopeNow();
+  if (sc === "frame") { frames[n] = frames[n] || {}; (frames[n][i] = frames[n][i] || {})[prop] = value; }
+  else if (sc === "sprite") (spriteProps[n] = spriteProps[n] || {})[prop] = value;
+  else famState(famIdOf(n))[prop] = value;
+}
+function setFamLine(id, k, line) {                    // an edit keeps the reference mark
+  const old = famState(id).lines[k];
+  famState(id).lines[k] = Object.assign({ line, confirmed: false }, old && old.ref ? { ref: true } : {});
+}
+function setFrameLine(n, i, line) {
+  frames[n] = frames[n] || {};
+  const e = frames[n][i] || {};
+  e.line = line; e.confirmed = false; frames[n][i] = e;
+}
+// status per sprite frame: done (confirmed, green) · likely (automatic & probably right, or
+// interpolated – yellow) · todo (automatic & doubtful, or edited but not confirmed – red)
+function status(n, i) {
+  const e = effective(n, i);
+  if (e.confirmed) return "done";
+  if (e.interp) return "likely";
+  return e.source === "auto" && famOf(n).conf[toFam(n, i)] ? "likely" : "todo";
+}
+// family frame status (via its first member)
+const famStatus = (F, k) => status(F.members[0][0], fromFam(F.members[0][0], k));
+function tally(list) {
+  const t = { done: 0, likely: 0, todo: 0 };
+  for (const [n, i] of list) t[status(n, i)]++;
+  return t;
+}
+function famTally(F) {
+  const t = { done: 0, likely: 0, todo: 0 };
+  for (let k = 0; k < F.n; k++) t[famStatus(F, k)]++;
+  return t;
+}
+const worst = t => { const n = t.done + t.likely + t.todo; return t.todo > 0.1 * n ? "todo" : t.done === n ? "done" : "likely"; };
+const allFrames = names.flatMap(n => [...Array(D.sprites[n].n).keys()].map(i => [n, i]));
+const spriteFrames = n => [...Array(D.sprites[n].n).keys()].map(i => [n, i]);
+
+// ---- persistence -----------------------------------------------------------
+function exportData() {
+  return { format: "wkhatfun-anchors", version: 4,
+           convention: "brow line [lx,ly,rx,ry] in cell pixels; L = face side; up = line rotated 90° ccw; " +
+             "families[id].lines[k] = line of family frame k (member frame = k, or n−1−k when played backwards); " +
+             "resolution: sprite-frame exception → family frame → automatic; pose: frame → sprite → family → default",
+           hats: hats.map(h => h.name), settings,
+           families, familyMembers: Object.fromEntries(FAMS.filter(F => families[F.id]).map(F => [F.id, F.members])),
+           sprites: spriteProps, frames };
+}
+function apply(j) {
+  if (j.format !== "wkhatfun-anchors" || j.version !== 4) throw new Error("not a wkhatfun-anchors v4 file");
+  settings.offset = Object.assign({}, (j.settings && j.settings.offset) || {});
+  families = j.families || {}; frames = j.frames || {}; spriteProps = j.sprites || {};
+  showOffset();
+}
+const UNDO_KEY = STORAGE_KEY + "-undo", UNDO_MAX = 100;
+let lastSaved = null, undoStack = [];
+function save() {
+  const now = JSON.stringify(exportData());
+  if (now === lastSaved) return;
+  if (lastSaved !== null) { undoStack.push(lastSaved); if (undoStack.length > UNDO_MAX) undoStack.shift(); }
+  lastSaved = now;
+  persist();
+}
+// browser storage is small (~5 MB per page): the current state always comes first; of the undo
+// steps only as many recent ones as still fit are stored (all of them stay in memory until reload).
+// If even the state alone doesn't fit, say so loudly – before, this failed silently.
+let storageWarned = false;
+function persist() {
+  try { localStorage.removeItem(UNDO_KEY); localStorage.setItem(STORAGE_KEY, lastSaved); }
+  catch (e) {
+    if (!storageWarned) alert("Browser storage full – this state is NOT stored. Use 'save anchors.json' now!");
+    storageWarned = true; return;
+  }
+  for (let k = Math.min(undoStack.length, 20); k > 0; k = Math.floor(k / 2)) {
+    try { localStorage.setItem(UNDO_KEY, JSON.stringify(undoStack.slice(-k))); return; } catch (e) {}
+  }
+}
+function undo() {
+  if (!undoStack.length) { message("nothing to undo"); return; }
+  lastSaved = undoStack.pop();
+  apply(JSON.parse(lastSaved));
+  persist();
+  message(`undone (${undoStack.length} more steps)`);
+}
+function load() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) { apply(JSON.parse(raw)); lastSaved = JSON.stringify(exportData()); }
+    undoStack = JSON.parse(localStorage.getItem(UNDO_KEY) || "[]");
+  } catch (e) {}
+  if (lastSaved === null) lastSaved = JSON.stringify(exportData());
+}
+
+// ---- geometry & drawing ----------------------------------------------------
+const angleOf = l => Math.atan2(-(l[3] - l[1]), l[2] - l[0]);
+const lengthOf = l => Math.hypot(l[2] - l[0], l[3] - l[1]);
+function lineFrom(mx, my, t, len) {                    // centre, angle (ccw), length → [lx,ly,rx,ry]
+  const h = len / 2, vx = Math.cos(t), vy = -Math.sin(t);
+  return [mx - h * vx, my - h * vy, mx + h * vx, my + h * vy].map(v => Math.round(v * 10) / 10);
+}
+function spriteImage(n) {
+  if (!spriteImages[n]) { spriteImages[n] = new Image(); spriteImages[n].onload = draw; spriteImages[n].src = "sheets/" + n + ".png"; }
+  return spriteImages[n];
+}
+function drawHat(ctx, e, z, h = hat()) {
+  const img = hatImages[h.name];
+  if (!img.complete || e.visibility === "hidden") return;
+  const l = e.line, t = angleOf(l), steps = h.frames, c = h.cell, o = offsetOf(h.name);
+  const k = ((Math.round(t * 180 / Math.PI / (360 / steps)) % steps) + steps) % steps;
+  const mx = (l[0] + l[2]) / 2 + 0.5 - Math.sin(t) * o, my = (l[1] + l[3]) / 2 + 0.5 - Math.cos(t) * o;
+  ctx.drawImage(img, k * c, 0, c, c, Math.round(mx - c / 2) * z, Math.round(my - c / 2) * z, c * z, c * z);
+}
+function drawFrame(ctx, n, i, z, withHat, h, alpha = 1) {
+  const e = effective(n, i), s = D.sprites[n];
+  ctx.imageSmoothingEnabled = false;
+  if (withHat && e.visibility === "behind") drawHat(ctx, e, z, h);
+  ctx.drawImage(spriteImage(n), i * s.w, 0, s.w, s.h, 0, 0, s.w * z, s.h * z);
+  if (withHat && e.visibility === "front") { ctx.globalAlpha = alpha; drawHat(ctx, e, z, h); ctx.globalAlpha = 1; }
+}
+function showOffset() {
+  document.getElementById("offset").value = offsetOf(hat().name);
+  document.getElementById("v-offset").textContent = offsetOf(hat().name);
+}
+function currentFamily() { return FAMS[famIndex]; }
+function current() {
+  if (mode === "classes") {
+    const F = currentFamily(), [n] = F.members[Math.min(memberIndex, F.members.length - 1)];
+    return [n, fromFam(n, famFrame)];
+  }
+  return [curSprite, curFrame];
+}
+function draw() {
+  const [n, i] = current(), s = D.sprites[n], e = effective(n, i);
+  const c = document.getElementById("main"), ctx = c.getContext("2d");
+  c.width = s.w * ZOOM; c.height = s.h * ZOOM;
+  ctx.clearRect(0, 0, c.width, c.height);
+  drawFrame(ctx, n, i, ZOOM, hatOn, undefined, hatSeeThrough ? HAT_ALPHA : 1);
+  ctx.strokeStyle = "rgba(255,255,255,0.05)"; ctx.lineWidth = 1;
+  for (let x = 0; x <= s.w; x++) { ctx.beginPath(); ctx.moveTo(x * ZOOM + .5, 0); ctx.lineTo(x * ZOOM + .5, c.height); ctx.stroke(); }
+  for (let y = 0; y <= s.h; y++) { ctx.beginPath(); ctx.moveTo(0, y * ZOOM + .5); ctx.lineTo(c.width, y * ZOOM + .5); ctx.stroke(); }
+  const P = v => (v + 0.5) * ZOOM, auto = famOf(n).auto[toFam(n, i)], l = e.line;
+  ctx.setLineDash([4, 4]); ctx.strokeStyle = "rgba(224,180,76,.6)";
+  ctx.beginPath(); ctx.moveTo(P(auto[0]), P(auto[1])); ctx.lineTo(P(auto[2]), P(auto[3])); ctx.stroke();
+  if (e.orig) {
+    ctx.setLineDash([2, 3]); ctx.lineWidth = 2; ctx.strokeStyle = "rgba(95,179,240,.8)";
+    ctx.beginPath(); ctx.moveTo(P(e.orig[0]), P(e.orig[1])); ctx.lineTo(P(e.orig[2]), P(e.orig[3])); ctx.stroke();
+  }
+  ctx.setLineDash([]); ctx.lineWidth = 2;
+  ctx.strokeStyle = e.orig ? "#6fdc8c" : { auto: "#fff", family: "#5fb3f0", frame: "#c58af9" }[e.source];
+  ctx.beginPath(); ctx.moveTo(P(l[0]), P(l[1])); ctx.lineTo(P(l[2]), P(l[3])); ctx.stroke();
+  const t = angleOf(l), mx = (P(l[0]) + P(l[2])) / 2, my = (P(l[1]) + P(l[3])) / 2;
+  ctx.strokeStyle = "#e0b44c"; ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(mx - Math.sin(t) * 28, my - Math.cos(t) * 28); ctx.stroke();
+  for (const [x, y, v] of [[l[0], l[1], "--face"], [l[2], l[3], "--back"]]) {
+    ctx.fillStyle = getComputedStyle(document.body).getPropertyValue(v);
+    ctx.fillRect(Math.round(x) * ZOOM + 1, Math.round(y) * ZOOM + 1, ZOOM - 2, ZOOM - 2);
+  }
+  drawGallery(n, i); info(n, i, e); list();
+}
+function drawGallery(n, i) {
+  const s = D.sprites[n], c = document.getElementById("gallery"), ctx = c.getContext("2d");
+  const cols = 4, z = 2, cw = s.w * z, ch = s.h * z;
+  c.width = cols * cw; c.height = Math.ceil(hats.length / cols) * ch;
+  ctx.clearRect(0, 0, c.width, c.height);
+  hats.forEach((h, k) => {
+    ctx.save(); ctx.translate((k % cols) * cw, Math.floor(k / cols) * ch);
+    ctx.beginPath(); ctx.rect(0, 0, cw, ch); ctx.clip();
+    drawFrame(ctx, n, i, z, true, h);
+    ctx.fillStyle = k === hatIndex ? "#e0b44c" : "#9aa3b2"; ctx.font = "10px system-ui"; ctx.fillText(h.name, 3, ch - 4);
+    ctx.restore();
+  });
+}
+function info(n, i, e) {
+  const s = D.sprites[n], F = famOf(n), fi = D.sprites[n].fam[0];
+  if (mode === "classes") {
+    document.getElementById("title").textContent = `family #${famIndex + 1}  ×${F.members.length} sprites`;
+    document.getElementById("subtitle").textContent = `frame ${famFrame + 1} / ${F.n} – ${n}:${i}`;
+  } else {
+    document.getElementById("title").textContent = n + (s.rotation ? "  ⟳" : "");
+    document.getElementById("subtitle").textContent = `frame ${i + 1} / ${s.n} – family #${fi + 1}`;
+  }
+  const l = e.line;
+  document.getElementById("i-sprite").textContent = `${n}:${i}` + (D.sprites[n].fam[1] < 0 ? " ↺" : "");
+  document.getElementById("i-line").textContent = `L(${l[0]},${l[1]})  R(${l[2]},${l[3]})`;
+  const src = document.getElementById("i-src");
+  src.textContent = (e.orig ? "smoothing proposal (green) – was: " : "") + { auto: "automatic", family: e.interp ? "family (interpolated)" : "family frame", frame: "sprite-frame exception" }[e.source] + (e.confirmed ? " ✓" : "");
+  src.className = "src-" + (e.source === "family" ? "class" : e.source);
+  document.getElementById("i-angle").textContent = (angleOf(l) * 180 / Math.PI).toFixed(1) + "°";
+  document.getElementById("i-width").textContent = lengthOf(l).toFixed(1) + " px";
+  document.getElementById("i-view").textContent = e.view + "  (" + poseOf(n, i, "view")[1] + ")";
+  for (const [id, prop] of [["seg-view", "view"], ["seg-vis", "visibility"]]) {
+    const [v] = poseOf(n, i, prop);
+    for (const b of document.getElementById(id).children) b.classList.toggle("on", b.dataset.v === v);
+  }
+  for (const b of document.getElementById("seg-scope").children) b.classList.toggle("on", b.dataset.v === scopeNow());
+  document.getElementById("pose-src").textContent = `set by: view → ${poseOf(n, i, "view")[1]}, hat → ${poseOf(n, i, "visibility")[1]}`;
+  document.getElementById("i-vis").textContent = { front: "in front", behind: "behind the worm", hidden: "hidden" }[e.visibility];
+  const ta = document.getElementById("comment"), own = families[F.id] && families[F.id].comment !== undefined;
+  if (document.activeElement !== ta) {
+    ta.value = commentOf(F); ta.classList.toggle("suggested", !own && !!suggestedNote(F)); ta.dataset.fam = F.id;
+  }
+  document.getElementById("comment-src").textContent = own ? "own comment (empty = none)" :
+    suggestedNote(F) ? "suggested (headwear detection) – edit to keep your own" : "";
+  document.getElementById("i-class").textContent = `#${fi + 1} (${F.members.length} sprites × ${F.n} frames)`;
+  // strip: family frames (families tab) or sprite frames (sprites tab)
+  const st = document.getElementById("strip"); st.innerHTML = "";
+  for (let f = 0; f < s.n; f++) {
+    const [sn, si] = mode === "classes" ? [n, fromFam(n, f)] : [n, f];
+    const sp = document.createElement("span"), ee = effective(sn, si);
+    const key = ee.source !== "auto" && !ee.interp, fl = mode === "classes" && famLine(F.id, f);
+    sp.className = "st-" + status(sn, si) + (ee.source === "frame" ? " fr" : "") + (key ? " key" : "") + (fl && fl.ref ? " ref" : "") +
+      ((mode === "classes" ? f === famFrame : f === i) ? " cur" : "");
+    sp.title = `${sn}:${si}`;
+    sp.onclick = ev => {
+      if (mode === "classes") { famFrame = f; if (ev.shiftKey) { toggleRef(F, f); save(); } } else curFrame = f;
+      listKey = ""; draw();
+    };
+    st.appendChild(sp);
+  }
+  // slope group chips (families tab): jump between X / Xd / Xu
+  const sb = document.getElementById("siblings"); sb.innerHTML = "";
+  const r0 = D.sprites[n].fam[0];
+  if (mode === "classes" && GROUP[r0] >= 0) {
+    sb.append("slope group:");
+    for (const r of groupOf(r0)) {
+      const G = FAMS[r], t = famTally(G), b = document.createElement("button");
+      b.style.setProperty("--gc", groupColour(r));
+      b.textContent = `#${r + 1} ${G.id} ` + (t.done === G.n ? "✓" : t.todo ? "●" : "◐");
+      b.title = `${slopeOf(G)} – done ${t.done} · likely ${t.likely} · to do ${t.todo}  (B copies lines from the sibling with the most set frames)`;
+      b.className = r === r0 ? "on" : "";
+      b.onclick = () => { famIndex = r; famFrame = Math.min(famFrame, G.n - 1); memberIndex = 0; listKey = ""; draw(); b.blur(); };
+      sb.appendChild(b);
+    }
+  }
+  // member chips
+  const mb = document.getElementById("members"); mb.innerHTML = "";
+  if (mode === "classes")
+    F.members.forEach(([m, d], idx) => {
+      const b = document.createElement("button");
+      b.textContent = m + (d < 0 ? " ↺" : "") + (D.sprites[m].note ? " 🎩" : "");
+      b.title = D.sprites[m].note || "";
+      b.className = idx === memberIndex ? "on" : "";
+      b.onclick = () => { memberIndex = idx; draw(); b.blur(); };
+      mb.appendChild(b);
+    });
+}
+let listKey = "";
+function list() {
+  const f = document.getElementById("filter").value.toLowerCase(), box = document.getElementById("rows");
+  const t = tally(allFrames), tot = allFrames.length, pc = v => (100 * v / tot).toFixed(1);
+  document.getElementById("coverage").innerHTML =
+    `<span style="color:var(--ok)">✓ ${t.done}</span> · <span style="color:#d8c040">likely ${t.likely}</span> · ` +
+    `<span style="color:#d2554c">to do ${t.todo}</span> of ${tot} sprite frames`;
+  document.getElementById("bar").innerHTML =
+    `<i style="width:${pc(t.done)}%;background:var(--ok)"></i><i style="width:${pc(t.likely)}%;background:#d8c040"></i><i style="width:${pc(t.todo)}%;background:#d2554c"></i>`;
+  const todoOnly = document.getElementById("todo").checked;
+  const key = mode + "|" + f + "|" + todoOnly + "|" + (mode === "classes" ? famIndex : curSprite) + "|" + t.done + "|" + t.todo + "|" + t.likely;
+  if (key === listKey) return; listKey = key;
+  box.innerHTML = "";
+  if (mode === "classes") {
+    ORDER.forEach((r, q) => {
+      const F = FAMS[r], who = F.members.map(m => m[0]), note = commentOf(F);
+      if (f && !who.some(w => w.includes(f)) && !note.toLowerCase().includes(f)) return;
+      const ct = famTally(F);
+      if (todoOnly && !ct.todo) return;
+      const d = document.createElement("div");
+      const grp = GROUP[r] >= 0, first = grp && (q === 0 || GROUP[ORDER[q - 1]] !== GROUP[r]);
+      d.className = "row" + (r === famIndex ? " active" : "") + (grp ? " grp" : "") + (first ? " grp-first" : "");
+      d.style.setProperty("--gc", groupColour(r));
+      d.title = (grp ? `slope group: ${groupOf(r).map(x => "#" + (x + 1) + " " + FAMS[x].id).join(" · ")}\n` : "") + `${who.join(", ")}\nframes: done ${ct.done} · likely ${ct.likely} · to do ${ct.todo}` + (note ? "\n" + note : "");
+      d.innerHTML = `<i class="dot st-${worst(ct)}"></i><span>#${r + 1}</span>${grp ? `<span class="slope">${{ flat: "▬ flat", d: "◢ d", u: "◣ u" }[slopeOf(F)] || "·"}</span>` : ""}${note ? `<span class="note">💬</span>` : ""}<span class="who">${who.slice(0, 4).join(", ")}${who.length > 4 ? " …" : ""}</span><span class="n">${USAGE ? `<span title="share of worm-sprite draws in ${USAGE.replays} replays">${usageLabel(r)}</span> · ` : ""}${who.length}×${F.n}</span>`;
+      d.onclick = () => { famIndex = r; famFrame = 0; memberIndex = 0; previewFrame = 0; draw(); };
+      box.appendChild(d);
+    });
+  } else {
+    for (const n of names) {
+      if (f && !n.includes(f)) continue;
+      const ct = tally(spriteFrames(n));
+      if (todoOnly && !ct.todo) continue;
+      const d = document.createElement("div");
+      d.className = "row" + (n === curSprite ? " active" : "");
+      d.title = `done ${ct.done} · likely ${ct.likely} · to do ${ct.todo}`;
+      d.innerHTML = `<i class="dot st-${worst(ct)}"></i><span style="flex:1">${n}</span><span class="n">${ct.done}/${ct.likely}/${ct.todo}</span>`;
+      d.onclick = () => { curSprite = n; curFrame = 0; previewFrame = 0; draw(); };
+      box.appendChild(d);
+    }
+  }
+}
+setInterval(() => {
+  const [n, i] = current(), s = D.sprites[n], c = document.getElementById("preview"), ctx = c.getContext("2d");
+  c.width = s.w * PREVIEW_ZOOM; c.height = s.h * PREVIEW_ZOOM;
+  ctx.clearRect(0, 0, c.width, c.height);
+  previewFrame = playing ? (previewFrame + 1) % s.n : i;
+  drawFrame(ctx, n, previewFrame, PREVIEW_ZOOM, hatOn);
+}, 1000 / 12);
+
+// ---- editing ---------------------------------------------------------------
+function message(t) { const m = document.getElementById("message"); m.textContent = t; setTimeout(() => { if (m.textContent === t) m.textContent = ""; }, 2500); }
+function editLine(fn) {
+  const [n, i] = current(), line = effective(n, i).line.slice();
+  fn(line);
+  if (mode === "classes" && !(frameException(n, i) && frameException(n, i).line)) setFamLine(famIdOf(n), toFam(n, i), line);
+  else setFrameLine(n, i, line);
+}
+// reference frames (D / Shift+click in the strip, aik 2026-12-02): marked family frames that G
+// interpolates between – then every frame between two references is overwritten, green or not
+// (Ctrl+Z undoes). Without references: as before, between edited/confirmed (not interpolated) frames.
+function toggleRef(F, f) {
+  const st = famState(F.id), [n] = current();
+  if (!st.lines[f]) st.lines[f] = { line: effective(n, fromFam(n, f)).line.slice(), confirmed: false };
+  if (st.lines[f].ref) delete st.lines[f].ref; else { st.lines[f].ref = true; delete st.lines[f].interp; }
+  const cnt = Object.values(st.lines).filter(e => e.ref).length;
+  message(`frame ${f + 1} ${st.lines[f].ref ? "is a reference" : "no longer a reference"} (${cnt} in this family)`);
+}
+// linear interpolation of the family lines between reference frames, or else between
+// edited/confirmed key frames (not interpolated ones)
+function interpolate(F) {
+  const st = famState(F.id), all = Object.keys(st.lines).map(Number).sort((a, b) => a - b);
+  const refs = all.filter(k => st.lines[k].ref), keys = refs.length >= 2 ? refs : all.filter(k => !st.lines[k].interp);
+  if (refs.length === 1) { message("only one reference frame – mark at least two (D)"); return; }
+  if (keys.length < 2) { message("set at least two frames first"); return; }
+  // current frame strictly between two keys → only that stretch (aik 2026-12-02), else all of them
+  const seg = keys.findIndex((a, j) => j + 1 < keys.length && a < famFrame && famFrame < keys[j + 1]);
+  let filled = 0;
+  for (let j = seg >= 0 ? seg : 0; j + 1 < keys.length && (seg < 0 || j === seg); j++) {
+    const a = keys[j], b = keys[j + 1], la = st.lines[a].line, lb = st.lines[b].line;
+    const ta = angleOf(la); let tb = angleOf(lb);
+    while (tb - ta > Math.PI) tb -= 2 * Math.PI;
+    while (tb - ta < -Math.PI) tb += 2 * Math.PI;
+    const ma = [(la[0] + la[2]) / 2, (la[1] + la[3]) / 2], mb = [(lb[0] + lb[2]) / 2, (lb[1] + lb[3]) / 2];
+    for (let k = a + 1; k < b; k++) {
+      const u = (k - a) / (b - a);
+      st.lines[k] = { line: lineFrom(ma[0] + u * (mb[0] - ma[0]), ma[1] + u * (mb[1] - ma[1]), ta + u * (tb - ta),
+                                     lengthOf(la) + u * (lengthOf(lb) - lengthOf(la))), confirmed: false, interp: true };
+      filled++;
+    }
+  }
+  message(`${filled} frames interpolated` + (seg >= 0 ? ` between frames ${keys[seg] + 1} and ${keys[seg + 1] + 1} only` :
+          refs.length >= 2 ? ` between ${refs.length} references` : "") + " – check and confirm");
+}
+// smoothing proposal for a family (O shows it, Shift+O applies it); see smooth.js
+function familyInput(F) {
+  return [...Array(F.n).keys()].map(k => {
+    const fl = famLine(F.id, k);
+    if (fl) return { line: fl.line, kind: fl.interp ? "auto" : "aik" };
+    return { line: F.auto[k].map(v => Math.round(v)), kind: F.conf[k] ? "auto" : "doubtful" };
+  });
+}
+function propose(F) {
+  const input = familyInput(F), lines = WKSmooth.smoothFamily(input, F.motion);
+  const shifts = lines.map((l, k) => WKSmooth.maxShift(l, input[k].line));
+  proposal = { id: F.id, lines };
+  const changed = shifts.filter(x => x > 0.5).length;
+  message(`smoothed: ${changed} of ${F.n} frames move > 0.5 px (max ${Math.max(...shifts).toFixed(1)} px) – ` +
+          `Shift+O applies, O / Esc discards`);
+}
+function applyProposal(F) {
+  if (!proposal || proposal.id !== F.id) propose(F);
+  const st = famState(F.id), input = familyInput(F);
+  let n = 0;
+  proposal.lines.forEach((l, k) => {
+    if (WKSmooth.maxShift(l, input[k].line) <= 0.3 && st.lines[k]) return;   // unchanged: keep status
+    st.lines[k] = { line: l, confirmed: false, interp: true }; n++;
+  });
+  proposal = null;
+  message(`${n} frames smoothed (yellow) – watch the preview, then confirm (Shift+Enter)`);
+}
+// slope variants (X / Xd / Xu): take the lines of the sibling with the most set frames, moved by
+// the tracked head motion; confirmed frames stay
+function fromSibling(F) {
+  const sibs = Object.entries(F.siblings || {});
+  if (!sibs.length) { message("no sibling family (slope variant) for this one"); return; }
+  const setCount = id => Object.values((families[id] || {}).lines || {}).filter(e => !e.interp).length;
+  const [gid, map] = sibs.reduce((a, b) => setCount(b[0]) > setCount(a[0]) ? b : a);
+  if (!setCount(gid)) { message(`sibling family #${FAMS.findIndex(G => G.id === gid) + 1} has no lines yet`); return; }
+  const st = famState(F.id);
+  let n = 0, weak = 0, kept = 0;
+  const missing = [];
+  const green = map.filter((m, j) => st.lines[j] && st.lines[j].confirmed).length;
+  const force = green === map.length && confirm(`all ${green} frames of #${famIndex + 1} are green (confirmed) – overwrite them anyway?`);
+  map.forEach((m, j) => {
+    const src = famLine(gid, m[0]);
+    if (!force && st.lines[j] && st.lines[j].confirmed) { kept++; return; }
+    if (!src) { missing.push(j + 1); return; }
+    st.lines[j] = { line: WKSmooth.fromSibling(src.line, m), confirmed: false, interp: true }; n++;
+    if (m[4] < WKSmooth.USABLE) weak++;
+  });
+  message(`${n} frames taken from family #${FAMS.findIndex(G => G.id === gid) + 1}` +
+          (weak ? ` (${weak} without motion – head match too weak)` : "") +
+          (kept ? `, ${kept} confirmed kept` : "") +
+          (missing.length ? `, NOT taken (no line in source): frames ${missing.join(",")}` : "") + " – check and confirm");
+}
+// any family (Shift+B, number asked): take its lines as a starting point. The head sits elsewhere
+// in other animations, so the lines are moved by one constant offset – the median difference of
+// the two families' automatic lines (constant = no new jitter). Frame counts may differ (mapped
+// proportionally). Confirmed frames stay.
+function fromFamily(F) {
+  const ans = prompt(`copy hat lines into #${famIndex + 1} ${F.id} from family # (append "=" for no shift):`,
+                     lastCopySource || "");
+  if (!ans) return;
+  const raw = ans.trim().replace(/^#/, ""), noShift = raw.endsWith("="), r = parseInt(raw, 10) - 1;
+  if (!(r >= 0 && r < FAMS.length) || r === famIndex) { message(`no other family #${raw}`); return; }
+  lastCopySource = raw;
+  const S = FAMS[r], set = Object.values((families[S.id] || {}).lines || {}).filter(e => !e.interp).length;
+  const srcLine = k => { const fl = famLine(S.id, k); return fl ? fl.line : S.auto[k].map(v => Math.round(v)); };
+  const map = j => Math.min(S.n - 1, Math.round(j * S.n / F.n));
+  const mid = l => [(l[0] + l[2]) / 2, (l[1] + l[3]) / 2];
+  const med = a => { const b = a.slice().sort((x, y) => x - y); return b[b.length >> 1]; };
+  let dx = 0, dy = 0;
+  if (!noShift) {
+    const all = [...Array(F.n).keys()], sure = all.filter(j => F.conf[j] && S.conf[map(j)]);
+    const d = (sure.length >= 3 ? sure : all).map(j => { const a = mid(F.auto[j]), b = mid(S.auto[map(j)]); return [a[0] - b[0], a[1] - b[1]]; });
+    if (d.length) { dx = Math.round(med(d.map(v => v[0]))); dy = Math.round(med(d.map(v => v[1]))); }
+  }
+  const st = famState(F.id);
+  const green = [...Array(F.n).keys()].filter(j => st.lines[j] && st.lines[j].confirmed).length;
+  const force = green === F.n && confirm(`all ${F.n} frames of #${famIndex + 1} are green (confirmed) – overwrite them anyway?`);
+  let n = 0, kept = 0;
+  for (let j = 0; j < F.n; j++) {
+    if (!force && st.lines[j] && st.lines[j].confirmed) { kept++; continue; }
+    const l = srcLine(map(j));
+    st.lines[j] = { line: [l[0] + dx, l[1] + dy, l[2] + dx, l[3] + dy], confirmed: false, interp: true }; n++;
+  }
+  message(`${n} frames from #${r + 1} ${S.id}` + (set ? "" : " (only automatic lines there!)") +
+          (S.n !== F.n ? ` (${S.n} → ${F.n} frames)` : "") + `, shifted ${dx}/${dy} px` +
+          (kept ? `, ${kept} green frames kept (all green → asks to overwrite)` : "") + " – check and confirm");
+}
+let lastCopySource = "";
+// rotating families (spin.js from tools/spin.py: wroll, wbatrope, wfly3, wbackflp …): every frame is
+// roughly frame 0 rotated about the cell centre by a measured angle and shifted a bit – so the current
+// frame's line, carried along likewise, is a good base for every frame (rigid ones like the rope:
+// median 0.5 px against aik's hand lines; deforming ones like the backflip need checking).
+// Old spin.js format {step} = uniform k·step, no shift. Confirmed frames stay.
+function spinFamily(F) {
+  const sp = SPIN[F.id];
+  if (!sp) { message("not a rotating family (see tools/spin.py)"); return; }
+  const T = sp.frames || Array.from({ length: F.n }, (_, k) => [k * sp.step, 0, 0]);
+  const [n0] = current(), s = D.sprites[n0], cx = s.w / 2 - 0.5, cy = s.h / 2 - 0.5;
+  const L = effective(n0, fromFam(n0, famFrame)).line, st = famState(F.id), f = T[famFrame];
+  // frame f → frame j: undo f's shift, rotate by a_j − a_f about the centre, apply j's shift
+  const carry = (x, y, j) => {
+    const t = (T[j][0] - f[0]) * Math.PI / 180, ux = x - f[1] - cx, uy = y - f[2] - cy;
+    return [cx + ux * Math.cos(t) + uy * Math.sin(t) + T[j][1], cy - ux * Math.sin(t) + uy * Math.cos(t) + T[j][2]];
+  };
+  let n = 0;
+  for (let j = 0; j < F.n; j++) {
+    if (j === famFrame || (st.lines[j] && st.lines[j].confirmed)) continue;
+    const line = [...carry(L[0], L[1], j), ...carry(L[2], L[3], j)].map(v => Math.round(v * 10) / 10);
+    st.lines[j] = { line, confirmed: false, interp: true }; n++;
+  }
+  if (!st.lines[famFrame]) st.lines[famFrame] = { line: L.slice(), confirmed: false };
+  message(`${n} frames rotated from frame ${famFrame + 1}` + (sp.frames ? ` (measured, IoU ≥ ${sp.min})` : ` (${sp.step > 0 ? "+" : ""}${sp.step}°/frame)`) + " – check and confirm");
+}
+// line of the previous (d = −1) / next (d = +1) frame of the current family or sprite; wraps
+// around at the ends (loops like breathing: first ↔ last frame)
+function neighbour(d) {
+  const [n] = current(), cnt = mode === "classes" ? currentFamily().n : D.sprites[n].n;
+  const at = mode === "classes" ? famFrame : curFrame, j = (at + d + cnt) % cnt;
+  const si = mode === "classes" ? fromFam(n, j) : j;
+  return { line: effective(n, si).line.slice(), label: (j + 1) + (at + d !== j ? " (wrapped)" : "") };
+}
+// halfway between two lines: centre, angle (shortest way) and width averaged
+function mixLines(a, b) {
+  const p = WKSmooth.toParams(a), q = WKSmooth.toParams(b);
+  let dt = q.t - p.t;
+  while (dt > 180) dt -= 360;
+  while (dt < -180) dt += 360;
+  return WKSmooth.fromParams({ mx: (p.mx + q.mx) / 2, my: (p.my + q.my) / 2, t: p.t + dt / 2, w: (p.w + q.w) / 2 });
+}
+function rotate(line, dir) {                         // one hat rotation step (360/32 = 11.25°)
+  const t = angleOf(line) + dir * Math.PI / 16;
+  return lineFrom((line[0] + line[2]) / 2, (line[1] + line[3]) / 2, t, lengthOf(line));
+}
+function pixelAt(e) { const r = e.target.getBoundingClientRect(); return [Math.floor((e.clientX - r.left) / ZOOM), Math.floor((e.clientY - r.top) / ZOOM)]; }
+let dragging = null;
+const main = document.getElementById("main");
+main.addEventListener("contextmenu", e => e.preventDefault());
+main.addEventListener("mousedown", e => {
+  proposal = null;
+  const [x, y] = pixelAt(e), [n, i] = current(), l = effective(n, i).line;
+  // R (red) catches clicks within R_SNAP px (aik 2026-12-02: left clicks near R kept moving L);
+  // L only within 1.5 px; if both are in reach, the nearer one wins; otherwise the button decides
+  const dL = Math.hypot(x - l[0], y - l[1]), dR = Math.hypot(x - l[2], y - l[3]);
+  const nearR = dR <= R_SNAP && !(dL <= 1.5 && dL < dR), nearL = !nearR && dL <= 1.5;
+  dragging = nearL ? 0 : nearR ? 2 : e.button === 2 ? 2 : 0;
+  editLine(line => { line[dragging] = x; line[dragging + 1] = y; }); draw();
+});
+main.addEventListener("mousemove", e => {
+  if (dragging === null) return;
+  const [x, y] = pixelAt(e), [n, i] = current(), l = effective(n, i).line;
+  if (l[dragging] !== x || l[dragging + 1] !== y) { editLine(line => { line[dragging] = x; line[dragging + 1] = y; }); draw(); }
+});
+window.addEventListener("mouseup", () => { if (dragging !== null) { dragging = null; save(); } });
+
+function setMode(m) {
+  if (m === mode) return;
+  const [n, i] = current();
+  if (m === "sprites") { curSprite = n; curFrame = i; }
+  else { famIndex = D.sprites[n].fam[0]; famFrame = toFam(n, i); memberIndex = Math.max(0, FAMS[famIndex].members.findIndex(x => x[0] === n)); }
+  mode = m; listKey = ""; scope = null;
+  document.getElementById("tab-classes").classList.toggle("on", m === "classes");
+  document.getElementById("tab-sprites").classList.toggle("on", m === "sprites");
+  draw();
+}
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA") {
+    if (e.key === "Escape") e.target.blur();
+    return;
+  }
+  const k = e.key.toLowerCase();
+  // a shown smoothing proposal survives only looking around; anything else discards it
+  if (proposal && !(k === "o" || k === "shift" || k === "p" || k === "h" || k === "t" || k === "m" || k === "arrowleft" || k === "arrowright")) {
+    proposal = null;
+    if (k === "escape") { message("proposal discarded"); listKey = ""; draw(); return; }
+  }
+  const [n, i] = current(), F = famOf(n), fk = toFam(n, i);
+  if ((e.ctrlKey || e.metaKey) && k === "z") { undo(); listKey = ""; draw(); e.preventDefault(); return; }
+  if (k === "tab") { setMode(mode === "classes" ? "sprites" : "classes"); e.preventDefault(); return; }
+  if ((k === "enter" || k === " ") && e.shiftKey && mode === "classes") {
+    const st = famState(F.id);
+    for (let f = 0; f < F.n; f++) st.lines[f] = { line: effective(n, fromFam(n, f)).line.slice(), confirmed: true };
+    message(`family #${famIndex + 1} confirmed (${F.n} frames)`);
+    const next = nextFam(G => famTally(G).done < G.n);
+    if (next >= 0) { famIndex = next; famFrame = 0; memberIndex = 0; }
+  } else if (k === "backspace" && mode === "classes") {
+    // change of mind: green → yellow, lines stay (G may overwrite them again), reference marks stay
+    const st = famState(F.id), all = e.shiftKey ? [...Array(F.n).keys()] : [famFrame];
+    let c = 0;
+    for (const f of all) {
+      const cur = st.lines[f];
+      if (!cur || !cur.confirmed) continue;
+      st.lines[f] = Object.assign({ line: cur.line.slice(), confirmed: false, interp: true }, cur.ref ? { ref: true } : {}); c++;
+    }
+    message(e.shiftKey ? `family #${famIndex + 1}: ${c} green frames back to yellow (lines kept)`
+                       : (c ? `frame ${famFrame + 1} back to yellow` : `frame ${famFrame + 1} is not green`));
+    e.preventDefault();
+  } else if (k === "enter" || k === " ") {
+    const fx = frameException(n, i);
+    if (fx && fx.line) fx.confirmed = true;
+    else if (mode === "classes") {
+      const st = famState(F.id), cur = st.lines[fk];
+      st.lines[fk] = Object.assign({ line: effective(n, i).line.slice(), confirmed: true }, cur && cur.ref ? { ref: true } : {});
+    } else { frames[n] = frames[n] || {}; frames[n][i] = Object.assign(frames[n][i] || {}, { line: effective(n, i).line.slice(), confirmed: true }); }
+    if (mode === "classes") { if (famFrame < F.n - 1) famFrame++; else message(`family #${famIndex + 1}: last frame`); }
+    else if (curFrame < D.sprites[n].n - 1) curFrame++; else message(`${n} done ✓`);
+  } else if (k === "arrowleft" || k === "arrowright") {
+    const d = k === "arrowleft" ? -1 : 1;
+    if (mode === "classes") famFrame = Math.max(0, Math.min(F.n - 1, famFrame + d));
+    else curFrame = Math.max(0, Math.min(D.sprites[curSprite].n - 1, curFrame + d));
+  } else if (k === "arrowup" || k === "arrowdown") {
+    const d = k === "arrowup" ? -1 : 1;
+    if (mode === "classes") { famIndex = ORDER[Math.max(0, Math.min(ORDER.length - 1, orderPos(famIndex) + d))]; famFrame = 0; memberIndex = 0; previewFrame = 0; }
+    else { curSprite = names[Math.max(0, Math.min(names.length - 1, names.indexOf(curSprite) + d))]; curFrame = 0; previewFrame = 0; }
+  } else if (k === "m" && mode === "classes") {
+    const m = F.members.length; memberIndex = (memberIndex + (e.shiftKey ? m - 1 : 1)) % m;
+  } else if (k.length === 1 && "ijkl".includes(k)) {
+    const [dx, dy] = { i: [0, -1], k: [0, 1], j: [-1, 0], l: [1, 0] }[k];
+    editLine(line => { line[0] += dx; line[2] += dx; line[1] += dy; line[3] += dy; });
+  } else if (k === "q" || k === "e") {
+    editLine(line => { const r = rotate(line, k === "q" ? 1 : -1); for (let j = 0; j < 4; j++) line[j] = r[j]; });
+  } else if (k === "g" && mode === "classes") interpolate(F);
+  else if (k === "d" && mode === "classes") toggleRef(F, famFrame);
+  else if (k === "o" && e.shiftKey) applyProposal(F);
+  else if (k === "o") { if (proposal && proposal.id === F.id) { proposal = null; message("proposal hidden"); } else propose(F); }
+  else if (k === "r" && mode === "classes") spinFamily(F);
+  else if (k === "b" && e.shiftKey && mode === "classes") fromFamily(F);
+  else if (k === "b") fromSibling(F);
+  else if (k === "a") {
+    const fx = frameException(n, i);
+    if (fx && fx.line) { delete fx.line; delete fx.confirmed; message("sprite-frame exception removed → family / auto"); }
+    else if (famLine(F.id, fk)) { delete families[F.id].lines[fk]; message("family frame reset → automatic"); }
+  } else if (k === "c" || k === "v") {
+    const nb = neighbour(k === "c" ? -1 : 1);
+    editLine(line => nb.line.forEach((v, j) => { line[j] = v; }));
+    message(`copied from ${k === "c" ? "previous" : "next"} frame ${nb.label}`);
+  } else if (k === "x") {
+    const a = neighbour(-1), b = neighbour(1), m = mixLines(a.line, b.line);
+    editLine(line => m.forEach((v, j) => { line[j] = v; }));
+    message(`mix of frames ${a.label} and ${b.label}`);
+  } else if (k === "w") setPose(n, i, "view", VIEWS[(VIEWS.indexOf(effective(n, i).view) + 1) % VIEWS.length]);
+  else if (k === "s") setPose(n, i, "visibility", { front: "behind", behind: "hidden", hidden: "front" }[effective(n, i).visibility]);
+  else if (k === "f") {
+    const fx = frameException(n, i);
+    if (!(fx && fx.line)) setFrameLine(n, i, effective(n, i).line.slice());
+    setMode("sprites"); message("editing this sprite frame only (exception)");
+  } else if (k === "n") {
+    if (mode === "classes") {
+      const kk = [...Array(F.n).keys()].find(f => f > famFrame && famStatus(F, f) === "todo");
+      if (kk !== undefined) famFrame = kk;
+      else {
+        const r = nextFam(G => famTally(G).todo);
+        if (r >= 0) { famIndex = r; memberIndex = 0; famFrame = [...Array(FAMS[r].n).keys()].find(f => famStatus(FAMS[r], f) === "todo") || 0; }
+        else message("no red frame below this one");
+      }
+    } else {
+      const pos = allFrames.findIndex(([a, b]) => a === n && b === i);
+      const next = allFrames.slice(pos + 1).find(([a, b]) => status(a, b) === "todo");
+      if (next) [curSprite, curFrame] = next; else message("no red frame after this one");
+    }
+  } else if (k === "h" && e.shiftKey) { hatSeeThrough = !hatSeeThrough; message(hatSeeThrough ? "hat see-through" : "hat solid"); }
+  else if (k === "h") hatOn = !hatOn;
+  else if (k === "t") { hatIndex = (hatIndex + 1) % hats.length; document.getElementById("hatselect").value = hatIndex; showOffset(); }
+  else if (k === "p") playing = !playing;
+  else return;
+  e.preventDefault(); listKey = ""; save(); draw();
+});
+for (const [id, prop] of [["seg-view", "view"], ["seg-vis", "visibility"]])
+  for (const b of document.getElementById(id).children)
+    b.onclick = () => { const [n, i] = current(); setPose(n, i, prop, b.dataset.v); listKey = ""; save(); draw(); b.blur(); };
+for (const b of document.getElementById("seg-scope").children)
+  b.onclick = () => { scope = b.dataset.v; draw(); b.blur(); };
+document.getElementById("tab-classes").onclick = () => setMode("classes");
+document.getElementById("tab-sprites").onclick = () => setMode("sprites");
+document.getElementById("filter").addEventListener("input", () => { listKey = ""; list(); });
+const ta = document.getElementById("comment");
+ta.addEventListener("input", () => { famState(ta.dataset.fam).comment = ta.value; ta.classList.remove("suggested"); });
+ta.addEventListener("change", () => { save(); listKey = ""; draw(); });
+document.getElementById("todo").addEventListener("change", e => { listKey = ""; list(); e.target.blur(); });
+document.getElementById("offset").addEventListener("input", e => { settings.offset[hat().name] = +e.target.value; showOffset(); save(); draw(); });
+const select = document.getElementById("hatselect");
+hats.forEach((h, k) => { const o = document.createElement("option"); o.value = k; o.textContent = h.name; select.appendChild(o); });
+select.addEventListener("change", e => { hatIndex = +e.target.value; showOffset(); draw(); e.target.blur(); });
+document.getElementById("export").onclick = () => {
+  const b = new Blob([JSON.stringify(exportData(), null, 1)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "anchors.json"; a.click();
+  message("anchors.json saved");
+};
+document.getElementById("import").onclick = () => document.getElementById("file").click();
+document.getElementById("file").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(t => { apply(JSON.parse(t)); save(); listKey = ""; draw(); message("loaded: " + f.name); })
+         .catch(err => message("not loaded: " + err.message));
+};
+
+load();
+showOffset();
+draw();
+</script>
+</body>
+</html>

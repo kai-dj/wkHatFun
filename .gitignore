@@ -1,0 +1,14 @@
+# build output
+dll/build/
+# MinHook checkout (see README → Building)
+third_party/
+# copied from your own W:A installation by tools/setup.py – Team17 files, never commit
+game/
+# generated from your own game files by tools/export_editor.py – Team17 graphics, never commit
+editor/sheets/
+editor/hats/
+# hat previews / local output
+hats/*/*_preview.png
+log/
+__pycache__/
+*.pyc

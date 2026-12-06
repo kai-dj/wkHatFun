@@ -1,0 +1,103 @@
+# Status – alpha (0.1.0-alpha)
+
+Short version: hats are drawn on worms in game, follow the worm through most animations, and can be
+assigned per team and per worm. The hat *positions* are hand-placed for the animations you see most
+(~82 % of all worm frames). Ten hats ship. Layering, masks and a hotkey are still missing.
+
+Tested only with W:A **3.8.1 (CD and Steam) under Wine/Proton on Linux**. Native Windows has not been
+tested yet; feedback there is very welcome.
+
+## Works
+
+- Hats on all 574 worm sprites (9,425 frames), rotated and mirrored with the worm, including spinning
+  animations (backflip, roll, flying).
+- Frame selection like the game (loop / hold last frame / ping-pong) – the hat stays in step.
+- Hats per team and per worm name (`User\Teams\wkHatFun-hats.ini`), default hat for everyone else.
+- Any game sprite with rotation frames can be a hat (sheep, homing missile …).
+- Own hat sprites: `.png` → rotation sheet → `.spr` in the game palette, loaded from the data folder.
+- Hat-line editor with animation families, interpolation, smoothing, copy between slope variants.
+- Purely local and cosmetic: no desync, works online and in replays.
+
+## Still open
+
+**Before the beta**
+
+- [ ] **Hat lines for the remaining 129 sprites** (axes, bows, cow, bungee, fire punch, hand gun,
+      jetpack, kamikaze, minigun, …). They use automatic lines now and are often off.
+- [ ] **Hats jitter in places** – even where the lines were placed by hand with care. It is tedious
+      pixel work over thousands of frames, and even the most worked-on animations are still rough in
+      places. To do: sub-pixel points, smoothing, a second pass, `SnapToPixel=0/1` compared in game.
+- [ ] **Pose flags are not set anywhere**: visibility (in front / behind / hidden) and view (side /
+      front / back) are all at their defaults. So the hat is drawn *over* the parachute canopy, worms
+      turning away still show the hat from the side, etc. This is expected for now.
+- [ ] **Masks** for things that should cover the hat: hand, petrol bomb, white flag, welding mask, sheep
+      launcher … (first proof of concept planned only for the most visible cases).
+- [ ] **Hotkey** to toggle hats in game (today: `HatsEnabled=0` in the ini).
+- [ ] **Hats cover labels above the worm**: name/health, and the jetpack fuel display too. Not decided
+      yet; one idea is to move the labels up by the hat's height.
+- [ ] **More hats.** Ten ship (mushroom helmet, black / purple / party top hat, red and green bobble hat,
+      pirate hat, crown, wizard hat, calibration). Contributions welcome.
+- [ ] Tidy up the tools and document the editor properly.
+- [ ] Native Windows test, prebuilt release zip with install notes.
+
+**Open question: the 5 free palette slots**
+
+W:A's sprite palette has 110 slots. In every game we measured (87 replays, all kinds of schemes and
+maps) 105 were used and the same 5 stayed free from loading until the end. wkHatFun currently takes
+2 of them for the purple top hats (`HatColourSlots=2`); every other hat colour is mapped to the
+nearest colour the game already has.
+
+- Are these 5 slots really never needed by the game (some sprite loaded later, special effects,
+  missions, other WormKits)? If not, a sprite that needs them would come out white.
+- If they are safe to use, hats could fill the palette's gaps: purple (only 4 shades), cyan
+  (3 shades), mid olive (none).
+
+If you know W:A's renderer: answers in the TUS thread or an issue are very welcome.
+
+**Known special cases**
+
+- `wdrill` / `wdrlbak*`: the line follows the wobbling yellow hard hat on purpose, not the brow.
+- `wicelook` / `wiceglnt` (frozen): the hat sits on top of the ice block.
+- `wtwang` (worm stuck in the ground): the first part needs a hat independent of the head, or none.
+- Teleport (`wteldsv` …): the worm shrinks and gets a rainbow; the hat should at least shrink with it.
+- `wbghead` (head inflates), `wtache` (brows taken off as a moustache), `wscrtch` (scratching the
+  head): candidates for hat scaling and hand masks.
+- Animations where the worm already wears something (Robin Hood hat on `wbow`, bandana, welding mask,
+  hard hat): `HideHeadwear` (experimental) can remove some of it, but only for the hard hat so far.
+
+**After the beta (ideas, no promises)**
+
+- More reference lines (eyes, mouth) so glasses and the like don't hang on the brow line.
+- Several items per worm, body items, reskins.
+- Optional hat sync via the lobby, so others see your hats without setting them up.
+- Hats on weapons as an easter egg.
+- Editor previews from any hat you have (e.g. synced ones), with a choice of which hats to preview.
+
+## Who made what
+
+This project was built with heavy AI assistance (Claude). Here is what has actually been done or
+checked by a human (aik):
+
+| mark | meaning |
+|---|---|
+| ✋ | **handmade**: done by aik |
+| 👀 | **checked**: AI-made, then checked by aik by use, in game or in the editor (not a line-by-line code review) |
+| 🤖 | **AI, unreviewed**: works as far as it's used, but nobody has looked at it closely ("vibe-coded") |
+
+| part | | notes |
+|---|---|---|
+| Concept and design (hat line, families, per-team/worm assignment, palette approach, file formats) | ✋ | aik's decisions; implemented with AI |
+| Hat lines in `anchors.json` – 445 sprites / 7,706 frames | ✋ | placed by aik in the editor; copy/interpolation helped, every family was looked at. "Confirmed" means *good enough for the beta*, not pixel-perfect – hats can still jitter |
+| Hat lines for the other 129 sprites | 🤖 | automatic brow detection (calibrated against 48 frames aik marked by hand, median error 0.6 px) |
+| Animation families | 👀 | grouped automatically (`tools/families.py`), reviewed and corrected by aik while editing |
+| DLL (`dll/src/`) | 👀 | behaviour tested in game by aik: assignment per team/worm, rotations (aiming, backflip, roll), breathing loop, own hat sprites and palette, the "hat flips when aiming up" fix. Code not reviewed line by line |
+| `HideHeadwear` + `masks.txt` / `tools/masks.py` | 🤖 | experimental, off by default |
+| Editor (`editor/`) | 👀 | built to aik's spec and used by aik for many hours of hat-line work; bugs found that way were fixed. Code not reviewed |
+| `tools/wadir.py`, `tools/waspr.py` | 👀 | automatic round trip over all 770 game sprites (`tools/test_waspr.py`) |
+| `tools/hatgen.py`, `hat2spr.py` | 👀 | outputs checked by aik in game and in previews |
+| `tools/export_editor.py`, `export_anchors.py`, `brows.py`, `families.py`, `motion.py`, `spin.py` | 👀 / 🤖 | part of the daily workflow, outputs checked in the editor and in game; code unreviewed |
+| Hat `mushroom-helmet`, `purple-top-hat`, `party-top-hat` | 👀 | shapes from aik's Worms Reloaded favourites, shrunk to game size and recoloured to the W:A palette (colours chosen by aik) |
+| Hats `black-top-hat`, `bobble-hat(-green)`, `pirate-hat`, `crown`, `wizard-hat` | 🤖 | drawn from scratch by script (`hats/source/*.py`), checked by aik in game (pirate hat, crown, wizard hat, green bobble hat: not yet) |
+| `tools/pixelhat.py` | 🤖 | pixel-exact variant of hatgen; used once for a test |
+| Hat `calibration` | 🤖 | test hat: grey dome, red brim line, green = face side |
+| Docs | 👀 | AI-drafted from development notes, read and corrected by aik |
