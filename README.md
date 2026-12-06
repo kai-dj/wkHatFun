@@ -17,6 +17,10 @@ The game's own sprites work as hats too – here the helmeted sheep from the She
 
 ![Sheep hats in a replay](docs/sheep-hat.gif)
 
+**Make your own hat in the browser:** **[kai.dj/worms/hatmaker](https://kai.dj/worms/hatmaker/)** –
+drop in a picture, get a hat sprite (`.spr`) plus the lines for the ini files. Alpha as well; it runs
+completely in your browser, nothing is uploaded. Its source is in [`hatmaker/`](hatmaker/).
+
 *Why?* In Worms Reloaded my worms wore the olive "Tommy" helmet and looked exactly like little
 mushrooms, and the team names only made sense with them. W:A never had hats. Now it does.
 
@@ -28,6 +32,7 @@ mushrooms, and the team names only made sense with them. W:A never had hats. Now
 | `anchors.txt` | **hat lines** for every worm sprite frame, read by the DLL (generated from `anchors.json`) |
 | `anchors.json` | editor file: hand-placed hat lines per animation family |
 | `masks.txt` | pixel masks of the game's own headwear (experimental `HideHeadwear`) |
+| `hatmaker/` | the web hat maker (plain HTML + JavaScript, same steps as `hatgen.py` + `hat2spr.py`) |
 | `config/` | `wkHatFun.ini` (settings + hat catalogue), example team assignment |
 | `hats/` | the hats that ship (mushroom helmet, top hats, bobble hats, pirate hat, crown, wizard hat, calibration hat), hat palettes |
 | `editor/` | browser-based hat-line editor (needs a one-time export from your game files, see below) |
@@ -94,6 +99,9 @@ python3 tools/export_anchors.py editor/data.js anchors.json anchors.txt
 The editor is keyboard-driven; the key list is shown in the editor itself.
 
 ## Making hats
+
+The easy way: the **[web hat maker](https://kai.dj/worms/hatmaker/)** (or open `hatmaker/index.html`
+from a local web server). The command-line tools below do the same with more options:
 
 ```sh
 # image (PNG with alpha, any size) → 32 rotation frames at W:A pixel size, with outline

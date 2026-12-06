@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wkHatFun hat maker (ALPHA)</title>
+<style>
+  :root { --bg: #1d2026; --panel: #272b33; --text: #e6e6e6; --dim: #9aa0aa; --accent: #c8a2d6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--text); }
+  main { max-width: 980px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 22px; margin: 8px 0 12px; }
+  h1 small { color: var(--dim); font-weight: normal; font-size: 14px; }
+  a { color: var(--accent); }
+  .alpha { border: 4px solid #e0b000; border-radius: 6px; padding: 12px 16px; margin-bottom: 16px;
+           background: repeating-linear-gradient(-45deg, #3a2f00 0 18px, #2c2400 18px 36px); }
+  .alpha b.big { display: block; font-size: 24px; letter-spacing: 1px; color: #ffd84a; margin-bottom: 4px; }
+  .alpha ul { margin: 6px 0; padding-left: 20px; }
+  .alpha label { display: block; margin-top: 8px; font-weight: bold; color: #ffd84a; cursor: pointer; }
+  .grid { display: grid; grid-template-columns: 330px 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border-radius: 6px; padding: 14px; }
+  .panel h2 { font-size: 16px; margin: 0 0 10px; }
+  #drop { border: 2px dashed #555c68; border-radius: 6px; padding: 18px; text-align: center; cursor: pointer; color: var(--dim); }
+  #drop.over { border-color: var(--accent); color: var(--text); }
+  #drop img { max-width: 100%; max-height: 120px; display: block; margin: 8px auto 0; image-rendering: pixelated; }
+  .row { margin: 10px 0; }
+  .row label { display: flex; justify-content: space-between; gap: 8px; }
+  .row input[type=range] { width: 100%; }
+  .row .hint { color: var(--dim); font-size: 13px; }
+  input[type=text] { width: 100%; background: #1d2026; color: var(--text); border: 1px solid #555c68; border-radius: 4px; padding: 4px 6px; font: inherit; }
+  button { font: inherit; padding: 7px 14px; border-radius: 5px; border: 0; background: var(--accent); color: #1d2026; font-weight: bold; cursor: pointer; }
+  button:disabled { background: #555c68; color: #888; cursor: not-allowed; }
+  .stage { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+  canvas { image-rendering: pixelated; background: #5a8cc8; border-radius: 4px; }
+  #sheet { width: 100%; height: auto; }
+  pre { background: #1d2026; padding: 8px; border-radius: 4px; overflow-x: auto; font-size: 13px; }
+  .status { color: var(--dim); min-height: 1.5em; }
+  .err { color: #ff8080; }
+  ol li { margin-bottom: 4px; }
+  footer { color: var(--dim); font-size: 13px; margin: 24px 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>wkHatFun hat maker <small>– picture in, hat sprite out</small></h1>
+
+<div class="alpha">
+  <b class="big">⚠ ALPHA – EXPERIMENTAL</b>
+  This is a quick, temporary tool for the <b>alpha</b> of <a href="https://github.com/kai-dj/wkHatFun">wkHatFun</a>, the hat WormKit for Worms Armageddon 3.8.1.
+  <ul>
+    <li><b>Things will break.</b> The hat format, the settings and this page may change with any new version – hats you make today may need to be made again later.</li>
+    <li><b>No support.</b> If something doesn't work, check the <a href="https://github.com/kai-dj/wkHatFun">README</a>; bug reports are welcome as GitHub issues.</li>
+    <li><b>Stays on your computer.</b> Your picture is processed in your browser only – nothing is uploaded.</li>
+    <li>The preview worm is a rough sketch – how the hat really sits shows in the game.</li>
+  </ul>
+  <label><input type="checkbox" id="ack"> I have read this: alpha, things will break, no support.</label>
+</div>
+
+<div class="grid">
+  <div class="panel">
+    <h2>1. Picture</h2>
+    <div id="drop">Drop a PNG here or click to choose one.<br><span class="hint">Transparent background, hat upright, any size (bigger is fine).</span></div>
+    <input type="file" id="file" accept="image/png,image/webp,image/gif" hidden>
+    <div class="hint" style="margin-top:6px">No picture at hand? <a href="#" id="example">Try the tin foil hat</a>.</div>
+
+    <h2 style="margin-top:16px">2. Settings</h2>
+    <div class="row"><label>Name <span class="hint">a–z, 0–9, -</span></label><input type="text" id="name" value="my-hat"></div>
+    <div class="row"><label>Width in game pixels <b id="widthV"></b></label><input type="range" id="width" min="8" max="32" value="16">
+      <div class="hint">A worm's head is about 14 px wide.</div></div>
+    <div class="row"><label>Colours <b id="coloursV"></b></label><input type="range" id="colours" min="2" max="16" value="8"></div>
+    <div class="row"><label>Sits this deep on the head <b id="depthV"></b></label><input type="range" id="depth" min="0" max="40" value="0">
+      <div class="hint">0 = the hat's bottom edge sits on the brow line; more = pulled down over the head (helmets).</div></div>
+    <div class="row"><label><span><input type="checkbox" id="outline" checked> dark outline (like the worms)</span></label></div>
+    <div class="row"><label><span><input type="checkbox" id="flip"> picture is upside down (flip)</span></label></div>
+  </div>
+
+  <div class="panel">
+    <h2>3. Preview</h2>
+    <div class="status" id="status">Choose a picture first.</div>
+    <div class="stage">
+      <canvas id="worm" width="64" height="64" style="width:256px;height:256px"></canvas>
+      <div>
+        <div class="row"><label>Tilt <b id="tiltV"></b></label><input type="range" id="tilt" min="0" max="31" value="0"></div>
+        <div class="row"><label><span><input type="checkbox" id="spin"> spin</span></label></div>
+        <div class="row"><label><span><input type="checkbox" id="mirror"> facing right</span></label></div>
+      </div>
+    </div>
+    <p class="hint">All 32 rotation steps in the game's colours:</p>
+    <canvas id="sheet" width="10" height="10"></canvas>
+
+    <h2 style="margin-top:16px">4. Download &amp; install</h2>
+    <button id="download" disabled>Download .spr</button>
+    <span class="hint" id="dlHint"></span>
+    <ol>
+      <li>Put the file into your W:A folder as <code id="path1">wkHatFun\hats\my-hat\my-hat.spr</code> (make the folders).</li>
+      <li>Add this to <code>wkHatFun.ini</code> (next to wkHatFun.dll):<pre id="ini"></pre></li>
+      <li>Give it to a team in <code>User\Teams\wkHatFun-hats.ini</code>:<pre id="teams"></pre></li>
+      <li>Restart W:A. Other wkHatFun players don't see your own hat yet – hat sync is in active development.</li>
+    </ol>
+  </div>
+</div>
+
+<footer>
+  wkHatFun hat maker · part of <a href="https://github.com/kai-dj/wkHatFun">wkHatFun</a> · same steps as <code>tools/hatgen.py</code> + <code>tools/hat2spr.py</code> in the repository ·
+  colours: the in-game sprite palette of W:A 3.8.1 · Worms Armageddon is © Team17, this is an unofficial fan tool.
+</footer>
+</main>
+
+<script src="palette.js"></script>
+<script src="hatcore.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let picture = null, hat = null, sprBytes = null, timer = null;
+
+// ---------------------------------------------------------------- picture in
+function loadFile(f) {
+  if (!f) return;
+  const url = URL.createObjectURL(f), img = new Image();
+  img.onload = () => {
+    const c = document.createElement("canvas");
+    c.width = img.naturalWidth; c.height = img.naturalHeight;
+    const g = c.getContext("2d");
+    g.drawImage(img, 0, 0);
+    const d = g.getImageData(0, 0, c.width, c.height);
+    picture = { w: d.width, h: d.height, data: d.data };
+    $("drop").innerHTML = "";
+    $("drop").append(f.name, img);
+    const base = f.name.replace(/\.[^.]*$/, "").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "");
+    if (base) $("name").value = base.slice(0, 40);
+    rebuild();
+  };
+  img.onerror = () => setStatus("That file could not be read as a picture.", true);
+  img.src = url;
+}
+$("drop").onclick = () => $("file").click();
+$("file").onchange = e => loadFile(e.target.files[0]);
+$("drop").ondragover = e => { e.preventDefault(); $("drop").classList.add("over"); };
+$("drop").ondragleave = () => $("drop").classList.remove("over");
+$("drop").ondrop = e => { e.preventDefault(); $("drop").classList.remove("over"); loadFile(e.dataTransfer.files[0]); };
+
+// ---------------------------------------------------------------- settings
+function opts() {
+  return { width: +$("width").value, colours: +$("colours").value, frames: 32, outline: $("outline").checked,
+           flip: $("flip").checked, anchorX: 0.5, anchorY: 1 - $("depth").value / 100 };
+}
+function hatName() { return ($("name").value.toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "") || "my-hat").slice(0, 40); }
+function setStatus(msg, err) { $("status").textContent = msg; $("status").className = "status" + (err ? " err" : ""); }
+function labels() {
+  $("widthV").textContent = $("width").value + " px";
+  $("coloursV").textContent = $("colours").value;
+  $("depthV").textContent = $("depth").value + " %";
+  $("tiltV").textContent = Math.round($("tilt").value * 360 / 32) + "°";
+}
+for (const id of ["width", "colours", "depth", "outline", "flip"])
+  $(id).addEventListener("input", () => { labels(); clearTimeout(timer); timer = setTimeout(rebuild, 150); });
+$("name").addEventListener("input", texts);
+$("tilt").addEventListener("input", () => { labels(); drawWorm(); });
+$("mirror").addEventListener("input", drawWorm);
+$("ack").addEventListener("change", updateDownload);
+
+function rebuild() {
+  if (!picture) return;
+  setStatus("Making 32 rotation steps …");
+  setTimeout(() => {
+    try {
+      const t = performance.now();
+      hat = makeHat(picture, opts());
+      sprBytes = writeSpr(hat);
+      const colours = new Set(hat.frames.flatMap(f => [...f].filter(v => v >= 0))).size;
+      setStatus(`${hat.cell}×${hat.cell} px cells, ${colours} game colours, ${(sprBytes.length / 1024).toFixed(1)} KB (${Math.round(performance.now() - t)} ms)`);
+    } catch (e) { hat = sprBytes = null; setStatus(e.message, true); }
+    drawSheet(); drawWorm(); texts(); updateDownload();
+  }, 10);
+}
+
+// ---------------------------------------------------------------- preview
+function frameImage(f, mirror) {
+  const c = hat.cell, img = new ImageData(c, c), fr = hat.frames[f];
+  for (let i = 0; i < c * c; i++) {
+    const v = fr[mirror ? Math.floor(i / c) * c + (c - 1 - i % c) : i];
+    if (v < 0) continue;
+    img.data.set(hat.palette[v], i * 4); img.data[i * 4 + 3] = 255;
+  }
+  return img;
+}
+function drawSheet() {
+  const cv = $("sheet"), g = cv.getContext("2d");
+  if (!hat) { cv.width = cv.height = 10; return; }
+  const c = hat.cell;
+  cv.width = c * 16; cv.height = c * 2;
+  for (let f = 0; f < 32; f++) g.putImageData(frameImage(f, false), (f % 16) * c, Math.floor(f / 16) * c);
+}
+// A simple worm head, drawn here (not the game's sprite): the brow line is where the hat's anchor sits.
+function drawWorm() {
+  const cv = $("worm"), g = cv.getContext("2d"), mirror = $("mirror").checked, tilt = +$("tilt").value;
+  g.clearRect(0, 0, 64, 64);
+  g.save();
+  const browX = 32, browY = 30;
+  g.translate(browX, browY);
+  g.rotate(-tilt * 2 * Math.PI / 32);              // tilt counter-clockwise, like the hat frames
+  if (mirror) g.scale(-1, 1);
+  const blob = (grow) => {                          // head + neck + body as one shape
+    g.beginPath(); g.ellipse(0, 5, 8 + grow, 8 + grow, 0, Math.PI, 0);
+    g.lineTo(6 + grow, 18); g.quadraticCurveTo(7 + grow, 26, 14 + grow, 30 + grow);
+    g.lineTo(-10 - grow, 30 + grow); g.quadraticCurveTo(-6 - grow, 24, -8 - grow, 5); g.closePath(); g.fill();
+  };
+  g.fillStyle = "#2b1d1d"; blob(1);
+  g.fillStyle = "#f0a8a8"; blob(0);
+  g.fillStyle = "#2b1d1d"; g.fillRect(-8, 3, 12, 8);                               // eyes
+  g.fillStyle = "#fff"; g.fillRect(-7, 4, 5, 6); g.fillRect(-1, 4, 4, 6);
+  g.fillStyle = "#000"; g.fillRect(-6, 6, 2, 3); g.fillRect(0, 6, 2, 3);
+  g.restore();
+  if (!hat) return;
+  const f = mirror ? (32 - tilt) % 32 : tilt;
+  const tmp = document.createElement("canvas");
+  tmp.width = tmp.height = hat.cell;
+  tmp.getContext("2d").putImageData(frameImage(f, mirror), 0, 0);
+  g.drawImage(tmp, Math.round(browX - hat.cell / 2), Math.round(browY - hat.cell / 2));
+}
+setInterval(() => {
+  if (!$("spin").checked) return;
+  $("tilt").value = (+$("tilt").value + 1) % 32; labels(); drawWorm();
+}, 120);
+
+// ---------------------------------------------------------------- output
+function texts() {
+  const n = hatName();
+  $("path1").textContent = `wkHatFun\\hats\\${n}\\${n}.spr`;
+  $("ini").textContent = `[Hat:${n}]\nSprite=wkhatfun:hats\\${n}\\${n}.spr\nFrames=32\nBaseFrame=0\nDirection=-1\nHeight=0`;
+  $("teams").textContent = `[Your Team Name]\nHat=${n}`;
+}
+function updateDownload() {
+  const ok = $("ack").checked && sprBytes;
+  $("download").disabled = !ok;
+  $("download").textContent = ok ? "Download .spr"
+    : !$("ack").checked ? "↑ Tick “I have read this” in the alpha box first" : "Choose a picture first";
+  $("dlHint").textContent = "";
+}
+$("download").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([sprBytes], { type: "application/octet-stream" }));
+  a.download = hatName() + ".spr";
+  a.click();
+};
+$("example").onclick = e => {
+  e.preventDefault();
+  fetch("example-tinfoil-hat.png").then(r => r.blob()).then(b => loadFile(new File([b], "tinfoil-hat.png")));
+};
+labels(); texts(); drawWorm(); updateDownload();
+if (location.hash === "#example") $("example").click();
+</script>
+</body>
+</html>
