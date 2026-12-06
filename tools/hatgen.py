@@ -7,7 +7,8 @@ Usage: hatgen.py <hat.png> <output dir> [--width 16] [--frames 32] [--colors 8] 
                  [--flip] [--anchor x,y | --anchor-rel fx,fy] [--name NAME]
   anchor: point that sits on the worm's hat line, in source pixels (default: bottom centre);
           --anchor-rel is relative to the cropped source (y > 1 = below the hat, e.g. a halo)
-  --flip: mirror vertically (Worms Reloaded hat textures are stored upside down)
+  --flip: mirror vertically (raw Worms Reloaded hat textures are stored upside down;
+          tools/setup.py --reloaded already flips them, so no --flip for those)
 Output: <name>_sheet.png (frames side by side, square cells, anchor = cell centre),
         <name>.ini, <name>_preview.png (enlarged)
 

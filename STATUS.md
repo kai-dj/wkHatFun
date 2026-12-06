@@ -69,7 +69,9 @@ If you know W:A's renderer: answers in the TUS thread or an issue are very welco
 
 - More reference lines (eyes, mouth) so glasses and the like don't hang on the brow line.
 - Several items per worm, body items, reskins.
-- Optional hat sync via the lobby, so others see your hats without setting them up.
+- Hat sync via the lobby (planned), so others see your hats without setting them up – not just the
+  shipped ones. For hats made from Worms Reloaded the idea is to send only "Reloaded #30 + settings"
+  and let the other side build it from its own copy (if it has one), so no Team17 graphics travel.
 - Hats on weapons as an easter egg.
 - Editor previews from any hat you have (e.g. synced ones), with a choice of which hats to preview.
 

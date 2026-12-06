@@ -113,8 +113,27 @@ palette looks best.
 The scripts in `hats/source/` (bobble hat, black top hat, pirate hat, crown, wizard hat) show the whole path from scratch: plain shapes
 drawn large in palette colours, then `hatgen.py` and `hat2spr.py`.
 
-**Wanted: hat art.** The alpha ships ten hats. More are very welcome. Please contribute only your
-own work, under CC BY 4.0.
+### Hats from Worms Reloaded (if you own it)
+
+Worms Reloaded has 144 hats. If it's installed, `setup.py` can extract them from *your* copy:
+
+```sh
+python3 tools/setup.py --reloaded ["/path/to/Worms Reloaded"]   # → game/reloaded-hats/hat_000.png … + _all_hats.png
+python3 tools/hatgen.py game/reloaded-hats/hat_030.png hats/my-helmet --outline --width 26 --name my-helmet
+python3 tools/hat2spr.py hats/my-helmet
+```
+
+`_all_hats.png` shows all of them with their numbers. These are Team17's graphics: fine for your own
+game, but please don't commit, share or upload them (or hats made from them).
+
+### Not only the shipped hats
+
+The ten hats in the alpha are a starter set, not the limit: any hat you make (your own art, or one
+from your own Reloaded copy) works the same way. A network sync is planned for later, so other
+players see your hats without installing them – see STATUS.md.
+
+**Wanted: hat art.** More hats are very welcome. Please contribute only your own work, under
+CC BY 4.0.
 
 ## Learning from this project
 
