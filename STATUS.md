@@ -81,23 +81,24 @@ checked by a human (aik):
 | mark | meaning |
 |---|---|
 | ✋ | **handmade**: done by aik |
+| ✅ | **reviewed**: AI-written, then read and checked line by line by aik |
 | 👀 | **checked**: AI-made, then checked by aik by use, in game or in the editor (not a line-by-line code review) |
 | 🤖 | **AI, unreviewed**: works as far as it's used, but nobody has looked at it closely ("vibe-coded") |
 
 | part | | notes |
 |---|---|---|
 | Concept and design (hat line, families, per-team/worm assignment, palette approach, file formats) | ✋ | aik's decisions; implemented with AI |
-| Hat lines in `anchors.json` – 445 sprites / 7,706 frames | ✋ | placed by aik in the editor; copy/interpolation helped, every family was looked at. "Confirmed" means *good enough for the beta*, not pixel-perfect – hats can still jitter |
+| Hat lines in `anchors.json` – 445 sprites / 7,706 frames | ✋ | placed by aik in the editor; copy/interpolation helped, every family was looked at (aik's wrists can confirm). "Confirmed" means *good enough for the beta*, not pixel-perfect – hats can still jitter |
 | Hat lines for the other 129 sprites | 🤖 | automatic brow detection (calibrated against 48 frames aik marked by hand, median error 0.6 px) |
 | Animation families | 👀 | grouped automatically (`tools/families.py`), reviewed and corrected by aik while editing |
-| DLL (`dll/src/`) | 👀 | behaviour tested in game by aik: assignment per team/worm, rotations (aiming, backflip, roll), breathing loop, own hat sprites and palette, the "hat flips when aiming up" fix. Code not reviewed line by line |
-| `HideHeadwear` + `masks.txt` / `tools/masks.py` | 🤖 | experimental, off by default |
-| Editor (`editor/`) | 👀 | built to aik's spec and used by aik for many hours of hat-line work; bugs found that way were fixed. Code not reviewed |
-| `tools/wadir.py`, `tools/waspr.py` | 👀 | automatic round trip over all 770 game sprites (`tools/test_waspr.py`) |
-| `tools/hatgen.py`, `hat2spr.py` | 👀 | outputs checked by aik in game and in previews |
-| `tools/export_editor.py`, `export_anchors.py`, `brows.py`, `families.py`, `motion.py`, `spin.py` | 👀 / 🤖 | part of the daily workflow, outputs checked in the editor and in game; code unreviewed |
+| DLL (`dll/src/`) | ✅ | written with AI to aik's design; every line read and checked by aik. Behaviour also tested in game: assignment per team/worm, rotations (aiming, backflip, roll), breathing loop, own hat sprites and palette, the "hat flips when aiming up" fix |
+| `HideHeadwear` + `masks.txt` / `tools/masks.py` | 🤖 | experimental, off by default; aik had a quick look |
+| Editor (`editor/`) | 🤖 | vibe-coded to aik's spec; used by aik for many hours of hat-line work, bugs found that way were fixed. Code not reviewed |
+| `tools/wadir.py`, `tools/waspr.py` | ✅ | read by aik, who had worked out Team17's sprite compression years ago, before LLMs; automatic round trip over all 770 game sprites (`tools/test_waspr.py`) |
+| `tools/hatgen.py`, `hat2spr.py` | ✅ | read by aik; outputs checked in game and in previews |
+| `tools/export_editor.py`, `export_anchors.py`, `brows.py`, `families.py`, `motion.py`, `spin.py` | 👀 | AI-written, but calibrated against and adapted to aik's manual work (hand-marked frames, family corrections); outputs checked in the editor and in game |
 | Hat `mushroom-helmet`, `purple-top-hat`, `party-top-hat` | 👀 | shapes from aik's Worms Reloaded favourites, shrunk to game size and recoloured to the W:A palette (colours chosen by aik) |
-| Hats `black-top-hat`, `bobble-hat(-green)`, `pirate-hat`, `crown`, `wizard-hat` | 🤖 | drawn from scratch by script (`hats/source/*.py`), checked by aik in game (pirate hat, crown, wizard hat, green bobble hat: not yet) |
-| `tools/pixelhat.py` | 🤖 | pixel-exact variant of hatgen; used once for a test |
-| Hat `calibration` | 🤖 | test hat: grey dome, red brim line, green = face side |
-| Docs | 👀 | AI-drafted from development notes, read and corrected by aik |
+| Hats `black-top-hat`, `bobble-hat(-green)`, `pirate-hat`, `crown`, `wizard-hat` | 👀 | aik's picks (pirate captain, second bobble hat …), drawn from scratch by script (`hats/source/*.py`), checked by aik in game |
+| `tools/pixelhat.py` | 🤖 | pixel-exact variant of hatgen; used once for a test; aik had a quick look |
+| Hat `calibration` | 🤖 | test hat: grey dome, red brim line, green = face side; aik had a quick look |
+| Docs | ✅ / ✋ | AI-drafted from aik's development notes and sources aik had read; parts written by aik; all read by aik |
