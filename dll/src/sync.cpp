@@ -327,9 +327,8 @@ static std::vector<std::string> applyPlayer(const json &info) {
                     if (hat.is_string()) t.worms[worm] = mapHat(hat.get<std::string>());
             auto &byNick = g_remoteTeams[team];
             byNick[nick] = t;
-            if (byNick.size() == 2)                      // say it once, when the second one turns up
-                lobbyPrint("two players have a team called \"" + team + "\" – their hats may get mixed up "
-                           "(tip: give one of them a hat in your own wkHatFun-hats.ini).");
+            if (byNick.size() == 2)                      // in game each team's owner decides (hooks.cpp ownerOf)
+                logf("sync: two players have a team called \"%s\"\n", team.c_str());
         }
     logf("sync: %s (wkHatFun %s): %u hats, %u missing files\n", nick.c_str(), version.c_str(),
          (unsigned)keyOf.size(), (unsigned)missing.size());
@@ -562,8 +561,24 @@ static void hookFn(const char *name, DWORD target, void *detour, void **original
 }
 
 void syncGameStarted() { g_inLobby = false; }
+bool syncNetGame() { return isHost() || isClient(); }
+
+// CPlayers, the lobby's table of machines (pattern + layout from WormForge, re/Signatures.toml and
+// crates/engine/src/lobby.rs, MIT): 13 records 0x78 bytes apart, nickname at +0xC; record 0 = host.
+static DWORD g_players_table = 0;
+DWORD playersTable() { return g_players_table; }
 
 void installSync() {
+    if (DWORD p = scanPattern("CPlayers", "\xA4\xE8\x80\xA8\x16\x00\x8B\x75\x08\xEB\x5C\xB9\x00\x00\x00\x00\xE8\xE7\x3D\x00\x00\x69\xC0\x7B\x0D\x00\x00\x0F\xBE\x80",
+                              "xxxxxxxxxxxx????xxxxxxxxxxxxxx"))
+        g_players_table = *(DWORD *)(p + 12);
+    // the slot objects tell "network game or not" – needed for team owners even with the sync off
+    DWORD clientEnd0 = scanPattern("ClientEndscreenPacketHandler", "\x55\x8B\xEC\x83\xE4\xF8\x83\xEC\x08\x56\x8B\x75\x08\x0F\xB7\x06\x83\xC0\xE7\x83\xF8\x10\x57\x8B\xF9\x0F\x87\x00\x00\x00\x00\x0F\xB6\x80\x00\x00\x00\x00\xFF\x24\x85\x00\x00\x00\x00\x83\x7D\x0C\x08\x0F\x82\x00\x00\x00\x00\x8B\x4E\x04\x83\xE9\x01\x83\xF9\x0C\x0F\x83\x00\x00\x00\x00", "??????xxxxxxxxxxxxxxxxxxxxx????xxx????xxx????xxxxxx????xxxxxxxxxxx????");
+    DWORD hostEnd0 = scanPattern("HostEndscreenPacketHandler", "\x6A\xFF\x68\x00\x00\x00\x00\x64\xA1\x00\x00\x00\x00\x50\x64\x89\x25\x00\x00\x00\x00\x83\xEC\x20\x53\x55\x56\x8B\x74\x24\x40\x0F\xB7\x06\x57\x33\xDB\x3B\xC3\x8B\xF9\x89\x7C\x24\x2C\x0F\x84\x00\x00\x00\x00\x83\xF8\x0F\x0F\x85\x00\x00\x00\x00", "???????xx????xxxx????xxxxxxxxxxxxxxxxxxxxxxxxxx????xxxxx????");
+    if (clientEnd0 && hostEnd0) {
+        g_clientSlot = *(DWORD *)(clientEnd0 + 0x103);
+        g_hostSlot = *(DWORD *)(hostEnd0 + 0xC6);
+    }
     if (!g_config.syncEnabled) { logf("sync: off ([Sync] Enabled=0)\n"); return; }
     // patterns from wkTerrainSync / wkRealTime (leading bytes are wildcards: other modules may have hooked there)
     DWORD hostLobby = scanPattern("HostLobbyPacketHandler", "\x83\xEC\x10\x8B\x44\x24\x1C\x83\xF8\x02\x53\x8B\xD9\x89\x5C\x24\x04\x0F\x82\x00\x00\x00\x00\x55\x8B\x6C\x24\x20\x0F\xB7\x4D\x00\x85\xC9\x56\x57\x0F\x84\x00\x00\x00\x00\x83\xF9\x10\x0F\x84\x00\x00\x00\x00\x83\xF9\x1A\x74\x18", "???????xxxxxxxxxxxx????xxxxxxxxxxxxxxx????xxxxx????xxxxx");

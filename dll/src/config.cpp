@@ -1,5 +1,5 @@
-// wkHatFun – configuration: settings + hat catalogue (wkHatFun.ini next to the DLL),
-//            team hats (User\Teams\wkHatFun-hats.ini), anchors (wkHatFun\anchors.txt)
+// wkHatFun – configuration: settings, hat catalogue and team hats (wkHatFun.ini next to the DLL),
+//            anchors (wkHatFun\anchors.txt); old team file User\Teams\wkHatFun-hats.ini still read
 #include "config.h"
 #include "log.h"
 
@@ -83,6 +83,30 @@ static void parseToggleKey(const std::string &spec, Config &c) {
 
 static std::string g_configPath;
 
+std::string teamKey(const std::string &team, const std::string &nick) {
+    if (nick.empty()) return team;
+    std::string k = team + "\x01";
+    for (char ch : nick) k += (char)tolower((unsigned char)ch);
+    return k;
+}
+
+// "Hazy McPhantasy @ Ker" → key for team "Hazy McPhantasy" of player Ker; without "@" any owner.
+static std::string sectionKey(const std::string &name) {
+    size_t at = name.rfind('@');
+    if (at != std::string::npos) {
+        std::string team = trim(name.substr(0, at)), nick = trim(name.substr(at + 1));
+        if (!team.empty() && !nick.empty() && nick.find(' ') == std::string::npos) return teamKey(team, nick);
+    }
+    return name;
+}
+
+static void readTeam(TeamHats &t, const std::vector<std::pair<std::string, std::string>> &keys) {
+    for (auto &[k, v] : keys) {
+        if (k == "Hat") t.hat = v;
+        else if (k.compare(0, 5, "Worm.") == 0) t.worms[k.substr(5)] = v;
+    }
+}
+
 void loadConfig(const std::string &dllDir) {
     g_configPath = dllDir + "\\wkHatFun.ini";
     g_paths.dataDir = dllDir + "\\wkHatFun";
@@ -122,6 +146,8 @@ void loadConfig(const std::string &dllDir) {
                 else if (k == "Share") h.share = toInt(v, 1) != 0;
             }
             c.hats[h.name] = h;
+        } else if (section.compare(0, 5, "Team:") == 0) {
+            readTeam(c.teams[sectionKey(trim(section.substr(5)))], keys);
         }
     }
 }
@@ -137,42 +163,55 @@ void logConfig() {
              h.frames, h.baseFrame, h.direction, h.height);
 }
 
-// ---------------------------------------------------------------- hats.ini
+// ---------------------------------------------------------------- old team file
+// Up to 0.2.0 the team hats lived in User\Teams\wkHatFun-hats.ini ([<team>] sections). Still read,
+// so updating doesn't take anybody's hats away – [Team:…] sections in wkHatFun.ini win.
 void loadTeamHats(const std::string &path) {
+    size_t inIni = g_config.teams.size(), old = 0;
     for (auto &[section, keys] : readIni(path)) {
-        TeamHats &t = g_config.teams[section];
-        for (auto &[k, v] : keys) {
-            if (k == "Hat") t.hat = v;
-            else if (k.compare(0, 5, "Worm.") == 0) t.worms[k.substr(5)] = v;
-        }
+        std::string key = sectionKey(section);
+        if (g_config.teams.count(key)) continue;
+        readTeam(g_config.teams[key], keys);
+        old++;
     }
-    logf("team hats: %s – %u teams\n", path.c_str(), (unsigned)g_config.teams.size());
+    logf("team hats: %u in wkHatFun.ini\n", (unsigned)inIni);
+    if (old) logf("team hats: %u more from the old file %s – please move them into wkHatFun.ini as "
+                  "[Team:<name>] (see CHANGELOG)\n", (unsigned)old, path.c_str());
 }
 
-const Hat *hatFor(const std::string &team, const std::string &worm) {
+const Hat *hatFor(const std::string &team, const std::string &worm, const std::string &owner) {
     const Config &c = g_config;
     auto find = [&](const std::string &name) -> const Hat * {
         auto it = c.hats.find(name);
         return it == c.hats.end() ? nullptr : &it->second;
     };
     auto hatNamed = [&](const std::string &name) { return name == "none" || name.empty() ? nullptr : find(name); };
-    // 1. our own wkHatFun-hats.ini
-    auto t = c.teams.find(team);
-    if (t != c.teams.end()) {
+    // 1. our own [Team:…] sections: "<team> @ <owner>" before "<team>"
+    for (const std::string &key : {teamKey(team, owner), team}) {
+        auto t = c.teams.find(key);
+        if (t == c.teams.end()) continue;
         auto w = t->second.worms.find(worm);
         if (w != t->second.worms.end()) return hatNamed(w->second);
         if (!t->second.hat.empty()) return hatNamed(t->second.hat);
     }
     // 2. what other players sent (an empty name = a hat they keep private → no hat, not our default).
-    // Several players with a team of this name: the one that names this very worm wins, else the
-    // first nickname in alphabetical order – the sync prints a note in the lobby when that happens.
+    // The owner's own list if we know who owns the team; otherwise (several players with a team of
+    // this name) the one that names this very worm, else the first nickname in alphabetical order.
     auto r = g_remoteTeams.find(team);
     if (r != g_remoteTeams.end() && !r->second.empty()) {
-        for (auto &[nick, th] : r->second) {
-            auto w = th.worms.find(worm);
-            if (w != th.worms.end()) return hatNamed(w->second);
+        if (!owner.empty()) {                       // known owner: only their list counts
+            for (auto &[nick, th] : r->second)
+                if (teamKey("", nick) == teamKey("", owner)) {
+                    auto w = th.worms.find(worm);
+                    return hatNamed(w != th.worms.end() ? w->second : th.hat);
+                }
+        } else {
+            for (auto &[nick, th] : r->second) {
+                auto w = th.worms.find(worm);
+                if (w != th.worms.end()) return hatNamed(w->second);
+            }
+            return hatNamed(r->second.begin()->second.hat);
         }
-        return hatNamed(r->second.begin()->second.hat);
     }
     if (team == c.easterEggTeam)
         if (const Hat *h = find(c.easterEggHat)) return h;   // 🍄

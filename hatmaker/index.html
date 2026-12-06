@@ -95,7 +95,7 @@
     <ol>
       <li>Put the file into your W:A folder as <code id="path1">wkHatFun\hats\my-hat\my-hat.spr</code> (make the folders).</li>
       <li>Add this to <code>wkHatFun.ini</code> (next to wkHatFun.dll):<pre id="ini"></pre></li>
-      <li>Give it to a team in <code>User\Teams\wkHatFun-hats.ini</code>:<pre id="teams"></pre></li>
+      <li>Give it to a team – at the end of the same <code>wkHatFun.ini</code> (up to 0.2.0: in <code>User\Teams\wkHatFun-hats.ini</code>, without "Team:"):<pre id="teams"></pre></li>
       <li>Restart W:A. With wkHatFun 0.2.0 or newer, the hat sync shows your hat to the other wkHatFun players in the game room.</li>
     </ol>
   </div>
@@ -229,7 +229,7 @@ function texts() {
   const n = hatName();
   $("path1").textContent = `wkHatFun\\hats\\${n}\\${n}.spr`;
   $("ini").textContent = `[Hat:${n}]\nSprite=wkhatfun:hats\\${n}\\${n}.spr\nFrames=32\nBaseFrame=0\nDirection=-1\nHeight=0`;
-  $("teams").textContent = `[Your Team Name]\nHat=${n}`;
+  $("teams").textContent = `[Team:Your Team Name]\nHat=${n}`;
 }
 function updateDownload() {
   const ok = $("ack").checked && sprBytes;

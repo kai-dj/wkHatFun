@@ -1,5 +1,5 @@
-// wkHatFun – configuration: settings + hat catalogue (wkHatFun.ini next to the DLL),
-//            team hats (User\Teams\wkHatFun-hats.ini), anchors (wkHatFun\anchors.txt)
+// wkHatFun – configuration: settings, hat catalogue and team hats (wkHatFun.ini next to the DLL),
+//            anchors (wkHatFun\anchors.txt); old team file User\Teams\wkHatFun-hats.ini still read
 #pragma once
 #include <map>
 #include <string>
@@ -20,7 +20,7 @@ struct Hat {
     bool share = true;         // Share=0: never sent to other players by the hat sync
 };
 
-// Hats of one team (hats.ini section = team name, UTF-8).
+// Hats of one team ([Team:<name>] or [Team:<name> @ <nick>] in wkHatFun.ini, UTF-8).
 struct TeamHats {
     std::string hat;                             // Hat=     default for the whole team
     std::map<std::string, std::string> worms;    // Worm.<name>=  per-worm exceptions
@@ -43,7 +43,7 @@ struct Config {
     std::string easterEggTeam = "Hazy McPhantasy";
     std::string easterEggHat = "mushroom-helmet";
     std::map<std::string, Hat> hats;            // [Hat:<name>] catalogue
-    std::map<std::string, TeamHats> teams;      // hats.ini
+    std::map<std::string, TeamHats> teams;      // [Team:…] sections, key = teamKey(team, nick)
 };
 
 // Hat line per animation frame of a worm sprite (see ../../tools/export_anchors.py).
@@ -80,7 +80,7 @@ extern std::map<std::string, SpriteAnchors> g_anchors;   // sprite file name →
 
 struct Paths {
     std::string dataDir;    // anchors.txt, log\  (default: wkHatFun\ next to the DLL)
-    std::string teamHats;   // team hats (default: User\Teams\wkHatFun-hats.ini in the game folder)
+    std::string teamHats;   // old team file (User\Teams\wkHatFun-hats.ini), read if present
 };
 extern Paths g_paths;
 
@@ -92,8 +92,13 @@ void loadTeamHats(const std::string &path);
 void loadAnchors(const std::string &dataDir);
 void loadMasks(const std::string &dataDir);
 
-// Picks the hat for a worm: per worm → team → easter egg → default. Names are UTF-8.
-const Hat *hatFor(const std::string &team, const std::string &worm);
+// Key of a team section: the team name, plus "\x01<nick in lower case>" for "<team> @ <nick>".
+// WormNET nicks are case-insensitive and can't contain spaces or '@'.
+std::string teamKey(const std::string &team, const std::string &nick);
+
+// Picks the hat for a worm: per worm → team → easter egg → default. Names are UTF-8. `owner` is the
+// nickname of the player the team belongs to in an online game ("" offline, in replays, CPU teams).
+const Hat *hatFor(const std::string &team, const std::string &worm, const std::string &owner = "");
 
 // W:A stores names in its own 8-bit charset (Windows-1252 + Cyrillic/Hungarian/Turkish) → UTF-8.
 std::string toUtf8(const std::string &waName);

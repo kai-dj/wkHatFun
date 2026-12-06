@@ -202,26 +202,43 @@ static std::string hexBytes(const std::string &s) {
 struct WormInfo {
     std::string rawWorm, rawTeam;    // names as stored by the game (W:A charset)
     std::string worm, team;          // UTF-8
+    std::string owner;               // nickname of the player who owns the team (online only)
     const Hat *hat = nullptr;
     bool named = false;
 };
 static std::map<BYTE *, WormInfo> g_worms;
 static const Hat *g_renderingHat = nullptr;          // hat of the worm being rendered
-static std::map<std::string, std::set<std::string>> g_knownTeams;   // UTF-8 team → worms
+static std::map<std::string, std::set<std::string>> g_knownTeams;   // "team" or "team @ owner" → worms
 
-// Writes <dataDir>\log\known-teams.txt: exact team/worm names as a ready-to-copy hats.ini skeleton.
+// Writes <dataDir>\log\known-teams.txt: exact team/worm names as ready-to-copy [Team:…] sections.
 static void writeKnownTeams() {
     std::string path = g_paths.dataDir + "\\log\\known-teams.txt";
     FILE *f = fopen(path.c_str(), "wb");
     if (!f) return;
-    fprintf(f, "; Teams and worms seen in game (exact names). Copy sections into %s\n\n",
-            g_paths.teamHats.c_str());
+    fprintf(f, "; Teams and worms seen in game (exact names). Copy sections into wkHatFun.ini.\n"
+               "; \"@ <nick>\" = only this player's team of that name (online); without it: any team of that name.\n\n");
     for (auto &[team, worms] : g_knownTeams) {
-        fprintf(f, "[%s]\n;Hat=\n", team.c_str());
+        fprintf(f, "[Team:%s]\n;Hat=\n", team.c_str());
         for (auto &w : worms) fprintf(f, ";Worm.%s=\n", w.c_str());
         fprintf(f, "\n");
     }
     fclose(f);
+}
+
+// Owner of a worm's team in a network game: the team object keeps the owner's machine slot at +0x40
+// (0 = host, 1.. = clients, negative = computer team; WormForge, crates/game/src/offsets.rs, MIT),
+// and the lobby's player table (CPlayers) has the nickname of every slot.
+static std::string ownerOf(BYTE *worm) {
+    DWORD players = playersTable();
+    if (!worm || !players || !syncNetGame()) return "";
+    BYTE *team = *(BYTE **)(worm + 0x04);
+    if (!team || *(int *)(team + 0x20) != CLASS_TEAM) return "";
+    int slot = *(int *)(team + 0x40);
+    if (slot < 0 || slot >= 13) return "";
+    std::string nick = fixedString((const BYTE *)players + slot * 0x78 + 0xC, 32);
+    for (unsigned char ch : nick)
+        if (ch <= 0x20 || ch >= 0x7F || ch == '@') return "";   // not a WormNET nickname
+    return nick;
 }
 
 static void updateWormInfo(BYTE *self, WormInfo &info) {
@@ -233,16 +250,19 @@ static void updateWormInfo(BYTE *self, WormInfo &info) {
         if (!info.named && !info.hat) info.hat = hatFor("", "");   // not readable (yet): default hat
         return;
     }
-    if (info.named && w == info.rawWorm && t == info.rawTeam) return;   // unchanged
+    std::string o = ownerOf(self);
+    if (info.named && w == info.rawWorm && t == info.rawTeam && o == info.owner) return;   // unchanged
     info.rawWorm = w;
     info.rawTeam = t;
     info.worm = toUtf8(w);
     info.team = toUtf8(t);
-    info.hat = hatFor(info.team, info.worm);
+    info.owner = o;
+    info.hat = hatFor(info.team, info.worm, info.owner);
     info.named = true;
-    logf("worm %p \"%s\" of team %d \"%s\" [%s] → hat %s\n", self, info.worm.c_str(), teamOf(self),
-         info.team.c_str(), hexBytes(t).c_str(), info.hat ? info.hat->name.c_str() : "(none)");
-    if (g_knownTeams[info.team].insert(info.worm).second) writeKnownTeams();
+    logf("worm %p \"%s\" of team %d \"%s\" [%s] owner \"%s\" → hat %s\n", self, info.worm.c_str(), teamOf(self),
+         info.team.c_str(), hexBytes(t).c_str(), info.owner.c_str(), info.hat ? info.hat->name.c_str() : "(none)");
+    std::string known = info.owner.empty() ? info.team : info.team + " @ " + info.owner;
+    if (g_knownTeams[known].insert(info.worm).second) writeKnownTeams();
 }
 
 static int __fastcall hookWormHandleMessage(BYTE *self, DWORD edx, void *sender, int type, int size, void *data) {

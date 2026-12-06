@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.0-alpha – 2026-12-06
+
+- **Everything in one place**: who wears which hat now goes at the end of `wkHatFun.ini`, as
+  `[Team:<team name>]` sections – no more file in `User\Teams\`. Only `wkHatFun.dll`,
+  `wkHatFun.ini` and the `wkHatFun\` folder live in your game folder.
+- **Team owners**: in online games wkHatFun reads which player owns which team. Two players with a
+  team of the same name each get their own hats now, and `[Team:<team> @ <nick>]` gives a hat to one
+  player's team only. *New – not yet tested over the internet.*
+- `known-teams.txt` writes ready-to-copy `[Team:…]` sections (online with `@ <nick>`).
+- Hat maker: install steps updated.
+
+**Updating from 0.2.0-alpha:** replace `wkHatFun.dll`. Your old `User\Teams\wkHatFun-hats.ini` keeps
+working (the log reminds you to move it). To move it: copy its sections to the end of
+`wkHatFun.ini` and write `Team:` in front of each team name – `[Spanky]` becomes `[Team:Spanky]` –
+then delete the old file.
+
 ## 0.2.0-alpha – 2026-12-06
 
 - **Hat sync**: other wkHatFun players in the game room see the hats your teams wear – including

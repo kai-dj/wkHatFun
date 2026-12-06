@@ -12,7 +12,8 @@ tested yet; feedback there is very welcome.
 - Hats on all 574 worm sprites (9,425 frames), rotated and mirrored with the worm, including spinning
   animations (backflip, roll, flying).
 - Frame selection like the game (loop / hold last frame / ping-pong) – the hat stays in step.
-- Hats per team and per worm name (`User\Teams\wkHatFun-hats.ini`), default hat for everyone else.
+- Hats per team and per worm name (`[Team:…]` in `wkHatFun.ini`, optionally per player: `@ <nick>`),
+  default hat for everyone else.
 - Any game sprite with rotation frames can be a hat (sheep, homing missile …).
 - Own hat sprites: `.png` → rotation sheet → `.spr` in the game palette, loaded from the data folder.
 - Hat-line editor with animation families, interpolation, smoothing, copy between slope variants.

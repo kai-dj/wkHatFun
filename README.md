@@ -50,17 +50,29 @@ Requires W:A **3.8.1** (CD or Steam) with WormKit support (*Options → Advanced
 ```
 Worms Armageddon\
 ├── wkHatFun.dll
-├── wkHatFun.ini                      from config\ – settings + hat catalogue
+├── wkHatFun.ini                      from config\ – settings, hat catalogue, who wears which hat
 ├── wkHatFun\
 │   ├── anchors.txt
 │   ├── masks.txt
 │   └── hats\<hat>\<hat>.spr          one folder per hat (only the .spr files are needed)
-└── User\Teams\wkHatFun-hats.ini      who wears which hat (see config\wkHatFun-hats.example.ini)
 ```
 
-Without `wkHatFun-hats.ini` no worm wears a hat (`[Default] Hat=none`); assign hats per team or
-worm there, or set a default hat for everyone in `wkHatFun.ini`. After a game,
-`wkHatFun\log\known-teams.txt` lists the exact team and worm names for the assignment file.
+Nothing goes anywhere else in the game folder. Who wears which hat is set at the end of
+`wkHatFun.ini`, one section per team (name exactly as in the game):
+
+```ini
+[Team:My Team]
+Hat=bobble-hat
+Worm.Boggy B=black-top-hat     ; exception for one worm
+
+[Team:Team 17 @ SomeNick]      ; only SomeNick's "Team 17" (online games)
+Hat=crown
+```
+
+Without any `[Team:…]` section no worm wears a hat (`[Default] Hat=none`) – or set a default hat
+for everyone there. After a game, `wkHatFun\log\known-teams.txt` lists the exact team and worm
+names as ready-to-copy sections (online with `@ <nick>`). Up to 0.2.0 the assignments lived in
+`User\Teams\wkHatFun-hats.ini`; that file is still read (see [CHANGELOG](CHANGELOG.md)).
 Hats on/off while playing: **Ctrl+H** (change it with `ToggleKey=` in `wkHatFun.ini`; `HatsEnabled=0` starts with hats off).
 
 A prebuilt `wkHatFun.dll` is attached to the GitHub releases.
@@ -155,15 +167,16 @@ everybody's hats – nothing to set up:
   have yet. You'll see **"hats synced with …"** in the lobby chat.
 - Received hat files are checked (size, checksum, sprite header) and kept in `wkHatFun\sync\`, named
   by their checksum. A hat both sides have already is recognised and not sent again.
-- **Your own `wkHatFun-hats.ini` always wins** on your screen: what others send only fills teams
+- **Your own `[Team:…]` sections always win** on your screen: what others send only fills teams
   you haven't listed yourself.
 - `Share=0` in a hat's `[Hat:…]` section keeps it private; `[Sync] Enabled=0` turns the sync off.
 - If someone in the room has a **newer wkHatFun**, the lobby chat tells you, with a link to the
   [changes](CHANGELOG.md).
 - Nothing is sent during a match, and players without wkHatFun never get a packet from it.
 
-Known limit: if two players have a team with the same name, only one of their hat choices can be
-shown for it (the lobby chat warns you). Rename a team or give it a hat in your own ini.
+Two players with a team of the same name: since 0.3.0 wkHatFun reads in the game which player owns
+which team, so each one gets its owner's hats (*new, not yet tested over the internet*). For your
+own choice per player use `[Team:<team> @ <nick>]`.
 
 **Wanted: hat art.** More hats are very welcome. Please contribute only your own work, under
 CC BY 4.0.
