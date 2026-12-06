@@ -9,8 +9,9 @@ contributions are easiest to take in.
 the first start it asks for `DATA\Gfx\Gfx.dir` from your own Worms Armageddon folder: the worm
 graphics are Team17's, so they are read from your copy and never uploaded.
 
-1. **Claim a family first**: comment on the pinned issue "Claim a family" on GitHub with the family
-   name (e.g. `wbanbakd`), so two people don't do the same work.
+1. **Claim a family first**: comment on [issue #1 "Claim a family"](https://github.com/kai-dj/wkHatFun/issues/1)
+   with the family name (e.g. `wbanbakd`), so two people don't do the same work. Green families can
+   be claimed too, to *improve* them – green only means "good enough for the beta".
 2. Families are sorted by how often they appear in real games – red rows still use automatic
    lines. The keys are listed on the right; hover over things for hints.
 3. **Judge in motion, not frame by frame.** Worm animations are hand-drawn: heads squash, stretch
