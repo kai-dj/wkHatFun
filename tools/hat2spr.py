@@ -4,7 +4,7 @@
 - transparency: alpha < 128 (and, like maps, pure black (0,0,0) when the sheet has no alpha);
 - palette: the sheet's colours (≤ 96 like the game's own sprites; more → quantised with a warning);
 - every frame is stored cropped to its bounding box (like Team17's sprites); cell = sprite size.
-Writes <hat dir>/<name>.spr next to <name>.ini and checks the result by decoding it again.
+Writes <hat dir>/<name>.spr next to hat.ini and checks the result by decoding it again.
 
 Game palette: W:A has only ~110 slots for *all* in-game sprites (105 used after loading, 5 free –
 those stay reserved for the game). So hats are mapped to the logged sprite palette
@@ -91,9 +91,9 @@ def pick_extra(colours_count, pal, n):
 def convert(hat_dir, game_pal=None, extra=0):
     d = Path(hat_dir)
     ini = configparser.ConfigParser()
-    ini.read(next(d.glob("*.ini")))
-    h = ini["Hat"]
-    name, cell, n = h["Name"], int(h["Cell"]), int(h["Frames"])
+    ini.read(d / "hat.ini" if (d / "hat.ini").exists() else next(d.glob("*.ini")))   # *.ini: up to 0.3.0
+    h = ini["Build"] if ini.has_section("Build") else ini["Hat"]
+    name, cell, n = d.name, int(h["Cell"]), int(h["Frames"])
     sheet = Image.open(d / f"{name}_sheet.png")
     has_alpha = sheet.mode in ("RGBA", "LA") or "transparency" in sheet.info
     im = sheet.convert("RGBA")

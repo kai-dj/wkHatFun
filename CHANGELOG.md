@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.4.0-alpha – 2026-12-08
+
+- **Hats are folders**: every folder in `wkHatFun\hats\` with a sprite is a hat, named like the
+  folder – no `[Hat:…]` section needed any more. Dropping a hat in is the whole install.
+- **`hat.ini` in the hat folder** (optional, every key optional): name, author, licence,
+  description, `Share=`, and `OffsetX=`/`OffsetY=` to nudge the hat forward/up (they turn with the
+  head; decimals allowed). Frame count is read from the sprite. See README → The hat folder.
+- `Height=` is now `OffsetY=` (the old name still works). New: `OffsetX=` (forward).
+- `[Hat:<name>]` in `wkHatFun.ini` is now for the game-sprite hats (sheep, missile) and for local
+  overrides of a folder hat (only the keys you write change).
+- **Hat maker**: download is a zip with the finished folder (unzip into the W:A folder, done);
+  free pivot with *Up / down* (also floating above the head) and *Forward / back*; author and
+  description fields.
+- **Hat maker reads Worms Reloaded's 144 hats** from your own copy (`Bundles\WormAddons.bdl`, in the
+  browser only). Hats made from them get `Share=0`: the sync doesn't pass Team17's graphics around.
+- Hat sync sends the offsets as well (older versions get the rounded `height` as before).
+- **Hats you don't want to see**: `/hat` lists the hats of the teams really in the match (in the
+  game room: everything the others sent, like `/hats [page]`);
+  `/hat block <number>` hides that hat file for good (not even downloaded), `/hat block @3` all
+  hats of the player in line 3 (or `@nick`), `/hat unblock …` undoes it (kept in
+  `wkHatFun\blocked.txt`). Only you see the
+  commands and their effect. *New – not yet tested over the internet.*
+- `[Player:<nick>]` sections: `Hat=` for every team of that player (online), `Hat=none` = none.
+- `/hat` works in the game room *and during a match* (typed in the game chat; only you see the answer).
+
+Thanks: FoxHound (hats that didn't show without an ini section → hat folders), rm-rf-worms /
+nizikawa (wkRealTime: lobby command and game chat hooks, WTFPL).
+
+**Updating from 0.3.0-alpha:** replace `wkHatFun.dll` and the `wkHatFun\hats\` folder. Your
+`wkHatFun.ini` keeps working unchanged – its `[Hat:…]` sections for the shipped hats are now
+redundant (they just repeat the defaults) and can be deleted; keep the ones for `sheep`/`missile`
+and for your own hat files elsewhere. Hats you made yourself: a folder `wkHatFun\hats\<name>\`
+with `<name>.spr` needs no section any more.
+
 ## 0.3.0-alpha – 2026-12-06
 
 - **Everything in one place**: who wears which hat now goes at the end of `wkHatFun.ini`, as

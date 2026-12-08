@@ -10,7 +10,7 @@ Usage: hatgen.py <hat.png> <output dir> [--width 16] [--frames 32] [--colors 8] 
   --flip: mirror vertically (raw Worms Reloaded hat textures are stored upside down;
           tools/setup.py --reloaded already flips them, so no --flip for those)
 Output: <name>_sheet.png (frames side by side, square cells, anchor = cell centre),
-        <name>.ini, <name>_preview.png (enlarged)
+        hat.ini ([Hat] kept if present, [Build] new), <name>_preview.png (enlarged)
 
 TODO: flexible palette handling / posterisation for user hats; input like maps
 (PNG, black and/or alpha as transparency, reduce automatically with a warning).
@@ -43,6 +43,21 @@ def pixelize(im, width, colors, outline):
         ring.alpha_composite(pad)
         out = ring
     return out
+
+
+def write_hat_ini(out, name, cell, frames, tool):
+    """hat.ini of a hat folder (format 1, see README "The hat folder"): [Hat] = what the DLL reads,
+    [Build] = how the sprite was made (read by hat2spr.py, ignored by the DLL). An existing [Hat]
+    section (author, offsets …) is kept, only [Build] is written anew."""
+    build = (f"[Build]\n; how the sprite was made – not read by the DLL\nCell={cell}\nFrames={frames}\n"
+             f"PivotX={cell // 2}\nPivotY={cell // 2}\nMirror=1\n"
+             f"; pivot = cell centre; frame i = rotation by i*360/Frames degrees counter-clockwise ({tool})\n")
+    f = Path(out) / "hat.ini"
+    hat = f"[Hat]\nFormat=1\nName={name}\nOffsetX=0\nOffsetY=0\n"
+    if f.exists():
+        old = f.read_text()
+        hat = old.split("[Build]")[0].rstrip() + "\n"
+    f.write_text(hat + "\n" + build)
 
 
 def main():
@@ -95,9 +110,7 @@ def main():
     for i, f in enumerate(frames):
         sheet.alpha_composite(f, (i * cell, 0))
     sheet.save(out / f"{name}_sheet.png")
-    (out / f"{name}.ini").write_text(
-        f"[Hat]\nName={name}\nCell={cell}\nFrames={a.frames}\nAnchorX={cell // 2}\nAnchorY={cell // 2}\n"
-        f"Mirror=1\n; frame i = rotation by i*360/Frames degrees counter-clockwise\n")
+    write_hat_ini(out, name, cell, a.frames, "tools/hatgen.py")
     preview = Image.new("RGBA", sheet.size, (40, 44, 52, 255))
     preview.alpha_composite(sheet)
     preview.resize((sheet.width * 6, sheet.height * 6), Image.NEAREST).save(out / f"{name}_preview.png")

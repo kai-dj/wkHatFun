@@ -29,6 +29,7 @@ BOOL WINAPI DllMain(HINSTANCE self, DWORD reason, LPVOID) {
         logf("wkHatFun " WKHATFUN_VERSION " loaded\n");
         logConfig();
         loadTeamHats(g_paths.teamHats);
+        loadBlocked();                          // wkHatFun\blocked.txt (/hats block)
         loadAnchors(g_paths.dataDir);
         loadMasks(g_paths.dataDir);
         if (MH_Initialize() == MH_OK)

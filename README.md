@@ -11,7 +11,7 @@ but in W:A's own pixel style. It is purely cosmetic and only draws locally, so i
 games and also works in replays. Other players see your hats if they run wkHatFun too: the **hat
 sync** sends your team hats – including hats you made yourself – to everyone in the game room.
 
-![The eleven hats that ship with wkHatFun](docs/hats.png)
+![The eleven hats that ship with wkHatFun](docs/hat.png)
 
 The game's own sprites work as hats too – here the helmeted sheep from the Sheep Launcher in a replay:
 
@@ -129,8 +129,44 @@ python3 tools/hatgen.py my-hat.png hats/my-hat --outline --width 20
 python3 tools/hat2spr.py hats/my-hat        # → hats/my-hat/my-hat.spr + my-hat_ingame.png preview
 ```
 
-Then add a `[Hat:my-hat]` section to `wkHatFun.ini` (copy `calibration`). Usage and options are
-in each tool's header comment.
+That's it: every folder in `wkHatFun\hats\` with a sprite is a hat, named like the folder (since
+0.4.0 – no `[Hat:…]` section needed). Usage and options are in each tool's header comment.
+
+### The hat folder
+
+```
+wkHatFun\hats\my-hat\
+    my-hat.spr        the sprite (32 rotation steps)
+    hat.ini           optional – every key in it is optional
+    anything else     previews, the source picture … – ignored
+```
+
+`hat.ini` (the web hat maker writes one):
+
+```ini
+[Hat]
+Format=1                  ; layout version
+Name=my-hat               ; display name
+Author=you
+License=CC-BY-4.0
+Description=what it is
+Share=1                   ; 0 = keep it to yourself, the hat sync never sends it
+OffsetX=0                 ; nudge in game pixels: forward (the way the worm looks) …
+OffsetY=0                 ; … and up – both turn with the head; decimals are fine
+;Sprite=other-name.spr    ; if the sprite isn't called like the folder
+;BaseFrame=0              ; upright frame / turning direction: the hat maker's defaults
+;Direction=-1
+
+[Build]                   ; how the sprite was made – ignored by wkHatFun
+```
+
+The point the hat turns around (the pivot) is part of the sprite: the hat maker's *Up / down* and
+*Forward / back* sliders set it. `OffsetX`/`OffsetY` shift the whole hat on top of that – handy for
+fine-tuning without making the sprite again, and for hats made from the game's own sprites.
+
+A `[Hat:my-hat]` section in `wkHatFun.ini` overrides single keys on your screen only (e.g.
+`OffsetY=2`). The game-sprite hats (`sheep`, `missile`) are such sections, with `Sprite=` naming
+the game's file.
 
 W:A draws in 8-bit with one shared palette, and only about 5 sprite colour slots are free, so hats are
 mapped to the game's own colours (`hats/palette-sprites-3.8.1.txt`). Pixel art drawn with that
@@ -141,7 +177,10 @@ drawn large in palette colours, then `hatgen.py` and `hat2spr.py`.
 
 ### Hats from Worms Reloaded (if you own it)
 
-Worms Reloaded has 144 hats. If it's installed, `setup.py` can extract them from *your* copy:
+Worms Reloaded has 144 hats. If it's installed, the **web hat maker** reads them from *your* copy
+(*Load its 144 hats* → pick `Bundles\WormAddons.bdl`, nothing is uploaded) – click one, adjust, download.
+Its `hat.ini` gets `Share=0`, so the hat sync doesn't send Team17's graphics to others.
+On the command line, `setup.py` does the same:
 
 ```sh
 python3 tools/setup.py --reloaded ["/path/to/Worms Reloaded"]   # → game/reloaded-hats/hat_000.png … + _all_hats.png
@@ -169,7 +208,14 @@ everybody's hats – nothing to set up:
   by their checksum. A hat both sides have already is recognised and not sent again.
 - **Your own `[Team:…]` sections always win** on your screen: what others send only fills teams
   you haven't listed yourself.
-- `Share=0` in a hat's `[Hat:…]` section keeps it private; `[Sync] Enabled=0` turns the sync off.
+- `Share=0` in a hat's `hat.ini` (or its `[Hat:…]` section) keeps it private; `[Sync] Enabled=0` turns the sync off.
+- **Hats you don't want to see**: chat commands, only you see them and nothing is sent.
+  `/hat` during a match lists the hats of the teams that are really in the game, numbered; in the
+  game room (and with `/hats [page]` anywhere) everything the others sent for their teams.
+  `/hat block 3` hides that hat file for good, whoever sends it (it isn't even downloaded);
+  `/hat block @3` hides every hat of the player in line 3 (`@nick` works too). `/hat blocked` and `/hat unblock <number>|@3|@nick|all` undo it. The list is kept in
+  `wkHatFun\blocked.txt`. In `wkHatFun.ini`, `[Player:<nick>]` with `Hat=<hat>` (or `none`) sets
+  what all teams of one player wear on your screen.
 - If someone in the room has a **newer wkHatFun**, the lobby chat tells you, with a link to the
   [changes](CHANGELOG.md).
 - Nothing is sent during a match, and players without wkHatFun never get a packet from it.

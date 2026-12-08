@@ -34,11 +34,15 @@
   .stage { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
   canvas { image-rendering: pixelated; background: #5a8cc8; border-radius: 4px; }
   #sheet { width: 100%; height: auto; }
+  #sheet[width="10"] { display: none; }   /* nothing drawn yet */
   pre { background: #1d2026; padding: 8px; border-radius: 4px; overflow-x: auto; font-size: 13px; }
   .status { color: var(--dim); min-height: 1.5em; }
   .err { color: #ff8080; }
   ol li { margin-bottom: 4px; }
   footer { color: var(--dim); font-size: 13px; margin: 24px 0; }
+  #reloaded { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; max-height: 260px; overflow-y: auto; margin-top: 6px; }
+  #reloaded canvas { width: 100%; cursor: pointer; border: 2px solid transparent; }
+  #reloaded canvas:hover, #reloaded canvas.sel { border-color: var(--accent); }
 </style>
 </head>
 <body>
@@ -63,16 +67,27 @@
     <div id="drop">Drop a PNG here or click to choose one.<br><span class="hint">Transparent background, hat upright, any size (bigger is fine).</span></div>
     <input type="file" id="file" accept="image/png,image/webp,image/gif" hidden>
     <div class="hint" style="margin-top:6px">No picture at hand? <a href="#" id="example">Try the tin foil hat</a>.</div>
+    <div class="hint" style="margin-top:6px">Own <b>Worms Reloaded</b>? <a href="#" id="rlPick">Load its 144 hats</a> from your copy:
+      choose <code>Bundles\WormAddons.bdl</code> in the Reloaded folder (read in your browser only).</div>
+    <input type="file" id="rlFile" accept=".bdl" hidden>
+    <div id="reloaded"></div>
+    <div class="hint" id="rlNote" hidden>Team17's graphics: fine for your own games, but please don't share or upload them.
+      Hats made from them get <code>Share=0</code> – the hat sync won't send them to others.</div>
 
     <h2 style="margin-top:16px">2. Settings</h2>
     <div class="row"><label>Name <span class="hint">a–z, 0–9, -</span></label><input type="text" id="name" value="my-hat"></div>
     <div class="row"><label>Width in game pixels <b id="widthV"></b></label><input type="range" id="width" min="8" max="32" value="16">
       <div class="hint">A worm's head is about 14 px wide.</div></div>
     <div class="row"><label>Colours <b id="coloursV"></b></label><input type="range" id="colours" min="2" max="16" value="8"></div>
-    <div class="row"><label>Sits this deep on the head <b id="depthV"></b></label><input type="range" id="depth" min="0" max="40" value="0">
-      <div class="hint">0 = the hat's bottom edge sits on the brow line; more = pulled down over the head (helmets).</div></div>
+    <div class="row"><label>Up / down <b id="upV"></b></label><input type="range" id="up" min="-100" max="150" value="0">
+      <div class="hint">0 = the hat's bottom edge sits on the brow line; minus = pulled down over the head (helmets, about −10 to −40 %); plus = floats above (halo). In % of the hat's height.</div></div>
+    <div class="row"><label>Forward / back <b id="fwdV"></b></label><input type="range" id="fwd" min="-100" max="100" value="0">
+      <div class="hint">Plus = towards the worm's face, minus = towards the back of the head. In % of the hat's width. The hat turns around this point.</div></div>
     <div class="row"><label><span><input type="checkbox" id="outline" checked> dark outline (like the worms)</span></label></div>
     <div class="row"><label><span><input type="checkbox" id="flip"> picture is upside down (flip)</span></label></div>
+    <div class="row"><label>Author <span class="hint">optional, your name</span></label><input type="text" id="author" value=""></div>
+    <div class="row"><label>Description <span class="hint">optional</span></label><input type="text" id="desc" value=""></div>
+    <div class="hint">The picture should face <b>left</b>, like the worms do – "forward" is left.</div>
   </div>
 
   <div class="panel">
@@ -90,14 +105,14 @@
     <canvas id="sheet" width="10" height="10"></canvas>
 
     <h2 style="margin-top:16px">4. Download &amp; install</h2>
-    <button id="download" disabled>Download .spr</button>
+    <button id="download" disabled>Download hat (.zip)</button>
     <span class="hint" id="dlHint"></span>
     <ol>
-      <li>Put the file into your W:A folder as <code id="path1">wkHatFun\hats\my-hat\my-hat.spr</code> (make the folders).</li>
-      <li>Add this to <code>wkHatFun.ini</code> (next to wkHatFun.dll):<pre id="ini"></pre></li>
-      <li>Give it to a team – at the end of the same <code>wkHatFun.ini</code> (up to 0.2.0: in <code>User\Teams\wkHatFun-hats.ini</code>, without "Team:"):<pre id="teams"></pre></li>
-      <li>Restart W:A. With wkHatFun 0.2.0 or newer, the hat sync shows your hat to the other wkHatFun players in the game room.</li>
+      <li>Unzip the download into your W:A folder (where <code>wkHatFun.dll</code> is) – it contains <code id="path1">wkHatFun\hats\my-hat\</code> with the sprite and a <code>hat.ini</code>. That's all: every folder in <code>wkHatFun\hats\</code> is a hat (wkHatFun 0.4.0 or newer).</li>
+      <li>Give it to a team – at the end of <code>wkHatFun.ini</code>:<pre id="teams"></pre></li>
+      <li>Restart W:A. The hat sync shows your hat to the other wkHatFun players in the game room.</li>
     </ol>
+    <p class="hint">wkHatFun 0.3.0 or older: put the <code>.spr</code> from the zip into that folder yourself and add this to <code>wkHatFun.ini</code>:</p><pre id="ini"></pre>
   </div>
 </div>
 
@@ -109,14 +124,27 @@
 
 <script src="palette.js"></script>
 <script src="hatcore.js"></script>
+<script src="zip.js"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
 let picture = null, hat = null, sprBytes = null, timer = null;
 
 // ---------------------------------------------------------------- picture in
+let reloadedNo = -1;                                    // picture is Reloaded hat #n (→ Share=0)
+function usePicture(pic, name, preview) {
+  picture = pic;
+  $("drop").innerHTML = "";
+  $("drop").append(name, preview);
+  const base = name.replace(/\.[^.]*$/, "").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "");
+  if (base) $("name").value = base.slice(0, 40);
+  texts();
+  rebuild();
+}
 function loadFile(f) {
   if (!f) return;
+  reloadedNo = -1;
+  document.querySelectorAll("#reloaded canvas.sel").forEach(c => c.classList.remove("sel"));
   const url = URL.createObjectURL(f), img = new Image();
   img.onload = () => {
     const c = document.createElement("canvas");
@@ -124,12 +152,7 @@ function loadFile(f) {
     const g = c.getContext("2d");
     g.drawImage(img, 0, 0);
     const d = g.getImageData(0, 0, c.width, c.height);
-    picture = { w: d.width, h: d.height, data: d.data };
-    $("drop").innerHTML = "";
-    $("drop").append(f.name, img);
-    const base = f.name.replace(/\.[^.]*$/, "").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "");
-    if (base) $("name").value = base.slice(0, 40);
-    rebuild();
+    usePicture({ w: d.width, h: d.height, data: d.data }, f.name, img);
   };
   img.onerror = () => setStatus("That file could not be read as a picture.", true);
   img.src = url;
@@ -140,20 +163,47 @@ $("drop").ondragover = e => { e.preventDefault(); $("drop").classList.add("over"
 $("drop").ondragleave = () => $("drop").classList.remove("over");
 $("drop").ondrop = e => { e.preventDefault(); $("drop").classList.remove("over"); loadFile(e.dataTransfer.files[0]); };
 
+$("rlPick").onclick = e => { e.preventDefault(); $("rlFile").click(); };
+$("rlFile").onchange = async e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const hats = reloadedHats(new Uint8Array(await f.arrayBuffer()));
+  $("reloaded").innerHTML = "";
+  if (!hats.length) { setStatus("No hats found in that file – is it Bundles\\WormAddons.bdl of Worms Reloaded?", true); return; }
+  $("rlNote").hidden = false;
+  hats.forEach((h, n) => {
+    const c = document.createElement("canvas");
+    c.width = c.height = 64; c.title = "#" + n;
+    c.getContext("2d").putImageData(new ImageData(h.data, 64, 64), 0, 0);
+    c.onclick = () => {
+      document.querySelectorAll("#reloaded canvas.sel").forEach(x => x.classList.remove("sel"));
+      c.classList.add("sel");
+      reloadedNo = n;
+      const big = document.createElement("canvas");
+      big.width = big.height = 64; big.style.cssText = "width:120px;height:120px;display:block;margin:8px auto 0;image-rendering:pixelated";
+      big.getContext("2d").drawImage(c, 0, 0);
+      usePicture({ w: 64, h: 64, data: new Uint8ClampedArray(h.data) }, `reloaded-${String(n).padStart(3, "0")}`, big);
+    };
+    $("reloaded").append(c);
+  });
+  setStatus(`${hats.length} Worms Reloaded hats loaded – click one.`);
+};
+
 // ---------------------------------------------------------------- settings
 function opts() {
   return { width: +$("width").value, colours: +$("colours").value, frames: 32, outline: $("outline").checked,
-           flip: $("flip").checked, anchorX: 0.5, anchorY: 1 - $("depth").value / 100 };
+           flip: $("flip").checked, anchorX: 0.5 + $("fwd").value / 100, anchorY: 1 + $("up").value / 100 };
 }
 function hatName() { return ($("name").value.toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "") || "my-hat").slice(0, 40); }
 function setStatus(msg, err) { $("status").textContent = msg; $("status").className = "status" + (err ? " err" : ""); }
 function labels() {
   $("widthV").textContent = $("width").value + " px";
   $("coloursV").textContent = $("colours").value;
-  $("depthV").textContent = $("depth").value + " %";
+  $("upV").textContent = (+$("up").value > 0 ? "+" : "") + $("up").value + " %";
+  $("fwdV").textContent = (+$("fwd").value > 0 ? "+" : "") + $("fwd").value + " %";
   $("tiltV").textContent = Math.round($("tilt").value * 360 / 32) + "°";
 }
-for (const id of ["width", "colours", "depth", "outline", "flip"])
+for (const id of ["width", "colours", "up", "fwd", "outline", "flip"])
   $(id).addEventListener("input", () => { labels(); clearTimeout(timer); timer = setTimeout(rebuild, 150); });
 $("name").addEventListener("input", texts);
 $("tilt").addEventListener("input", () => { labels(); drawWorm(); });
@@ -227,21 +277,45 @@ setInterval(() => {
 // ---------------------------------------------------------------- output
 function texts() {
   const n = hatName();
-  $("path1").textContent = `wkHatFun\\hats\\${n}\\${n}.spr`;
+  $("path1").textContent = `wkHatFun\\hats\\${n}\\`;
   $("ini").textContent = `[Hat:${n}]\nSprite=wkhatfun:hats\\${n}\\${n}.spr\nFrames=32\nBaseFrame=0\nDirection=-1\nHeight=0`;
   $("teams").textContent = `[Team:Your Team Name]\nHat=${n}`;
 }
 function updateDownload() {
   const ok = $("ack").checked && sprBytes;
   $("download").disabled = !ok;
-  $("download").textContent = ok ? "Download .spr"
+  $("download").textContent = ok ? "Download hat (.zip)"
     : !$("ack").checked ? "↑ Tick “I have read this” in the alpha box first" : "Choose a picture first";
   $("dlHint").textContent = "";
 }
-$("download").onclick = () => {
+// hat.ini of the folder (format 1, see the wkHatFun README "The hat folder"): [Hat] is read by the DLL,
+// [Build] only records how the sprite was made.
+function hatIni() {
+  const o = opts(), clean = s => s.replace(/[\r\n]+/g, " ").trim();
+  const lines = ["[Hat]", "Format=1", `Name=${hatName()}`];
+  if (clean($("author").value)) lines.push(`Author=${clean($("author").value)}`);
+  if (clean($("desc").value)) lines.push(`Description=${clean($("desc").value)}`);
+  if (reloadedNo >= 0)
+    lines.push(`; made from Worms Reloaded hat #${reloadedNo} (Team17's graphics, from your own copy) – for your own games only`,
+               "Share=0");
+  lines.push("OffsetX=0", "OffsetY=0", "", "[Build]",
+    "; made with the wkHatFun web hat maker – not read by the DLL",
+    `Cell=${hat.cell}`, "Frames=32", `PivotX=${Math.floor(hat.cell / 2)}`, `PivotY=${Math.floor(hat.cell / 2)}`, "Mirror=1",
+    `Width=${o.width}`, `Colours=${o.colours}`, `Outline=${o.outline ? 1 : 0}`, `Up=${$("up").value}`, `Forward=${$("fwd").value}`,
+    "; pivot = cell centre; frame i = rotation by i*360/Frames degrees counter-clockwise");
+  return lines.join("\r\n") + "\r\n";
+}
+$("download").onclick = async () => {
+  const n = hatName(), dir = `wkHatFun/hats/${n}/`;
+  const sheetPng = new Uint8Array(await (await new Promise(r => $("sheet").toBlob(r, "image/png"))).arrayBuffer());
+  const zip = makeZip([
+    { name: dir + n + ".spr", data: sprBytes },
+    { name: dir + "hat.ini", data: new TextEncoder().encode(hatIni()) },
+    { name: dir + n + "_sheet.png", data: sheetPng },
+  ]);
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([sprBytes], { type: "application/octet-stream" }));
-  a.download = hatName() + ".spr";
+  a.href = URL.createObjectURL(new Blob([zip], { type: "application/zip" }));
+  a.download = n + ".zip";
   a.click();
 };
 $("example").onclick = e => {

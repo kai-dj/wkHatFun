@@ -205,8 +205,10 @@ struct WormInfo {
     std::string owner;               // nickname of the player who owns the team (online only)
     const Hat *hat = nullptr;
     bool named = false;
+    int generation = -1;             // g_hatGeneration when the hat was looked up
 };
 static std::map<BYTE *, WormInfo> g_worms;
+std::set<std::pair<std::string, std::string>> g_matchTeams;
 static const Hat *g_renderingHat = nullptr;          // hat of the worm being rendered
 static std::map<std::string, std::set<std::string>> g_knownTeams;   // "team" or "team @ owner" → worms
 
@@ -251,7 +253,8 @@ static void updateWormInfo(BYTE *self, WormInfo &info) {
         return;
     }
     std::string o = ownerOf(self);
-    if (info.named && w == info.rawWorm && t == info.rawTeam && o == info.owner) return;   // unchanged
+    if (info.named && w == info.rawWorm && t == info.rawTeam && o == info.owner && info.generation == g_hatGeneration)
+        return;   // unchanged
     info.rawWorm = w;
     info.rawTeam = t;
     info.worm = toUtf8(w);
@@ -259,6 +262,12 @@ static void updateWormInfo(BYTE *self, WormInfo &info) {
     info.owner = o;
     info.hat = hatFor(info.team, info.worm, info.owner);
     info.named = true;
+    info.generation = g_hatGeneration;
+    if (!info.owner.empty()) {
+        std::string o = info.owner;
+        for (char &ch : o) ch = (char)tolower((unsigned char)ch);
+        g_matchTeams.insert({info.team, o});
+    }
     logf("worm %p \"%s\" of team %d \"%s\" [%s] owner \"%s\" → hat %s\n", self, info.worm.c_str(), teamOf(self),
          info.team.c_str(), hexBytes(t).c_str(), info.owner.c_str(), info.hat ? info.hat->name.c_str() : "(none)");
     std::string known = info.owner.empty() ? info.team : info.team + " @ " + info.owner;
@@ -407,14 +416,17 @@ extern "C" DWORD __cdecl onDrawSprite(DWORD scene, DWORD y, DWORD layer, DWORD x
     if (!g_renderingHat || g_renderingHat->spriteId < 0) return ret;   // no hat / sprite not loaded
     const Hat &hat = *g_renderingHat;
 
-    // Hat centre = hat-line centre + height along "up", relative to the sprite centre.
-    // The game positions a sprite by its centre, so the offset is measured from the cell centre.
-    // "Up" for a line tilted by `angle` (counter-clockwise, screen y pointing down) is the vector
-    // (-sin, -cos): at 0° straight up (0, -1), at 90° to the left (-1, 0).
+    // Hat centre = hat-line centre + the hat's offset in head coordinates, relative to the sprite
+    // centre. The game positions a sprite by its centre, so we measure from the cell centre.
+    // The head's axes for a line tilted by `angle` (counter-clockwise, screen y pointing down):
+    //   up      = (-sin, -cos): at 0° straight up (0, -1), at 90° to the left (-1, 0)
+    //   forward = (-cos, +sin): at 0° to the left (-1, 0) – worm sprites look left – at 90° down
+    // (both are the 0° vectors turned by `angle`). Mirroring the worm flips x below, which turns
+    // "forward" to the right with it.
     bool mirrored = (sprite & 0x40000) != 0;
-    double rad = a.angle * 3.14159265358979 / 180.0;
-    double dx = a.mx - sa.width / 2.0 - std::sin(rad) * hat.height;
-    double dy = a.my - sa.height / 2.0 - std::cos(rad) * hat.height;
+    double rad = a.angle * 3.14159265358979 / 180.0, s = std::sin(rad), c = std::cos(rad);
+    double dx = a.mx - sa.width / 2.0 - s * hat.offsetY - c * hat.offsetX;
+    double dy = a.my - sa.height / 2.0 - c * hat.offsetY + s * hat.offsetX;
     if (mirrored) dx = -dx;
     // The worm's position has 16 fractional bits; the game rounds worm and hat separately. With a
     // fractional offset (x.5 – typical for brow-line centres) the hat would jump 1 px against the worm
@@ -616,6 +628,7 @@ static void dumpSpritePalette() {
 static void loadCustomHats(DWORD display, DWORD edx, int palette, int a4, int vfs) {
     logf("custom hats into palette #%d\n", palette);
     syncGameStarted();
+    g_matchTeams.clear();
     g_hatSlotsTaken = 0;
     if (!g_origOpenVfs) return;
     // Only hats somebody actually wears (our team list, what other players sent, the default and the
@@ -630,6 +643,20 @@ static void loadCustomHats(DWORD display, DWORD edx, int palette, int a4, int vf
     for (auto &[team, byNick] : g_remoteTeams)
         for (auto &[nick, t] : byNick)
             for (auto &[worm, hat] : t.worms) order.push_back(hat);
+    // last: hats hidden by /hat block or a [Player:] rule whose files are here – loaded but not shown,
+    // so unblocking during the match works at once
+    std::set<std::string> extra;
+    for (auto &[team, byNick] : g_remoteAll)
+        for (auto &[nick, t] : byNick) {
+            extra.insert(t.hat);
+            for (auto &[worm, hat] : t.worms) extra.insert(hat);
+        }
+    for (const std::string &name : extra) {
+        auto it = g_config.hats.find(name);
+        if (it == g_config.hats.end() || it->second.sprite.compare(0, sizeof CUSTOM_PREFIX - 1, CUSTOM_PREFIX)) continue;
+        std::string path = g_paths.dataDir + "\\" + it->second.sprite.substr(sizeof CUSTOM_PREFIX - 1);
+        if (GetFileAttributesA(path.c_str()) != INVALID_FILE_ATTRIBUTES) order.push_back(name);
+    }
     static std::set<int> ourIds;                    // ids we used (in this or an earlier game)
     int highestForeign = 0;                         // highest id loaded by the game or other modules
     for (auto &[i, file] : g_spriteNames)

@@ -6,7 +6,7 @@ The art is given in *sprite-cell coordinates* of a reference frame together with
 line, so it sits exactly where it was drawn; frame i = rotation by i·360/n ccw about the line centre
 (nearest neighbour on an 8× upscale, sampled at the block centres) – frame 0 is the art 1:1.
 
-Writes <out>/<name>_sheet.png + <name>.ini like hatgen.py (then tools/hat2spr.py).
+Writes <out>/<name>_sheet.png + hat.ini like hatgen.py (then tools/hat2spr.py).
 
 Usage: pixelhat.py <art.png (cell-sized, RGBA)> <lx,ly,rx,ry hat line> <out dir> [--name N] [--frames 32]
 """
@@ -57,9 +57,8 @@ def main():
     for i, f in enumerate(frames):
         sheet.alpha_composite(f, (i * cell, 0))
     sheet.save(out / f"{name}_sheet.png")
-    (out / f"{name}.ini").write_text(
-        f"[Hat]\nName={name}\nCell={cell}\nFrames={a.frames}\nAnchorX={cell // 2}\nAnchorY={cell // 2}\n"
-        f"Mirror=1\n; frame i = rotation by i*360/Frames degrees counter-clockwise (tools/pixelhat.py)\n")
+    from hatgen import write_hat_ini      # same folder
+    write_hat_ini(out, name, cell, a.frames, "tools/pixelhat.py")
     print(f"{name}: cell {cell}px, {a.frames} frames → {out}")
 
 

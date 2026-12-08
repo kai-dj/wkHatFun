@@ -35,6 +35,7 @@
 
 #include <windows.h>
 #include <cstdio>
+#include <cmath>
 #include <cstring>
 #include <map>
 #include <set>
@@ -131,7 +132,7 @@ static void sendToAll(const json &j) {
 static void lobbyPrint(const std::string &msg) {
     logf("lobby: %s\n", msg.c_str());
     if (!g_display || !g_lobbyScreen) return;
-    std::string line = std::string("SYS:") + MODULE + ":ALL:" + MODULE + ": " + msg;
+    std::string line = std::string("SYS:") + MODULE + ":ALL:" + MODULE + ": " + fromUtf8(msg);
     g_display((int)g_lobbyScreen + 0x10318, line.c_str());
 }
 
@@ -222,8 +223,9 @@ static json ownInfo() {
         if (it == g_config.hats.end()) continue;
         const Hat &h = it->second;
         if (!h.share) continue;                         // Share=0 in [Hat:…]: stays on this machine
+        // "height" (whole pixels) is what 0.2.0/0.3.0 read; "offsetX"/"offsetY" (decimals) since 0.4.0
         json jh = {{"frames", h.frames}, {"baseFrame", h.baseFrame}, {"direction", h.direction},
-                   {"height", h.height}};
+                   {"height", (int)std::lround(h.offsetY)}, {"offsetX", h.offsetX}, {"offsetY", h.offsetY}};
         const std::string prefix = "wkhatfun:";
         if (h.sprite.compare(0, prefix.size(), prefix) == 0) {
             std::string path = g_paths.dataDir + "\\" + h.sprite.substr(prefix.size()), data;
@@ -245,6 +247,10 @@ static bool validGameSprite(const std::string &s) {   // "sheeplau.spr": letters
     if (s.size() < 5 || s.size() > 40 || s.compare(s.size() - 4, 4, ".spr")) return false;
     for (size_t i = 0; i + 4 < s.size(); i++) if (!isalnum((unsigned char)s[i]) && s[i] != '_') return false;
     return true;
+}
+static double clampDouble(const json &j, const char *key, double def, double lo, double hi) {
+    double v = j.contains(key) && j[key].is_number() ? j[key].get<double>() : def;
+    return v < lo ? lo : v > hi ? hi : v;    // (NaN can't come out of the JSON parser)
 }
 static int clampInt(const json &j, const char *key, int def, int lo, int hi) {
     int v = j.contains(key) && j[key].is_number_integer() ? j[key].get<int>() : def;
@@ -271,12 +277,23 @@ static void indexLocalHats() {
 static std::set<std::string> g_noticed;               // nicks we already printed a note for
 static std::set<std::string> g_wanted;                // hat hashes we asked for (not yet received)
 
+// Last Info of every other player in this lobby, and who to ask for their files (host: their slot,
+// client: -1 = the host). Kept so /hats can list them and /hats block can apply them again.
+struct PlayerInfo { json info; int slot = -1; };
+static std::map<std::string, PlayerInfo> g_infos;
+
 // Another player's Info → their hats into our catalogue ("sync:<nick>:<hat>"), their teams into the
 // remote team list. Returns the hashes of hat files we don't have yet.
-static std::vector<std::string> applyPlayer(const json &info) {
+// The block list (/hats block) and [Player:<nick>] rules apply here: a blocked hat file is neither
+// downloaded nor shown, and a player with a rule gets that hat on all their teams (blocked: none).
+static std::vector<std::string> applyPlayer(const json &info, int slot) {
     std::vector<std::string> missing;
     std::string nick = info.value("nick", "");
     if (nick.empty() || (g_myNick && nick == g_myNick)) return missing;
+    g_infos[nick] = {info, slot};
+    g_hatGeneration++;
+    std::string rule;
+    bool ruled = playerRule(nick, rule);
     std::string version = info.value("version", "?");
     if (!g_noticed.count(nick)) {
         g_noticed.insert(nick);
@@ -290,6 +307,9 @@ static std::vector<std::string> applyPlayer(const json &info) {
     }
     std::map<std::string, std::string> keyOf;          // their hat name → our catalogue key
     indexLocalHats();
+    // Catalogue entries are made for every hat, also blocked ones and those of a blocked player: if the
+    // file is already here, the match loads it, so /hat unblock shows it at once (nothing can be fetched
+    // during a match). Blocked files are never downloaded; hatFor hides blocked hashes.
     if (info.contains("hats") && info["hats"].is_object())
         for (auto &[name, jh] : info["hats"].items()) {
             if (!jh.is_object() || name.size() > 64) continue;
@@ -298,33 +318,46 @@ static std::vector<std::string> applyPlayer(const json &info) {
             h.frames = clampInt(jh, "frames", 32, 1, 256);
             h.baseFrame = clampInt(jh, "baseFrame", 0, 0, 255);
             h.direction = clampInt(jh, "direction", 1, -1, 1) < 0 ? -1 : 1;
-            h.height = clampInt(jh, "height", 0, -32, 32);
+            h.offsetY = clampInt(jh, "height", 0, -32, 32);   // 0.2.0/0.3.0 senders
+            h.offsetX = clampDouble(jh, "offsetX", 0, -64, 64);
+            h.offsetY = clampDouble(jh, "offsetY", h.offsetY, -64, 64);
+            h.from = "sync";
             h.share = false;                            // never pass other people's hats on as our own
             std::string hash = jh.value("hash", ""), game = jh.value("game", "");
+            bool blockedHash = isHash(hash) && g_blocked.hats.count(hash);
+            if (isHash(hash)) h.hash = hash;
             auto local = isHash(hash) ? g_localByHash.find(hash) : g_localByHash.end();
-            if (local != g_localByHash.end()) {          // same file as one of ours → use ours
+            if (local != g_localByHash.end()) {          // same file as one of ours → use ours (blocked: an
+                // own entry with the hash, so the block hides it on their teams but not on ours)
                 const Hat &mine = g_config.hats[local->second];
                 if (mine.frames == h.frames && mine.baseFrame == h.baseFrame && mine.direction == h.direction &&
-                    mine.height == h.height) { keyOf[name] = local->second; continue; }
+                    mine.offsetX == h.offsetX && mine.offsetY == h.offsetY && !blockedHash) { keyOf[name] = local->second; continue; }
                 h.sprite = mine.sprite;                  // same picture, other settings: own entry, same file
             } else if (isHash(hash)) {
                 h.sprite = "wkhatfun:sync\\" + hash + ".spr";
-                if (GetFileAttributesA(syncFile(hash).c_str()) == INVALID_FILE_ATTRIBUTES) missing.push_back(hash);
+                if (GetFileAttributesA(syncFile(hash).c_str()) == INVALID_FILE_ATTRIBUTES && !blockedHash && !ruled)
+                    missing.push_back(hash);
             } else if (validGameSprite(game)) {
                 h.sprite = game;
             } else continue;
-            g_config.hats[h.name] = h;                  // replaces an older entry of the same player
+            auto old = g_config.hats.find(h.name);       // replaces an older entry of the same player –
+            if (old != g_config.hats.end() && old->second.sprite == h.sprite)
+                h.spriteId = old->second.spriteId;      // keeping its loaded sprite (re-applied in a match)
+            g_config.hats[h.name] = h;
             keyOf[name] = h.name;
         }
     auto mapHat = [&](const std::string &hat) { return hat == "none" ? hat : keyOf.count(hat) ? keyOf[hat] : ""; };
     if (info.contains("teams") && info["teams"].is_object())
         for (auto &[team, jt] : info["teams"].items()) {
             if (!jt.is_object() || g_config.teams.count(team)) continue;   // our own ini wins
-            TeamHats t;
-            t.hat = mapHat(jt.value("hat", ""));
+            TeamHats all;                               // what they sent (for preloading)
+            all.hat = mapHat(jt.value("hat", ""));
             if (jt.contains("worms") && jt["worms"].is_object())
                 for (auto &[worm, hat] : jt["worms"].items())
-                    if (hat.is_string()) t.worms[worm] = mapHat(hat.get<std::string>());
+                    if (hat.is_string()) all.worms[worm] = mapHat(hat.get<std::string>());
+            g_remoteAll[team][nick] = all;
+            TeamHats t = all;                           // what we show
+            if (ruled) { t.hat = rule; t.worms.clear(); }
             auto &byNick = g_remoteTeams[team];
             byNick[nick] = t;
             if (byNick.size() == 2)                      // in game each team's owner decides (hooks.cpp ownerOf)
@@ -417,6 +450,9 @@ static void newLobby() {
     g_infoSent = false; g_players.clear(); g_noticed.clear();
     g_wanted.clear(); g_incoming.clear(); g_pending.clear();
     g_remoteTeams.clear();
+    g_remoteAll.clear();
+    g_infos.clear();
+    g_hatGeneration++;
 }
 
 static void broadcastTable() {
@@ -430,7 +466,7 @@ static void onHostMessage(int slot, const json &j) {
     std::string type = j.value("type", "");
     if (type == "Info") {
         g_players[slot] = j;
-        for (const std::string &hash : applyPlayer(j)) want(hash, slot);
+        for (const std::string &hash : applyPlayer(j, slot)) want(hash, slot);
         broadcastTable();
     } else if (type == "Get") {
         std::string hash = j.value("hash", "");
@@ -450,13 +486,187 @@ static void onClientMessage(const json &j) {
         if (!j.contains("players") || !j["players"].is_array()) return;
         for (auto &info : j["players"])
             if (info.is_object())
-                for (const std::string &hash : applyPlayer(info)) want(hash, -1);
+                for (const std::string &hash : applyPlayer(info, -1)) want(hash, -1);
     } else if (type == "Get") {
         std::string hash = j.value("hash", "");
         if (isHash(hash) && g_ownFiles.count(hash)) sendFile(hash, -1);
     } else if (type == "Data") {
         receiveChunk(j);
     }
+}
+
+// ================================================================ lobby command /hats
+// Typed in the game room's chat, seen only by you (nothing is sent):
+//   /hat                      match: the hats of the teams that really are in the game, numbered;
+//                             game room: like /hats (which teams come is decided later)
+//   /hats [page]              everything the others sent (all their [Team:…] sections), 15 per page
+//   /hat block <number>       never show this hat file again – whoever sends it (also: not downloaded)
+//   /hat block @<number>      no hats at all on the teams of the player in that line (or @<nick>)
+//   /hat blocked              your block list, numbered
+//   /hat unblock <number> | @<number> | @<nick> | all
+// The other verbs work with /hats as well.
+// The block list is wkHatFun\blocked.txt; it takes effect at once, also for hats already received.
+struct Listed { std::string nick, team, hat, hash; };
+
+// Where /hats answers: the game room's chat, or – typed during a match – the game's chat, shown only
+// on this machine (ShowChatMessage 0x52ACB0 in 3.8.1: __stdcall(runtime, colour, text, flag), the
+// function the game uses for its own "unknown command" lines; colour = runtime+0x298 like there).
+typedef void(__stdcall *ShowChat_t)(DWORD runtime, int colour, const char *text, int flag);
+static ShowChat_t g_showChat = nullptr;
+static DWORD g_chatRuntime = 0;                        // set while a /hats typed in a match runs
+static void say(const std::string &msg) {
+    if (!g_chatRuntime || !g_showChat) return lobbyPrint(msg);
+    logf("game chat: %s\n", msg.c_str());
+    std::string line = std::string(MODULE) + ": " + fromUtf8(msg);
+    g_showChat(g_chatRuntime, *(int *)(g_chatRuntime + 0x298), line.c_str(), 0);
+}
+static std::vector<Listed> g_listed;                   // numbering of the last /hats list
+
+static std::string lower(std::string s) { for (char &c : s) c = (char)tolower((unsigned char)c); return s; }
+static std::string printable(const std::string &s) { return s; }   // UTF-8 – say() converts to W:A text
+static void reapplyAll() {                             // block list changed: read every Info again
+    std::map<std::string, PlayerInfo> infos = g_infos;
+    g_remoteTeams.clear();
+    g_remoteAll.clear();
+    for (auto &[nick, pi] : infos)
+        for (const std::string &hash : applyPlayer(pi.info, pi.slot))
+            if (g_inLobby) want(hash, pi.slot);          // in a match: nothing is sent – fetched in the next room
+    g_hatGeneration++;
+}
+// The other players' team hats as numbered lines. onlyMatch: just the teams that really are in the
+// running match, with the owner wkHatFun read from the game (what /hat shows during a match); else
+// everything they sent (their whole [Team:…] list – /hats, page by page).
+static const int PAGE = 15;
+static void listHats(bool onlyMatch, int page) {
+    g_listed.clear();
+    std::vector<std::string> lines;
+    for (auto &[nick, pi] : g_infos) {
+        const json &info = pi.info;
+        std::string rule;
+        bool ruled = playerRule(nick, rule);
+        if (!info.contains("teams") || !info["teams"].is_object()) continue;
+        for (auto &[team, jt] : info["teams"].items()) {
+            if (!jt.is_object()) continue;
+            if (onlyMatch && !g_matchTeams.count({team, lower(nick)})) continue;
+            std::set<std::string> names;                // team hat + per-worm hats
+            if (jt.value("hat", "") != "") names.insert(jt.value("hat", ""));
+            if (jt.contains("worms") && jt["worms"].is_object())
+                for (auto &[w, h] : jt["worms"].items()) if (h.is_string()) names.insert(h.get<std::string>());
+            for (const std::string &name : names) {
+                if (name == "none") continue;
+                std::string hash;
+                if (info.contains("hats") && info["hats"].is_object() && info["hats"].contains(name) &&
+                    info["hats"][name].is_object())
+                    hash = info["hats"][name].value("hash", "");
+                g_listed.push_back({nick, team, name, isHash(hash) ? hash : ""});
+                std::string state = ruled ? (rule == "none" ? "  (player blocked)" : "  (your [Player:] rule)")
+                                  : g_blocked.hats.count(hash) ? "  (blocked)"
+                                  : g_config.teams.count(team) ? "  (your [Team:] section wins)" : "";
+                lines.push_back(std::to_string(g_listed.size()) + ": " + printable(team) + " (" + nick + ") – " +
+                                printable(name) + state);
+            }
+        }
+    }
+    if (lines.empty()) {
+        say(onlyMatch ? "no hats from other players' teams in this match." : "no hats from other players in this room (yet).");
+        return;
+    }
+    int pages = ((int)lines.size() + PAGE - 1) / PAGE;
+    if (page < 1 || page > pages) page = 1;
+    for (int i = (page - 1) * PAGE; i < (int)lines.size() && i < page * PAGE; i++) say(lines[i]);
+    if (pages > 1) say("page " + std::to_string(page) + "/" + std::to_string(pages) + " – /hats <page>");
+    say("/hat block <number> = hide that hat, /hat block @<number> = all hats of that player");
+}
+static std::vector<std::string> blockedEntries() {     // numbering of /hats blocked
+    std::vector<std::string> v;
+    for (auto &h : g_blocked.hats) v.push_back("hat " + h);
+    for (auto &p : g_blocked.players) v.push_back("player " + p);
+    return v;
+}
+static void hatsCommand(bool all, const std::string &args) {
+    logf("command: /%s %s (%s)\n", all ? "hats" : "hat", args.c_str(), g_inLobby ? "room" : "match");
+    std::vector<std::string> w;
+    for (size_t i = 0; i < args.size();) {
+        while (i < args.size() && args[i] == ' ') i++;
+        size_t j = args.find(' ', i);
+        if (j == std::string::npos) j = args.size();
+        if (j > i) w.push_back(args.substr(i, j - i));
+        i = j;
+    }
+    std::string verb = w.empty() ? "" : lower(w[0]), arg = w.size() > 1 ? w[1] : "";
+    auto number = [](const std::string &s) { return !s.empty() && s.size() < 4 && s.find_first_not_of("0123456789") == std::string::npos ? std::stoi(s) : 0; };
+    if (all && (verb.empty() || number(verb))) return listHats(false, number(verb));   // /hats [page]
+    if (verb.empty() || verb == "list") {
+        // in a match: the teams that are really there; in the game room nobody knows yet which teams a
+        // player will bring (W:A's team list there isn't read by wkHatFun) – so everything they sent
+        return listHats(!g_inLobby, 1);
+    }
+    if (verb == "blocked") {
+        auto v = blockedEntries();
+        for (size_t i = 0; i < v.size(); i++) {
+            auto n = g_blocked.notes.find(v[i]);
+            say(std::to_string(i + 1) + ": " + v[i] + (n == g_blocked.notes.end() ? "" : " – " + printable(n->second)));
+        }
+        say(v.empty() ? "nothing blocked." : "/hat unblock <number> | @<number> | @<nick> | all");
+        return;
+    }
+    if (verb == "block" && arg.size() > 1 && arg[0] == '@') {
+        // "@3" = the player of entry 3 of the list (no typing of odd nicknames; IRC nicknames never start
+        // with a digit, so this can't be confused with a nick). Our own numbers – not the game's player
+        // slots, which some kick modules got wrong.
+        std::string who = arg.substr(1);
+        if (int n = number(who)) {
+            if (n > (int)g_listed.size()) { say("type /hat first, then /hat block @<number from that list>"); return; }
+            who = g_listed[n - 1].nick;
+        }
+        std::string nick = lower(who);
+        g_blocked.players.insert(nick);
+        g_blocked.notes["player " + nick] = who;
+        saveBlocked(); reapplyAll();
+        say("no hats from " + who + " any more (wkHatFun\\blocked.txt).");
+        return;
+    }
+    if (verb == "block") {
+        int n = number(arg);
+        if (n < 1 || n > (int)g_listed.size()) { say("type /hat first, then /hat block <number from that list>"); return; }
+        const Listed &l = g_listed[n - 1];
+        if (l.hash.empty()) {                           // a game sprite (sheep …): block the player's choice instead
+            say(printable(l.hat) + " is one of the game's own sprites – use /hat block @" + std::to_string(n) + " (all of " + l.nick + ") instead");
+            return;
+        }
+        g_blocked.hats.insert(l.hash);
+        g_blocked.notes["hat " + l.hash] = printable(l.hat) + " – from " + l.nick + ", team " + printable(l.team);
+        saveBlocked(); reapplyAll();
+        say("hidden: " + printable(l.hat) + " (from " + l.nick + ") – for good, whoever sends it.");
+        return;
+    }
+    if (verb == "unblock") {
+        if (lower(arg) == "all") {
+            g_blocked = Blocked();
+        } else if (arg.size() > 1 && arg[0] == '@') {
+            std::string who = arg.substr(1);             // @<line of the last list> or @<nick>, as for block
+            if (int k = number(who)) {
+                if (k > (int)g_listed.size()) { say("type /hat first, then /hat unblock @<number from that list>"); return; }
+                who = g_listed[k - 1].nick;
+            }
+            std::string nick = lower(who);
+            if (!g_blocked.players.erase(nick)) { say(who + " is not blocked."); return; }
+            g_blocked.notes.erase("player " + nick);
+        } else {
+            auto v = blockedEntries();
+            int n = number(arg);
+            if (n < 1 || n > (int)v.size()) { say("type /hat blocked first, then /hat unblock <number>"); return; }
+            if (v[n - 1].compare(0, 4, "hat ") == 0) g_blocked.hats.erase(v[n - 1].substr(4));
+            else g_blocked.players.erase(v[n - 1].substr(7));
+            g_blocked.notes.erase(v[n - 1]);
+        }
+        saveBlocked(); reapplyAll();
+        say(g_inLobby ? "unblocked – hats show again (files are fetched if needed)."
+                      : "unblocked – hats show again (ones not loaded for this match: from the next one on).");
+        return;
+    }
+    if (!verb.empty()) say("not understood: \"" + args + "\"");
+    say("/hat = list, /hat block <number> | @<number> | @<nick>, /hat blocked, /hat unblock <number> | @<number> | @<nick> | all");
 }
 
 // Our packet? → parse and handle it, never let an error reach the game (no message boxes).
@@ -505,8 +715,22 @@ static void enterLobby(DWORD screen, bool fresh) {
         if (!timer) logf("sync: SetTimer failed – no greetings\n");
     }
 }
+// Research (DebugDump=1): every game packet of the game room into the log – type, size, first bytes.
+// Meant to find the packets that add/remove a team in the room (for a "teams in the room" sync).
+static void logPacket(const char *dir, int slot, const unsigned char *p, size_t size) {
+    if (!g_config.debugDump || size < 2) return;
+    char hex[3 * 64 + 1] = "", txt[65] = "";
+    size_t n = size < 64 ? size : 64;
+    for (size_t i = 0; i < n; i++) {
+        snprintf(hex + 3 * i, 4, "%02X ", p[i]);
+        txt[i] = p[i] >= 0x20 && p[i] < 0x7F ? (char)p[i] : '.';
+    }
+    txt[n] = 0;
+    logf("pkt %s slot %d type 0x%04X size %u: %s| %s\n", dir, slot, *(const unsigned short *)p, (unsigned)size, hex, txt);
+}
 static int hostPacket(HostPacket_t orig, DWORD self, DWORD edx, int slot, unsigned char *p, size_t size) {
     json j;
+    logPacket("host<-", slot, p, size);
     if (ours(p, size, j)) {
         if (!j.is_null()) try { onHostMessage(slot, j); } catch (...) { logf("sync: bad message from slot %d\n", slot); }
         return 0;
@@ -523,6 +747,7 @@ static int __fastcall hookHostEnd(DWORD self, DWORD edx, int slot, unsigned char
 }
 static int clientPacket(ClientPacket_t orig, DWORD self, DWORD edx, unsigned char *p, size_t size) {
     json j;
+    logPacket("client<-", -1, p, size);
     if (ours(p, size, j)) {
         if (!j.is_null()) try { onClientMessage(j); } catch (...) { logf("sync: bad message from host\n"); }
         return 0;
@@ -553,6 +778,60 @@ static int __stdcall hookClientEndScreen(DWORD a1) {
     int r = origClientEndScreen(a1); enterLobby(a1, false); return r; }
 
 // ================================================================ installation
+// The lobby's "/command args" handlers (host and client have one each; pattern + signature from
+// wkRealTime, WTFPL). Return 1 = handled, the game does nothing more with the line.
+typedef int(__fastcall *Commands_t)(void *self, void *edx, char **command, char **args);
+static Commands_t origHostCommands = nullptr, origClientCommands = nullptr;
+static bool lobbyCommand(char **command, char **args) {
+    if (!command || !command[0] || (lower(command[0]) != "hat" && lower(command[0]) != "hats")) return false;
+    try { hatsCommand(lower(command[0]) == "hats", args && args[0] ? args[0] : ""); } catch (...) { logf("sync: /hats failed\n"); }
+    return true;
+}
+static int __fastcall hookHostCommands(void *self, void *edx, char **command, char **args) {
+    return lobbyCommand(command, args) ? 1 : origHostCommands(self, edx, command, args);
+}
+static int __fastcall hookClientCommands(void *self, void *edx, char **command, char **args) {
+    return lobbyCommand(command, args) ? 1 : origClientCommands(self, edx, command, args);
+}
+
+// The game's chat input during a match (OnChatInput 0x52B730 in 3.8.1; pattern and registers from
+// wkRealTime, WTFPL): ECX = game runtime, EAX = the typed text, one stack argument, ret 4. Lines
+// starting with "/" are commands; we take "/hats …" and let everything else through. A register
+// function again, so a small assembler thunk calls our C++ filter and then (or not) the original.
+extern "C" int __cdecl wkhatGameChat(DWORD runtime, const char *text) {
+    if (!text || text[0] != '/') return 0;
+    std::string s(text + 1);
+    size_t sp = s.find(' ');
+    std::string cmd = lower(s.substr(0, sp));
+    if (cmd != "hat" && cmd != "hats") return 0;
+    g_chatRuntime = runtime;
+    try { hatsCommand(cmd == "hats", sp == std::string::npos ? "" : s.substr(sp + 1)); } catch (...) { logf("sync: /hats failed\n"); }
+    g_chatRuntime = 0;
+    return 1;
+}
+extern "C" void hookGameChat();
+extern "C" void *wkhatOrigGameChat;
+void *wkhatOrigGameChat = nullptr;
+asm(R"(
+.intel_syntax noprefix
+.globl _hookGameChat
+_hookGameChat:
+    push ecx                        # keep both register arguments for the original
+    push eax
+    push eax                        # text
+    push ecx                        # runtime
+    call _wkhatGameChat
+    add  esp, 8
+    test eax, eax
+    pop  eax
+    pop  ecx
+    jnz  1f
+    jmp  dword ptr [_wkhatOrigGameChat]   # not ours: the game handles it as usual
+1:  xor  eax, eax
+    ret  4                          # ours: done, like the game after one of its own commands
+.att_syntax
+)");
+
 static void hookFn(const char *name, DWORD target, void *detour, void **original, bool &ok) {
     if (!target || MH_CreateHook((void *)target, detour, original) != MH_OK || MH_EnableHook((void *)target) != MH_OK) {
         logf("sync: hook %s FAILED\n", name);
@@ -614,6 +893,18 @@ void installSync() {
     hookFn("LobbyHostEndScreen", hostEndScreen, (void *)&hookHostEndScreen, (void **)&origHostEndScreen, ok);
     hookFn("LobbyClientScreen", clientScreen, (void *)&hookClientScreen, (void **)&origClientScreen, ok);
     hookFn("LobbyClientEndScreen", clientEndScreen, (void *)&hookClientEndScreen, (void **)&origClientEndScreen, ok);
+    DWORD clientCmd = scanPattern("LobbyClientCommands", "\x55\x8B\xEC\x83\xE4\xF8\x6A\xFF\x68\x00\x00\x00\x00\x64\xA1\x00\x00\x00\x00\x50\x64\x89\x25\x00\x00\x00\x00\x83\xEC\x40\x53\x56\x8B\x75\x08\x8B\x06\x57\x8B\xD9\x68\x00\x00\x00\x00\x50\x89\x5C\x24\x1C\xE8\x00\x00\x00\x00\x83\xC4\x08\x85\xC0", "??????xxx????xx????xxxx????xxxxxxxxxxxxxx????xxxxxx????xxxxx");
+    DWORD hostCmd = scanPattern("LobbyHostCommands", "\x55\x8B\xEC\x83\xE4\xF8\x64\xA1\x00\x00\x00\x00\x6A\xFF\x68\x00\x00\x00\x00\x50\x64\x89\x25\x00\x00\x00\x00\x81\xEC\x00\x00\x00\x00\x53\x56\x8B\x75\x08\x8B\x06\x57\x68\x00\x00\x00\x00\x50\x8B\xF9\xE8\x00\x00\x00\x00\x83\xC4\x08\x85\xC0\x0F\x84\x00\x00\x00\x00\x8B\x06\x68\x00\x00\x00\x00\x50\xE8\x00\x00\x00\x00", "??????xx????xxx????xxxx????xx????xxxxxxxxx????xxxx????xxxxxxx????xxx????xx????");
+    if (clientCmd && hostCmd) {                          // /hats – optional, the sync works without it
+        hookFn("LobbyClientCommands", clientCmd, (void *)&hookClientCommands, (void **)&origClientCommands, ok);
+        hookFn("LobbyHostCommands", hostCmd, (void *)&hookHostCommands, (void **)&origHostCommands, ok);
+    } else logf("sync: lobby command functions not found – no /hats\n");
+    DWORD gameChat = scanPattern("OnChatInput", "\x81\xEC\x00\x00\x00\x00\x55\x56\x57\x8B\xF8\x8A\x07\x84\xC0\x8B\xF1\x0F\x84\x00\x00\x00\x00\x3C\x2F\x0F\x85\x00\x00\x00\x00\x8D\x44\x24\x40", "??????xxxxxxxxxxxxx????xxxx????xxxx");
+    DWORD showChat = scanPattern("ShowChatMessage", "\x81\xEC\x00\x00\x00\x00\x53\x55\x8B\xAC\x24\x00\x00\x00\x00\x80\xBD\x00\x00\x00\x00\x00\x8B\x85\x00\x00\x00\x00\x8B\x48\x24\x56\x8B\xB1\x00\x00\x00\x00\x57", "??????xxxxx????xx?????xx????xxxxxx????x");
+    if (gameChat && showChat) {                          // /hats during a match
+        g_showChat = (ShowChat_t)showChat;
+        hookFn("OnChatInput", gameChat, (void *)&hookGameChat, &wkhatOrigGameChat, ok);
+    } else logf("sync: game chat functions not found – no /hats during a match\n");
     logf("sync: %s (client slot 0x%08lX, host slot 0x%08lX, protocol %d)\n", ok ? "active" : "partly active",
          g_clientSlot, g_hostSlot, WKHATFUN_PROTOCOL);
 }

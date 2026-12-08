@@ -120,4 +120,6 @@ SOFTWARE.
 ## rm-rf-worms WormKits (wkTerrainSync, wkRealTime, wkJellyWorm)
 
 Byte patterns used to find some of the hooked game functions were taken from these modules by
-rm-rf-worms (nizikawa), released under the WTFPL. Only the patterns were reused.
+rm-rf-worms (nizikawa), released under the WTFPL. Only the patterns were reused – plus, for the
+`/hats` command (0.4.0), how the lobby command handlers and the in-game chat input (`OnChatInput`:
+registers ECX/EAX) are called, as wkRealTime does it.

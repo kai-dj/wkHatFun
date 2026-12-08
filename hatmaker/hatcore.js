@@ -159,7 +159,8 @@ function makeHat(img, opts, onProgress) {
   if (opts.flip) src = flipVertical(src);
   const pal = GAME_PALETTE.concat(HAT_EXTRA), nearest = nearestIn(pal.map(lab));
   const outline = opts.outline ? nearest(OUTLINE) : null;
-  const ax = opts.anchorX * src.w, ay = opts.anchorY * src.h - (opts.anchorY >= 1 ? 1 : 0);
+  // anchorY 1 = bottom pixel row (as before); scaled on (h − 1) so the slider moves without a jump at 0
+  const ax = opts.anchorX * src.w, ay = opts.anchorY * (src.h - 1);
   const scale = opts.width / src.w;
   let reach = 0;
   for (const x of [0, src.w]) for (const y of [0, src.h]) reach = Math.max(reach, Math.hypot(ax - x, ay - y));
@@ -211,4 +212,28 @@ function writeSpr(hat) {
   return b;
 }
 
-if (typeof module !== "undefined") module.exports = { makeHat, writeSpr, cropAlpha };
+// ---------------------------------------------------------------- Worms Reloaded hats (user's own copy)
+// Bundles/WormAddons.bdl is a XOM container. Each texture is a "CTNR" chunk: CTNR, 3 zero bytes, a
+// packed id (7 bits per byte, high bit = more), then a header starting with width 64, height 64,
+// 7 mipmap levels … – 61 bytes after that header the 64×64 RGBA pixels, stored upside down. The 144
+// hats are the only textures with exactly this header; numbered in file order (same as
+// tools/setup.py --reloaded, so the numbers match the project's notes).
+function reloadedHats(bytes) {
+  const HEAD = [0x40, 0, 0x40, 0, 7, 0, 2, 0, 7, 0, 1, 0], hats = [];
+  for (let i = 0; i + 7 < bytes.length; i++) {
+    if (bytes[i] !== 0x43 || bytes[i + 1] !== 0x54 || bytes[i + 2] !== 0x4E || bytes[i + 3] !== 0x52 ||
+        bytes[i + 4] || bytes[i + 5] || bytes[i + 6]) continue;          // "CTNR\0\0\0"
+    let j = i + 7;
+    while (j < bytes.length && bytes[j] & 0x80) j++;
+    j++;
+    if (!HEAD.every((b, k) => bytes[j + k] === b)) continue;
+    const s = j + HEAD.length + 61;
+    if (s + 64 * 64 * 4 > bytes.length) break;
+    const data = new Uint8ClampedArray(64 * 64 * 4);
+    for (let y = 0; y < 64; y++) data.set(bytes.subarray(s + (63 - y) * 256, s + (64 - y) * 256), y * 256);
+    hats.push({ w: 64, h: 64, data });
+  }
+  return hats;
+}
+
+if (typeof module !== "undefined") module.exports = { makeHat, writeSpr, cropAlpha, reloadedHats };
