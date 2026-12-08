@@ -194,15 +194,18 @@ def main():
 
     hats = []
     for d in sorted(Path(hats_dir).iterdir()):
-        inis = list(d.glob("*.ini")) if d.is_dir() else []
-        if not inis:
+        # since 0.4.0: hat.ini with [Build] Cell/Frames (older folders: <name>.ini with them in [Hat])
+        inis = ([d / "hat.ini"] if (d / "hat.ini").exists() else list(d.glob("*.ini"))) if d.is_dir() else []
+        sheets = list(d.glob("*_sheet.png")) if d.is_dir() else []
+        if not inis or not sheets:
             continue
         ini = configparser.ConfigParser()
         ini.read(inis[0])
-        name = ini["Hat"]["Name"]
-        shutil.copy(next(d.glob("*_sheet.png")), out / "hats" / f"{name}.png")
-        hats.append({"name": name, "sheet": f"hats/{name}.png", "cell": int(ini["Hat"]["Cell"]),
-                     "frames": int(ini["Hat"]["Frames"])})
+        build = ini["Build"] if ini.has_section("Build") else ini["Hat"]
+        name = d.name
+        shutil.copy(sheets[0], out / "hats" / f"{name}.png")
+        hats.append({"name": name, "sheet": f"hats/{name}.png", "cell": int(build["Cell"]),
+                     "frames": int(build["Frames"])})
     hats.sort(key=lambda h: (h["name"] != "calibration", h["name"] != "mushroom-helmet", h["name"]))
     # animation families (tools/families.py): one hat line per family frame for all members.
     # Representative = member with the most confident automatic lines (least disturbed by props);
