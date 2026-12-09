@@ -10,7 +10,6 @@
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--text); font:14px/1.4 system-ui,sans-serif;
          display:grid; grid-template-columns:280px 1fr 624px; height:100vh; overflow:hidden; }
-  @media (max-width:1500px) { body { grid-template-columns:280px 1fr 324px; } #side { grid-template-columns:1fr; } }
   aside, section { overflow:auto; }
   #list { border-right:1px solid var(--line); padding:8px; }
   #list input { width:100%; padding:6px; background:var(--panel); color:var(--text);
@@ -26,6 +25,7 @@
   .row.done .n { color:var(--ok); }
   .row .who { color:var(--muted); overflow:hidden; text-overflow:ellipsis; flex:1; font-size:12px; }
   #centre { display:flex; flex-direction:column; align-items:center; padding:12px; gap:8px; }
+  #centre > * { flex-shrink:0; }   /* on small screens the column scrolls instead of squeezing the frame strip to 0 */
   #head { width:100%; display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
   #head h1 { font-size:18px; margin:0; }
   canvas { image-rendering:pixelated; background:
@@ -86,11 +86,30 @@
   #strip span.key { box-shadow: inset 0 -3px 0 #fff; }
   #strip span.ref { background-image: radial-gradient(circle, #111 0 2.5px, transparent 3px); }
   #coverage { color:var(--muted); font-size:12px; margin:0 0 6px 4px; }
+  /* top toolbar: mode switch + save buttons, always visible (also at 720p) */
+  #toolbar { width:100%; display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  #toolbar .seg { margin:0; } #toolbar .seg button { padding:4px 10px; }
+  #toolbar .spacer { flex:1; }
+  #toolbar button { padding:4px 10px; }
+  body.easy .full-only, .later { display:none !important; }
+  .keys { display:grid; grid-template-columns:auto 1fr; gap:1px 8px; font-size:12px; line-height:1.35; }
+  .keys h2 { grid-column:1 / -1; }
+  .keys .k { white-space:nowrap; text-align:right; }
+  .keys .full-only.k, .keys .full-only.d { color:var(--cls); }
+  /* narrow screens (e.g. 1280×720): one side column, the boxes needed most on top
+     (this rule must stay below the #side rule – before, it was overridden and the two columns got squeezed) */
+  @media (max-width:1500px) {
+    body { grid-template-columns:260px 1fr 340px; }
+    #side { grid-template-columns:1fr; } #side .col { display:contents; }
+    #box-hat { order:1; } #box-preview { order:2; } #box-keys { order:3; } #box-frame { order:4; }
+    #box-comment { order:5; } #box-gallery { order:6; }
+    #preview { width:120px; height:120px; }
+  }
 </style>
 </head>
 <body>
 <aside id="list">
-  <div class="tabs"><button id="tab-classes" class="on">Families</button><button id="tab-sprites">Sprites</button></div>
+  <div class="tabs"><button id="tab-classes" class="on">Families</button><button id="tab-sprites" class="full-only">Sprites</button></div>
   <input id="filter" placeholder="Filter: sprite name or comment … (e.g. rope, cap)">
   <div id="coverage"></div>
   <div class="bar" id="bar"></div>
@@ -99,21 +118,28 @@
 </aside>
 
 <section id="centre">
+  <div id="toolbar" class="buttons">
+    <div class="seg" id="seg-mode" title="easy: the basic tools · full: also keyframes, smoothing, sprite exceptions …"><button data-v="easy">easy</button><button data-v="full">full</button></div>
+    <span class="spacer"></span>
+    <button id="export" title="all your lines as one file – a backup, or to load in another browser">save anchors.json</button>
+    <button id="import">load …</button>
+    <input type="file" id="file" accept=".json" hidden>
+  </div>
   <div id="head"><h1 id="title">–</h1><span id="subtitle" style="color:var(--muted)"></span></div>
   <canvas id="main" width="480" height="480"></canvas>
   <div id="strip"></div>
-  <div id="members"></div>
-  <div id="siblings"></div>
   <div id="message"></div>
+  <div id="siblings"></div>
+  <div id="members"></div>
 </section>
 
 <aside id="side">
   <div class="col">
-  <div class="box">
+  <div class="box" id="box-preview">
     <h2>Preview (animated sprite)</h2>
     <canvas id="preview" width="180" height="180"></canvas>
   </div>
-  <div class="box">
+  <div class="box" id="box-frame">
     <h2>Frame</h2>
     <dl>
       <dt>Sprite</dt><dd id="i-sprite">–</dd>
@@ -121,17 +147,17 @@
       <dt>Source</dt><dd id="i-src">–</dd>
       <dt>Angle</dt><dd id="i-angle">–</dd>
       <dt>Head width</dt><dd id="i-width">–</dd>
-      <dt>View</dt><dd id="i-view">–</dd>
-      <dt>Hat</dt><dd id="i-vis">–</dd>
+      <dt class="later">View</dt><dd class="later" id="i-view">–</dd>
+      <dt class="later">Hat</dt><dd class="later" id="i-vis">–</dd>
       <dt>Family</dt><dd id="i-class">–</dd>
     </dl>
   </div>
-  <div class="box">
+  <div class="box" id="box-comment">
     <h2>Family comment</h2>
     <textarea id="comment" placeholder="free text, e.g. &quot;headwear: cap&quot; …"></textarea>
     <div class="hint" id="comment-src"></div>
   </div>
-  <div class="box">
+  <div class="box later">  <!-- pose: hidden until the pose step (rethought together with headwear + masks) -->
     <h2>Pose</h2>
     <div class="hint">apply to</div>
     <div class="seg" id="seg-scope"><button data-v="class">family</button><button data-v="sprite">whole sprite</button><button data-v="frame">this frame</button></div>
@@ -143,48 +169,43 @@
   </div>
   </div>
   <div class="col">
-  <div class="box">
+  <div class="box" id="box-hat">
     <h2>Hat <kbd>T</kbd></h2>
     <select id="hatselect"></select>
     <label>Offset along "up" (this hat only): <b id="v-offset">0</b> px</label>
     <input type="range" id="offset" min="-6" max="8" step="1" value="0">
   </div>
-  <div class="box">
+  <div class="box" id="box-gallery">
     <h2>All hats – this frame</h2>
     <canvas id="gallery" width="270" height="270" style="width:100%;height:auto"></canvas>
   </div>
-  <div class="box keys">
+  <div class="box keys" id="box-keys">
     <h2>Keys</h2>
-    <div><span>click L / R, drag</span><span>point L (face) / R (R also: any click ≤ 6 px from it)</span></div>
-    <div><span><kbd>Enter</kbd> / <kbd>Space</kbd></span><span>confirm frame &amp; next</span></div>
-    <div><span><kbd>Shift</kbd>+<kbd>Enter</kbd></span><span>confirm whole family</span></div>
-    <div><span><kbd>⌫</kbd> / <kbd>Shift</kbd>+<kbd>⌫</kbd></span><span>green → yellow: frame / whole family (lines kept)</span></div>
-    <div><span><kbd>←</kbd> <kbd>→</kbd></span><span>frame</span></div>
-    <div><span><kbd>↑</kbd> <kbd>↓</kbd></span><span>family / sprite</span></div>
-    <div><span><kbd>M</kbd> / <kbd>Shift</kbd>+<kbd>M</kbd></span><span>next / previous member</span></div>
-    <div><span><kbd>Tab</kbd></span><span>switch families / sprites</span></div>
-    <div><span><kbd>I</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd></span><span>move line</span></div>
-    <div><span><kbd>Q</kbd> / <kbd>E</kbd></span><span>rotate ccw / cw (one hat step)</span></div>
-    <div><span><kbd>D</kbd> / <kbd>Shift</kbd>+click strip</span><span>mark / unmark reference frame (●)</span></div>
-    <div><span><kbd>G</kbd></span><span>interpolate between references (else: set frames); between two of them: only that stretch</span></div>
-    <div><span><kbd>O</kbd> / <kbd>Shift</kbd>+<kbd>O</kbd></span><span>smoothing proposal / apply</span></div>
-    <div><span><kbd>B</kbd></span><span>lines from sibling (slope variant)</span></div>
-    <div><span><kbd>Shift</kbd>+<kbd>B</kbd></span><span>lines from any family (asks #)</span></div>
-    <div><span><kbd>R</kbd></span><span>rotate this line into all frames (spinning families)</span></div>
-    <div><span><kbd>C</kbd> / <kbd>V</kbd></span><span>copy previous / next frame</span></div>
-    <div><span><kbd>X</kbd></span><span>mix of previous &amp; next frame</span></div>
-    <div><span><kbd>N</kbd></span><span>next red</span></div>
-    <div><span><kbd>Ctrl</kbd>+<kbd>Z</kbd></span><span>undo (survives reload)</span></div>
-    <div><span><kbd>A</kbd></span><span>reset one level</span></div>
-    <div><span><kbd>W</kbd> / <kbd>S</kbd></span><span>cycle view / hat</span></div>
-    <div><span><kbd>F</kbd></span><span>edit this sprite frame only</span></div>
-    <div><span><kbd>H</kbd> / <kbd>T</kbd> / <kbd>P</kbd></span><span>hat on/off / next hat / pause</span></div>
-    <div><span><kbd>Shift</kbd>+<kbd>H</kbd></span><span>big view: hat see-through / solid</span></div>
-  </div>
-  <div class="box buttons">
-    <button id="export">save anchors.json</button>
-    <button id="import">load …</button>
-    <input type="file" id="file" accept=".json" hidden>
+    <span class="k">click, drag</span><span class="d">point L (face) / R</span>
+    <span class="k"><kbd>Shift</kbd>+<kbd>←↑↓→</kbd></span><span class="d">nudge line</span>
+    <span class="k"><kbd>Q</kbd> <kbd>E</kbd></span><span class="d">rotate</span>
+    <span class="k"><kbd>←</kbd> <kbd>→</kbd></span><span class="d">frame</span>
+    <span class="k"><kbd>↑</kbd> <kbd>↓</kbd></span><span class="d">family</span>
+    <span class="k"><kbd>C</kbd> <kbd>V</kbd></span><span class="d">copy previous / next frame</span>
+    <span class="k"><kbd>X</kbd></span><span class="d">between previous &amp; next</span>
+    <span class="k"><kbd>B</kbd></span><span class="d">lines from the slope sibling (X / Xd / Xu)</span>
+    <span class="k"><kbd>Enter</kbd></span><span class="d">frame OK (green) &amp; next</span>
+    <span class="k"><kbd>Shift</kbd>+<kbd>Enter</kbd></span><span class="d">whole family OK → next family</span>
+    <span class="k"><kbd>⌫</kbd> <kbd>Shift</kbd>+<kbd>⌫</kbd></span><span class="d">green → yellow: frame / family</span>
+    <span class="k"><kbd>Del</kbd></span><span class="d">reset frame → automatic</span>
+    <span class="k"><kbd>Ctrl</kbd>+<kbd>Z</kbd> <kbd>Y</kbd></span><span class="d">undo / redo</span>
+    <span class="k"><kbd>N</kbd></span><span class="d">next red frame</span>
+    <span class="k"><kbd>M</kbd></span><span class="d">next sprite of the family</span>
+    <span class="k"><kbd>T</kbd> <kbd>H</kbd></span><span class="d">next hat / hat on-off</span>
+    <span class="k"><kbd>Shift</kbd>+<kbd>H</kbd></span><span class="d">hat see-through</span>
+    <span class="k"><kbd>Space</kbd></span><span class="d">play / pause</span>
+    <span class="k full-only"><kbd>K</kbd></span><span class="d full-only">keyframe on/off (also Shift+click strip)</span>
+    <span class="k full-only"><kbd>I</kbd></span><span class="d full-only">interpolate between keyframes</span>
+    <span class="k full-only"><kbd>S</kbd> <kbd>Shift</kbd>+<kbd>S</kbd></span><span class="d full-only">smoothing proposal / apply</span>
+    <span class="k full-only"><kbd>Shift</kbd>+<kbd>B</kbd></span><span class="d full-only">lines from any family</span>
+    <span class="k full-only"><kbd>R</kbd></span><span class="d full-only">spin this line into all frames</span>
+    <span class="k full-only"><kbd>F</kbd></span><span class="d full-only">this sprite frame only (exception)</span>
+    <span class="k full-only"><kbd>Tab</kbd></span><span class="d full-only">families / sprites</span>
   </div>
   </div>
 </aside>
@@ -353,10 +374,11 @@ function apply(j) {
   showOffset();
 }
 const UNDO_KEY = STORAGE_KEY + "-undo", UNDO_MAX = 100;
-let lastSaved = null, undoStack = [];
+let lastSaved = null, undoStack = [], redoStack = [];   // redo: memory only (gone after reload)
 function save() {
   const now = JSON.stringify(exportData());
   if (now === lastSaved) return;
+  redoStack = [];                                         // a new change ends the redo chain
   if (lastSaved !== null) { undoStack.push(lastSaved); if (undoStack.length > UNDO_MAX) undoStack.shift(); }
   lastSaved = now;
   persist();
@@ -377,10 +399,19 @@ function persist() {
 }
 function undo() {
   if (!undoStack.length) { message("nothing to undo"); return; }
+  redoStack.push(lastSaved);
   lastSaved = undoStack.pop();
   apply(JSON.parse(lastSaved));
   persist();
   message(`undone (${undoStack.length} more steps)`);
+}
+function redo() {
+  if (!redoStack.length) { message("nothing to redo"); return; }
+  undoStack.push(lastSaved);
+  lastSaved = redoStack.pop();
+  apply(JSON.parse(lastSaved));
+  persist();
+  message(`redone (${redoStack.length} more steps)`);
 }
 function load() {
   try {
@@ -602,7 +633,7 @@ function editLine(fn) {
   if (mode === "classes" && !(frameException(n, i) && frameException(n, i).line)) setFamLine(famIdOf(n), toFam(n, i), line);
   else setFrameLine(n, i, line);
 }
-// reference frames (D / Shift+click in the strip, aik 2026-12-02): marked family frames that G
+// reference frames = "keyframes" in the UI (K / Shift+click in the strip; was D, aik 2026-12-02): marked family frames that I
 // interpolates between – then every frame between two references is overwritten, green or not
 // (Ctrl+Z undoes). Without references: as before, between edited/confirmed (not interpolated) frames.
 function toggleRef(F, f) {
@@ -610,14 +641,14 @@ function toggleRef(F, f) {
   if (!st.lines[f]) st.lines[f] = { line: effective(n, fromFam(n, f)).line.slice(), confirmed: false };
   if (st.lines[f].ref) delete st.lines[f].ref; else { st.lines[f].ref = true; delete st.lines[f].interp; }
   const cnt = Object.values(st.lines).filter(e => e.ref).length;
-  message(`frame ${f + 1} ${st.lines[f].ref ? "is a reference" : "no longer a reference"} (${cnt} in this family)`);
+  message(`frame ${f + 1} ${st.lines[f].ref ? "is a keyframe" : "no longer a keyframe"} (${cnt} in this family)`);
 }
 // linear interpolation of the family lines between reference frames, or else between
 // edited/confirmed key frames (not interpolated ones)
 function interpolate(F) {
   const st = famState(F.id), all = Object.keys(st.lines).map(Number).sort((a, b) => a - b);
   const refs = all.filter(k => st.lines[k].ref), keys = refs.length >= 2 ? refs : all.filter(k => !st.lines[k].interp);
-  if (refs.length === 1) { message("only one reference frame – mark at least two (D)"); return; }
+  if (refs.length === 1) { message("only one keyframe – mark at least two (K)"); return; }
   if (keys.length < 2) { message("set at least two frames first"); return; }
   // current frame strictly between two keys → only that stretch (aik 2026-12-02), else all of them
   const seg = keys.findIndex((a, j) => j + 1 < keys.length && a < famFrame && famFrame < keys[j + 1]);
@@ -636,7 +667,7 @@ function interpolate(F) {
     }
   }
   message(`${filled} frames interpolated` + (seg >= 0 ? ` between frames ${keys[seg] + 1} and ${keys[seg + 1] + 1} only` :
-          refs.length >= 2 ? ` between ${refs.length} references` : "") + " – check and confirm");
+          refs.length >= 2 ? ` between ${refs.length} keyframes` : "") + " – check and confirm");
 }
 // smoothing proposal for a family (O shows it, Shift+O applies it); see smooth.js
 function familyInput(F) {
@@ -792,6 +823,18 @@ main.addEventListener("mousemove", e => {
 });
 window.addEventListener("mouseup", () => { if (dragging !== null) { dragging = null; save(); } });
 
+// easy / full: easy hides the advanced tools (keyframes, smoothing, exceptions …) – data and patches are the same
+const UI_KEY = "wkhatfun-ui-mode";
+let uiMode = localStorage.getItem(UI_KEY) || (window.WKHAT_WEB ? "easy" : "full");
+const FULL_ONLY = new Set(["k", "i", "s", "r", "f", "tab"]);   // plus Shift+B (checked below)
+function setUiMode(m) {
+  uiMode = m; localStorage.setItem(UI_KEY, m);
+  document.body.classList.toggle("easy", m === "easy");
+  for (const b of document.getElementById("seg-mode").children) b.classList.toggle("on", b.dataset.v === m);
+  if (m === "easy" && mode !== "classes") setMode("classes");
+}
+for (const b of document.getElementById("seg-mode").children)
+  b.onclick = () => { setUiMode(b.dataset.v); listKey = ""; draw(); b.blur(); };
 function setMode(m) {
   if (m === mode) return;
   const [n, i] = current();
@@ -808,20 +851,29 @@ document.addEventListener("keydown", e => {
     return;
   }
   const k = e.key.toLowerCase();
+  // undo/redo first; any other Ctrl/Alt/Cmd combination belongs to the browser (Ctrl+Shift+R reload, Ctrl+F …)
+  if ((e.ctrlKey || e.metaKey) && (k === "y" || (k === "z" && e.shiftKey))) { proposal = null; redo(); listKey = ""; draw(); e.preventDefault(); return; }
+  if ((e.ctrlKey || e.metaKey) && k === "z") { proposal = null; undo(); listKey = ""; draw(); e.preventDefault(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (uiMode === "easy" && (FULL_ONLY.has(k) || (k === "b" && e.shiftKey))) {
+    message(`${e.shiftKey && k !== "tab" ? "Shift+" : ""}${k.toUpperCase()}: only in "full" mode (switch at the top)`);
+    e.preventDefault(); return;
+  }
   // a shown smoothing proposal survives only looking around; anything else discards it
-  if (proposal && !(k === "o" || k === "shift" || k === "p" || k === "h" || k === "t" || k === "m" || k === "arrowleft" || k === "arrowright")) {
+  if (proposal && !(k === "s" || k === "shift" || k === "p" || k === " " || k === "h" || k === "t" || k === "m" || k === "arrowleft" || k === "arrowright")) {
     proposal = null;
     if (k === "escape") { message("proposal discarded"); listKey = ""; draw(); return; }
   }
   const [n, i] = current(), F = famOf(n), fk = toFam(n, i);
-  if ((e.ctrlKey || e.metaKey) && k === "z") { undo(); listKey = ""; draw(); e.preventDefault(); return; }
   if (k === "tab") { setMode(mode === "classes" ? "sprites" : "classes"); e.preventDefault(); return; }
-  if ((k === "enter" || k === " ") && e.shiftKey && mode === "classes") {
+  if (k === "enter" && e.shiftKey && mode === "classes") {
     const st = famState(F.id);
     for (let f = 0; f < F.n; f++) st.lines[f] = { line: effective(n, fromFam(n, f)).line.slice(), confirmed: true };
-    message(`family #${famIndex + 1} confirmed (${F.n} frames)`);
-    const next = nextFam(G => famTally(G).done < G.n);
+    const was = famIndex, next = nextFam(G => famTally(G).done < G.n);
     if (next >= 0) { famIndex = next; famFrame = 0; memberIndex = 0; }
+    // workflow: flat family done → its slope variants usually take the same lines (B)
+    message(`family #${was + 1} confirmed (${F.n} frames)` +
+            (next >= 0 && GROUP[was] >= 0 && GROUP[next] === GROUP[was] ? ` → slope variant ${FAMS[next].id}: B copies the lines, then check and Shift+Enter` : ""));
   } else if (k === "backspace" && mode === "classes") {
     // change of mind: green → yellow, lines stay (G may overwrite them again), reference marks stay
     const st = famState(F.id), all = e.shiftKey ? [...Array(F.n).keys()] : [famFrame];
@@ -834,7 +886,7 @@ document.addEventListener("keydown", e => {
     message(e.shiftKey ? `family #${famIndex + 1}: ${c} green frames back to yellow (lines kept)`
                        : (c ? `frame ${famFrame + 1} back to yellow` : `frame ${famFrame + 1} is not green`));
     e.preventDefault();
-  } else if (k === "enter" || k === " ") {
+  } else if (k === "enter") {
     const fx = frameException(n, i);
     if (fx && fx.line) fx.confirmed = true;
     else if (mode === "classes") {
@@ -843,6 +895,9 @@ document.addEventListener("keydown", e => {
     } else { frames[n] = frames[n] || {}; frames[n][i] = Object.assign(frames[n][i] || {}, { line: effective(n, i).line.slice(), confirmed: true }); }
     if (mode === "classes") { if (famFrame < F.n - 1) famFrame++; else message(`family #${famIndex + 1}: last frame`); }
     else if (curFrame < D.sprites[n].n - 1) curFrame++; else message(`${n} done ✓`);
+  } else if (e.shiftKey && k.startsWith("arrow")) {
+    const [dx, dy] = { arrowup: [0, -1], arrowdown: [0, 1], arrowleft: [-1, 0], arrowright: [1, 0] }[k];
+    editLine(line => { line[0] += dx; line[2] += dx; line[1] += dy; line[3] += dy; });
   } else if (k === "arrowleft" || k === "arrowright") {
     const d = k === "arrowleft" ? -1 : 1;
     if (mode === "classes") famFrame = Math.max(0, Math.min(F.n - 1, famFrame + d));
@@ -853,19 +908,16 @@ document.addEventListener("keydown", e => {
     else { curSprite = names[Math.max(0, Math.min(names.length - 1, names.indexOf(curSprite) + d))]; curFrame = 0; previewFrame = 0; }
   } else if (k === "m" && mode === "classes") {
     const m = F.members.length; memberIndex = (memberIndex + (e.shiftKey ? m - 1 : 1)) % m;
-  } else if (k.length === 1 && "ijkl".includes(k)) {
-    const [dx, dy] = { i: [0, -1], k: [0, 1], j: [-1, 0], l: [1, 0] }[k];
-    editLine(line => { line[0] += dx; line[2] += dx; line[1] += dy; line[3] += dy; });
   } else if (k === "q" || k === "e") {
     editLine(line => { const r = rotate(line, k === "q" ? 1 : -1); for (let j = 0; j < 4; j++) line[j] = r[j]; });
-  } else if (k === "g" && mode === "classes") interpolate(F);
-  else if (k === "d" && mode === "classes") toggleRef(F, famFrame);
-  else if (k === "o" && e.shiftKey) applyProposal(F);
-  else if (k === "o") { if (proposal && proposal.id === F.id) { proposal = null; message("proposal hidden"); } else propose(F); }
+  } else if (k === "i" && mode === "classes") interpolate(F);
+  else if (k === "k" && mode === "classes") toggleRef(F, famFrame);
+  else if (k === "s" && e.shiftKey) applyProposal(F);
+  else if (k === "s") { if (proposal && proposal.id === F.id) { proposal = null; message("proposal hidden"); } else propose(F); }
   else if (k === "r" && mode === "classes") spinFamily(F);
   else if (k === "b" && e.shiftKey && mode === "classes") fromFamily(F);
   else if (k === "b") fromSibling(F);
-  else if (k === "a") {
+  else if (k === "delete") {
     const fx = frameException(n, i);
     if (fx && fx.line) { delete fx.line; delete fx.confirmed; message("sprite-frame exception removed → family / auto"); }
     else if (famLine(F.id, fk)) { delete families[F.id].lines[fk]; message("family frame reset → automatic"); }
@@ -877,9 +929,7 @@ document.addEventListener("keydown", e => {
     const a = neighbour(-1), b = neighbour(1), m = mixLines(a.line, b.line);
     editLine(line => m.forEach((v, j) => { line[j] = v; }));
     message(`mix of frames ${a.label} and ${b.label}`);
-  } else if (k === "w") setPose(n, i, "view", VIEWS[(VIEWS.indexOf(effective(n, i).view) + 1) % VIEWS.length]);
-  else if (k === "s") setPose(n, i, "visibility", { front: "behind", behind: "hidden", hidden: "front" }[effective(n, i).visibility]);
-  else if (k === "f") {
+  } else if (k === "f") {
     const fx = frameException(n, i);
     if (!(fx && fx.line)) setFrameLine(n, i, effective(n, i).line.slice());
     setMode("sprites"); message("editing this sprite frame only (exception)");
@@ -900,7 +950,7 @@ document.addEventListener("keydown", e => {
   } else if (k === "h" && e.shiftKey) { hatSeeThrough = !hatSeeThrough; message(hatSeeThrough ? "hat see-through" : "hat solid"); }
   else if (k === "h") hatOn = !hatOn;
   else if (k === "t") { hatIndex = (hatIndex + 1) % hats.length; document.getElementById("hatselect").value = hatIndex; showOffset(); }
-  else if (k === "p") playing = !playing;
+  else if (k === "p" || k === " ") playing = !playing;
   else return;
   e.preventDefault(); listKey = ""; save(); draw();
 });
@@ -933,7 +983,7 @@ document.getElementById("file").onchange = e => {
 };
 
 // the web build first needs the user's Gfx.dir (web.js); the local editor starts at once
-(window.WKHAT_WEB ? WKHAT_WEB.start : run => run())(() => { load(); showOffset(); draw(); });
+(window.WKHAT_WEB ? WKHAT_WEB.start : run => run())(() => { load(); setUiMode(uiMode); showOffset(); draw(); });
 </script>
 </body>
 </html>

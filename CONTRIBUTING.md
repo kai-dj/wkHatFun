@@ -13,7 +13,9 @@ graphics are Team17's, so they are read from your copy and never uploaded.
    with the family name (e.g. `wbanbakd`), so two people don't do the same work. Green families can
    be claimed too, to *improve* them – green only means "good enough for the beta".
 2. Families are sorted by how often they appear in real games – red rows still use automatic
-   lines. The keys are listed on the right; hover over things for hints.
+   lines. The keys are listed on the right; hover over things for hints. The editor starts in
+   **easy** mode (move points, copy from the neighbour frames, confirm); **full** (switch at the
+   top) adds keyframes + interpolation, smoothing and per-sprite exceptions.
 3. **Judge in motion, not frame by frame.** Worm animations are hand-drawn: heads squash, stretch
    and wobble. A hat that follows every pixel of that looks jittery; one that ignores it looks
    glued on. Watch the preview with a few different hats and go by feel. Sometimes the line

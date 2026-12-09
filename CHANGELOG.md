@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.4.1-alpha – 2026-12-09
+
+Hat lines only – nothing else changed in the module, 0.4.0 keeps working (just with a shakier prod).
+
+- **New hat lines**: prod (`wprod`, `wprodd`, `wprodu` – made in the web editor as an example, see
+  the how-to video in the TUS thread / issue #1) and the bungee jump (`wbungee` – the automatic lines
+  were far off there).
+- **Hat-line editor**: "easy" / "full" mode (easy = the basic tools, default on the web; full adds
+  keyframes, interpolation, smoothing, sprite exceptions), save/export buttons at the top, compact
+  key list, works at 1280×720. Keys renamed after English words and common graphics-app keys:
+  Shift+arrows nudge the line (was IJKL), K keyframe (was D), I interpolate (was G), S / Shift+S
+  smoothing (was O), Del reset to automatic (was A), Space play/pause (Enter alone confirms),
+  new: redo (Ctrl+Y / Ctrl+Shift+Z). The pose panel is hidden until the pose step. Web only:
+  "start over …" (like a first visit: asks for Gfx.dir again, discards your own changes).
+
 ## 0.4.0-alpha – 2026-12-08
 
 - **Hats are folders**: every folder in `wkHatFun\hats\` with a sprite is a hat, named like the

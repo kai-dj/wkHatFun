@@ -39050,6 +39050,340 @@
      "confirmed": true
     }
    }
+  },
+  "wbungee": {
+   "lines": {
+    "0": {
+     "line": [
+      19,
+      44,
+      15,
+      30
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      20,
+      45,
+      14,
+      31
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      22,
+      46,
+      15,
+      34
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      23,
+      45,
+      16,
+      36
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      25,
+      48,
+      16,
+      35
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      26,
+      47,
+      16,
+      37
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      28,
+      47,
+      17,
+      38
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      29,
+      47,
+      17,
+      40
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      32,
+      47,
+      20,
+      40
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      34,
+      48,
+      21,
+      41
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      35,
+      47,
+      21,
+      41
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      36.7,
+      45.8,
+      22.2,
+      41.4
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      39,
+      44,
+      24,
+      43
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      39.8,
+      43.2,
+      24.8,
+      42.2
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      41.2,
+      41.9,
+      26.3,
+      42.6
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      42.6,
+      40.6,
+      27.8,
+      43
+     ],
+     "confirmed": true
+    },
+    "16": {
+     "line": [
+      43.8,
+      39.4,
+      29.5,
+      43.4
+     ],
+     "confirmed": true
+    },
+    "17": {
+     "line": [
+      44.9,
+      38.2,
+      31,
+      44
+     ],
+     "confirmed": true
+    },
+    "18": {
+     "line": [
+      46,
+      37,
+      33,
+      44
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wprod": {
+   "lines": {
+    "0": {
+     "line": [
+      20,
+      19,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      20,
+      19,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      19,
+      19,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      19,
+      19,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      19,
+      19,
+      33,
+      21
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "prod-hatline-prod-prod-prod"
+   ]
+  },
+  "wprodd": {
+   "lines": {
+    "0": {
+     "line": [
+      21,
+      19,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      20,
+      19,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      19,
+      19,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      19,
+      19,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      19,
+      19,
+      33,
+      21
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "prod-hatline-prod-prod-prod"
+   ]
+  },
+  "wprodu": {
+   "lines": {
+    "0": {
+     "line": [
+      21,
+      19,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      21,
+      19,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      20,
+      19,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      19,
+      19,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      19,
+      19,
+      33,
+      21
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "prod-hatline-prod-prod-prod"
+   ]
   }
  },
  "familyMembers": {
