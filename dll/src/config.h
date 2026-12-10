@@ -24,6 +24,9 @@ struct Hat {
     // Decimals are allowed; rounding happens only at the very end (SnapToPixel). Height= = OffsetY=.
     double offsetX = 0;
     double offsetY = 6;
+    // LabelLift= in hat.ini: px to move the name/health labels up for this hat; -1 = automatic
+    // (from the hat's height, capped by [General] MaxLabelLift=)
+    int labelLift = -1;
     int spriteId = -1;         // resolved at runtime when the game loads the sprite
     bool share = true;         // Share=0: never sent to other players by the hat sync
     std::string from;          // where it was defined: "folder", "ini", "folder+ini", "sync" (log only)
@@ -47,6 +50,9 @@ struct Config {
     bool toggleCtrl = true, toggleAlt = false, toggleShift = false;
     int layerDelta = -1;       // render queue: smaller layer = drawn later → -1 puts the hat in front
     int logHats = 40;          // log this many hat draw calls (debugging)
+    bool liftLabels = true;    // move name/health/fuel labels up so a hat doesn't cover them
+    int labelGap = 1;
+    int maxLabelLift = 12;     // automatic lift never more than this (huge hats would push labels far up)          // free pixels between the top of the hat and the lowest label
     bool snapToPixel = true;   // whole-pixel offset hat ↔ worm (no 1 px wobble from sub-pixel worm positions)
     bool debugDump = false;    // log strings found in worm/team objects (research)
     bool hideHeadwear = true;  // clear the game's own headwear pixels listed in masks.txt

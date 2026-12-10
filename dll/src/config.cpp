@@ -3,6 +3,7 @@
 #include "config.h"
 #include "log.h"
 
+#include <algorithm>
 #include <windows.h>
 #include <cstdio>
 #include <cstring>
@@ -79,6 +80,7 @@ static void applyHatKey(Hat &h, const std::string &k, const std::string &v, cons
     else if (k == "Direction") h.direction = toInt(v, h.direction) < 0 ? -1 : 1;
     else if (k == "OffsetX") h.offsetX = toDouble(v, h.offsetX);
     else if (k == "OffsetY" || k == "Height") h.offsetY = toDouble(v, h.offsetY);   // Height: up to 0.3.0
+    else if (k == "LabelLift") h.labelLift = std::clamp(toInt(v, -1), -1, 80);
     else if (k == "Share") h.share = toInt(v, 1) != 0;
     else if (k == "Name") h.displayName = v;
     else if (k == "Author") h.author = v;
@@ -277,6 +279,9 @@ void loadConfig(const std::string &dllDir) {
                 else if (k == "ToggleKey") parseToggleKey(v, c);
                 else if (k == "LayerDelta") c.layerDelta = toInt(v, -1);
                 else if (k == "LogHats") c.logHats = toInt(v, 40);
+                else if (k == "LiftLabels") c.liftLabels = toInt(v, 1) != 0;
+                else if (k == "LabelGap") c.labelGap = toInt(v, 1);
+                else if (k == "MaxLabelLift") c.maxLabelLift = std::clamp(toInt(v, 12), 0, 80);
                 else if (k == "SnapToPixel") c.snapToPixel = toInt(v, 1) != 0;
                 else if (k == "DebugDump") c.debugDump = toInt(v, 0) != 0;
                 else if (k == "HideHeadwear") c.hideHeadwear = toInt(v, 1) != 0;

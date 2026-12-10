@@ -225,7 +225,8 @@ static json ownInfo() {
         if (!h.share) continue;                         // Share=0 in [Hat:…]: stays on this machine
         // "height" (whole pixels) is what 0.2.0/0.3.0 read; "offsetX"/"offsetY" (decimals) since 0.4.0
         json jh = {{"frames", h.frames}, {"baseFrame", h.baseFrame}, {"direction", h.direction},
-                   {"height", (int)std::lround(h.offsetY)}, {"offsetX", h.offsetX}, {"offsetY", h.offsetY}};
+                   {"height", (int)std::lround(h.offsetY)}, {"offsetX", h.offsetX}, {"offsetY", h.offsetY},
+                   {"labelLift", h.labelLift}};   // labelLift since 0.6.0 (older versions ignore it)
         const std::string prefix = "wkhatfun:";
         if (h.sprite.compare(0, prefix.size(), prefix) == 0) {
             std::string path = g_paths.dataDir + "\\" + h.sprite.substr(prefix.size()), data;
@@ -321,6 +322,7 @@ static std::vector<std::string> applyPlayer(const json &info, int slot) {
             h.offsetY = clampInt(jh, "height", 0, -32, 32);   // 0.2.0/0.3.0 senders
             h.offsetX = clampDouble(jh, "offsetX", 0, -64, 64);
             h.offsetY = clampDouble(jh, "offsetY", h.offsetY, -64, 64);
+            h.labelLift = clampInt(jh, "labelLift", -1, -1, 80);
             h.from = "sync";
             h.share = false;                            // never pass other people's hats on as our own
             std::string hash = jh.value("hash", ""), game = jh.value("game", "");
@@ -331,7 +333,8 @@ static std::vector<std::string> applyPlayer(const json &info, int slot) {
                 // own entry with the hash, so the block hides it on their teams but not on ours)
                 const Hat &mine = g_config.hats[local->second];
                 if (mine.frames == h.frames && mine.baseFrame == h.baseFrame && mine.direction == h.direction &&
-                    mine.offsetX == h.offsetX && mine.offsetY == h.offsetY && !blockedHash) { keyOf[name] = local->second; continue; }
+                    mine.offsetX == h.offsetX && mine.offsetY == h.offsetY &&
+                    mine.labelLift == h.labelLift && !blockedHash) { keyOf[name] = local->second; continue; }
                 h.sprite = mine.sprite;                  // same picture, other settings: own entry, same file
             } else if (isHash(hash)) {
                 h.sprite = "wkhatfun:sync\\" + hash + ".spr";

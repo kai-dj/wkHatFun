@@ -153,6 +153,7 @@ Description=what it is
 Share=1                   ; 0 = keep it to yourself, the hat sync never sends it
 OffsetX=0                 ; nudge in game pixels: forward (the way the worm looks) …
 OffsetY=0                 ; … and up – both turn with the head; decimals are fine
+;LabelLift=8              ; move the worm's name/health labels up 8 px (default: automatic)
 ;Sprite=other-name.spr    ; if the sprite isn't called like the folder
 ;BaseFrame=0              ; upright frame / turning direction: the hat maker's defaults
 ;Direction=-1
@@ -163,6 +164,12 @@ OffsetY=0                 ; … and up – both turn with the head; decimals are
 The point the hat turns around (the pivot) is part of the sprite: the hat maker's *Up / down* and
 *Forward / back* sliders set it. `OffsetX`/`OffsetY` shift the whole hat on top of that – handy for
 fine-tuning without making the sprite again, and for hats made from the game's own sprites.
+
+Labels: worms with a hat get their name, team, health and jetpack-fuel labels moved up so the hat
+doesn't cover them – once per hat, from its height on the standing worm (the labels don't follow the
+worm's animation, so they don't bob either). Very tall hats are capped (`MaxLabelLift=` in
+`[General]`, default 12 px) – a plunger would otherwise push the labels far away. `LabelLift=` in
+the hat's `hat.ini` sets the distance by hand (0 = leave the labels where they are).
 
 A `[Hat:my-hat]` section in `wkHatFun.ini` overrides single keys on your screen only (e.g.
 `OffsetY=2`). The game-sprite hats (`sheep`, `missile`) are such sections, with `Sprite=` naming

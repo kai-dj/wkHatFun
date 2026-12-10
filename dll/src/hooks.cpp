@@ -42,6 +42,7 @@
 #include "sync.h"
 
 #include <windows.h>
+#include <algorithm>
 #include <cmath>
 #include <cstdint>
 #include <cstring>
@@ -718,6 +719,110 @@ static void loadCustomHats(DWORD display, DWORD edx, int palette, int a4, int vf
     }
 }
 
+// ================================================================ labels above the worm
+// Name, team name, health and the jetpack fuel number are all drawn by one function of the game
+// (DrawWormLabels, 0x50FDC0 in 3.8.1; found via rUNaW4y's wkRGBA, which watches its three draw calls).
+// It takes the worm in ESI, reads the worm's position (+0x84 x, +0x88 y, 16.16) once at the start and
+// places every label relative to that y: the lowest label sits centred 25 px above the worm, the
+// others one text row (17 px, 25 px with the bigger font) higher each. A big hat reaches into them.
+//
+// The fix: just before the game draws the labels we move the worm's y up by the hat's height, let
+// the game do its usual work, and put the exact old value back right after. The labels move as a
+// whole, the game's own layout logic (which labels are on, fuel shown or not, font size) stays.
+// Writing to the worm object sounds risky, but it is only for the duration of a drawing call on the
+// same thread, nothing in between reads it, and the restored value is bit for bit the old one –
+// the simulation never sees it, so no desync and replays stay the same.
+//
+// How far up? Fixed per hat (from the upright hat frame on the standing worm), not per animation
+// frame – otherwise the labels would bob with the worm's breathing.
+
+// Per sprite file: how far each frame's visible pixels reach above the sprite's centre (px).
+// ProcessSprite leaves a table of the frames' bounding boxes in the sprite object: +0x0E WORD cell
+// height, +0x16 WORD frame count, +0x28 frame table (12 bytes each: DWORD bitmap offset, WORD x1, y1,
+// x2, y2 – the box of the non-transparent pixels inside the cell).
+static std::map<std::string, std::vector<int>> g_frameTops;
+static void noteFrameTops(const char *file, BYTE *sprite) {
+    if (readableBytes(sprite, 0x70) < 0x70) return;
+    int cellH = *(WORD *)(sprite + 0x0E), n = *(WORD *)(sprite + 0x16);
+    BYTE *table = *(BYTE **)(sprite + 0x28);
+    if (!table || n <= 0 || n > 4096 || readableBytes(table, 12 * n) < (size_t)(12 * n)) return;
+    std::vector<int> tops(n);
+    for (int i = 0; i < n; i++) tops[i] = cellH / 2 - *(WORD *)(table + 12 * i + 6);
+    g_frameTops[file] = std::move(tops);
+}
+
+static DWORD g_labelRowTable = 0;   // the game's text row heights: [1] normal font, [2] big font
+
+// Pixels to move the labels of a worm with this hat up (0 = leave them).
+static int labelLift(BYTE *worm, const Hat *hat) {
+    if (!g_config.liftLabels || !g_config.hatsEnabled || !hat || hat->spriteId < 0) return 0;
+    if (hat->labelLift >= 0) return hat->labelLift;   // set by hand in hat.ini
+    // where the hat line sits on the standing worm: highest line of the breathing animation
+    static double lineAbove = -1;
+    if (lineAbove < 0) {
+        auto it = g_anchors.find("wbrth1.spr");
+        if (it == g_anchors.end() || it->second.frames.empty()) return 0;
+        double best = 0;
+        for (const Anchor &a : it->second.frames)
+            if (a.visible) best = std::max(best, it->second.height / 2.0 - a.my);
+        lineAbove = best;
+        logf("labels: hat line of the standing worm %.1f px above its centre\n", lineAbove);
+    }
+    auto tops = g_frameTops.find(hat->sprite);
+    if (tops == g_frameTops.end() || tops->second.empty()) return 0;
+    int frame = std::clamp(hat->baseFrame, 0, (int)tops->second.size() - 1);
+    double hatTop = lineAbove + hat->offsetY + tops->second[frame];   // px above the worm's centre
+    // bottom edge of the lowest label: centred 25 px up, half a text row tall
+    // (font flag: the same pointer chain the game's function reads, [[[worm+0x2C]+0x24]+0xF380])
+    int row = 17;
+    if (g_labelRowTable) {
+        BYTE *world = *(BYTE **)(worm + 0x2C), *game = world ? *(BYTE **)(world + 0x24) : nullptr;
+        bool bigFont = game && readableBytes(game + 0xF380, 4) == 4 && *(DWORD *)(game + 0xF380);
+        row = ((int *)g_labelRowTable)[bigFont ? 2 : 1];
+    }
+    double labelBottom = 25 - row / 2.0;
+    int lift = (int)std::ceil(hatTop + g_config.labelGap - labelBottom);
+    lift = std::clamp(lift, 0, g_config.maxLabelLift);
+    static std::set<std::pair<const Hat *, int>> logged;
+    if (logged.insert({hat, lift}).second)
+        logf("labels: hat %s reaches %.1f px above the worm, labels %.1f px → up %d px (max %d)\n",
+             hat->name.c_str(), hatTop, labelBottom, lift, g_config.maxLabelLift);
+    return lift;
+}
+
+// Called by the thunk with the worm; returns how far to move it up for the labels (16.16).
+extern "C" DWORD __cdecl onWormLabels(BYTE *worm) {
+    auto it = g_worms.find(worm);
+    if (it == g_worms.end()) return 0;
+    return (DWORD)labelLift(worm, it->second.hat) << 16;
+}
+
+extern "C" void hookWormLabels();
+extern "C" void *g_origWormLabels;
+void *g_origWormLabels = nullptr;
+
+// DrawWormLabels: worm in ESI, no stack arguments, plain "ret"; keeps EBX, ESI, EDI, EBP.
+// EBX holds the original y while the game draws (the game's function saves and restores EBX).
+asm(R"(
+.intel_syntax noprefix
+.globl _hookWormLabels
+_hookWormLabels:
+    push esi
+    call _onWormLabels              # cdecl: EAX = lift (16.16); ESI survives (callee-saved)
+    add  esp, 4
+    test eax, eax
+    jz   1f
+    push ebx
+    mov  ebx, [esi+0x88]            # worm y
+    sub  [esi+0x88], eax            # up = smaller y
+    call dword ptr [_g_origWormLabels]
+    mov  [esi+0x88], ebx            # exact old value back
+    pop  ebx
+    ret
+1:  jmp  dword ptr [_g_origWormLabels]
+.att_syntax
+)");
+
 // ================================================================ sprite pixels (headwear masks)
 // Sprite object (wkJellyWorm/wkTerrainSync Sprites.h): +0x16 WORD frame count, +0x28 frame table
 // (12 bytes: DWORD bitmap offset, WORD x1, y1, x2, y2), +0x64 pixel data (8 bit, index 0 =
@@ -761,6 +866,7 @@ static unsigned shapeCrc(const BYTE *p, size_t n) {
 }
 
 extern "C" void __cdecl onSpriteProcessed(BYTE *sprite) {
+    if (g_loadingFile && sprite) noteFrameTops(g_loadingFile, sprite);
     if (!g_config.hideHeadwear || !g_loadingFile || !sprite) return;
     auto it = g_masks.find(g_loadingFile);
     if (it == g_masks.end()) return;
@@ -846,6 +952,19 @@ void installHooks() {
         DWORD *vtable = *(DWORD **)(addrWormCtor + 0x49);   // "mov [ebp], vtable" inside the constructor
         logf("CTaskWorm vtable at %p, HandleMessage at 0x%08lX\n", vtable, vtable[2]);
         hook("CTaskWorm::HandleMessage", vtable[2], (void *)&hookWormHandleMessage, (void **)&origWormHandleMessage);
+    }
+    // DrawWormLabels: first bytes may be hooked by others → skipped; the row table address is a wildcard
+    DWORD addrWormLabels = scanPattern("DrawWormLabels",
+        "\x81\xEC\x28\x01\x00\x00\x8B\x86\x0C\x01\x00\x00\x8B\x4E\x2C\x33\xD2\x89\x44\x24\x14\x8B\x41\x24\x89\x44\x24\x04\x39\x90\x80\xF3\x00\x00\x53\x0F\x95\xC2\x55\x57\x83\xC2\x01\x80\xB8\x9D\xD9\x00\x00\x01\x8B\x14\x95\x00\x00\x00\x00",
+        "??????xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx????");
+    if (addrWormLabels) {
+        // "mov edx, [edx*4 + table]" at +0x32: the 4 bytes at +0x35 are the address of the row heights
+        DWORD table = *(DWORD *)(addrWormLabels + 0x35);
+        if (readableBytes((BYTE *)table, 12) == 12) {
+            g_labelRowTable = table;
+            logf("label row heights at 0x%08lX: %d / %d px\n", table, ((int *)table)[1], ((int *)table)[2]);
+        }
+        hook("DrawWormLabels", addrWormLabels, (void *)&hookWormLabels, &g_origWormLabels);
     }
     installSync();   // hat sync in the game lobby (sync.cpp)
 }

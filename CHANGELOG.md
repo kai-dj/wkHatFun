@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.1-alpha – 2026-12-10
+
+- **Labels above hats**: name, team, health and jetpack-fuel labels move up for worms with a hat,
+  so the hat no longer covers them. Fixed per hat (from its height), capped at 12 px
+  (`MaxLabelLift=`); `LabelLift=` in a hat's `hat.ini` sets it by hand, `LiftLabels=0` turns it off.
+  The hat sync passes `LabelLift=` on.
+
+thx: rUNaW4y (wkRGBA – showed where W:A draws the worm labels).
+
 ## 0.5.0-alpha – 2026-12-10
 
 - **Every worm sprite has hand-set hat lines now**: all 574 sprites / 9,425 frames, 297 animation
