@@ -296,13 +296,12 @@ static std::vector<std::string> applyPlayer(const json &info, int slot) {
     std::string rule;
     bool ruled = playerRule(nick, rule);
     std::string version = info.value("version", "?");
-    if (!g_noticed.count(nick)) {
+    bool firstNotice = !g_noticed.count(nick);         // "connected" line comes at the end, with the file count
+    if (firstNotice) {
         g_noticed.insert(nick);
         if (versionNumbers(version) > versionNumbers(WKHATFUN_VERSION))
             lobbyPrint(nick + " has a newer wkHatFun (" + version + ", yours: " WKHATFUN_VERSION
                        "). Update: " WKHATFUN_URL "/releases – changes: " WKHATFUN_URL "/blob/main/CHANGELOG.md");
-        else
-            lobbyPrint("hats synced with " + nick + " (wkHatFun " + version + ")");
         if (info.value("protocol", 0) > WKHATFUN_PROTOCOL)
             lobbyPrint(nick + " uses a newer hat sync – some of their hats may not show until you update.");
     }
@@ -366,6 +365,10 @@ static std::vector<std::string> applyPlayer(const json &info, int slot) {
             if (byNick.size() == 2)                      // in game each team's owner decides (hooks.cpp ownerOf)
                 logf("sync: two players have a team called \"%s\"\n", team.c_str());
         }
+    if (firstNotice)
+        lobbyPrint("hats: connected with " + nick + " (wkHatFun " + version + ") – " +
+                   (missing.empty() ? std::string("all hats already here")
+                                    : "fetching " + std::to_string(missing.size()) + (missing.size() == 1 ? " hat file" : " hat files")));
     logf("sync: %s (wkHatFun %s): %u hats, %u missing files\n", nick.c_str(), version.c_str(),
          (unsigned)keyOf.size(), (unsigned)missing.size());
     return missing;
@@ -374,6 +377,13 @@ static std::vector<std::string> applyPlayer(const json &info, int slot) {
 // ---------------------------------------------------------------- file transfer
 struct Incoming { int parts = 0; std::vector<std::string> chunks; int got = 0; };
 static std::map<std::string, Incoming> g_incoming;    // hash → pieces received so far
+static std::map<std::string, int> g_wantFrom;         // hash → where we asked for it (host: slot, client: -1 = host)
+// One "load" per source: files asked for until all of them are here → progress bar + summary line.
+struct Batch { int files = 0, done = 0; size_t bytes = 0; std::set<std::string> nicks; };
+static std::map<int, Batch> g_batch;                  // source (slot, -1 = host) → current load
+static void lobbyPrint(const std::string &line);
+static void refreshLobby();                           // redraw the player list (progress bars), below
+static DWORD g_barDemoUntil = 0;                      // "/sync bar <colour>": demo bar on every row until then
 static std::map<std::string, std::set<int>> g_pending; // host: hash → slots waiting for it
 
 // Where is the file for this hash? Our own hats, else the sync cache. Empty = we don't have it.
@@ -404,12 +414,29 @@ static void receiveChunk(const json &j) {
     if (!g_wanted.count(hash) || !unbase64(j.value("b64", ""), piece)) return;   // only what we asked for
     Incoming &in = g_incoming[hash];
     if (in.parts != parts) in = Incoming{parts, std::vector<std::string>(parts), 0};
-    if (in.chunks[part].empty() && !piece.empty()) { in.chunks[part] = piece; in.got++; }
+    if (in.chunks[part].empty() && !piece.empty()) { in.chunks[part] = piece; in.got++; refreshLobby(); }
     if (in.got < in.parts) return;
     std::string data;
     for (auto &c : in.chunks) data += c;
     g_incoming.erase(hash);
     g_wanted.erase(hash);
+    auto from = g_wantFrom.find(hash);
+    if (from != g_wantFrom.end()) {
+        auto bi = g_batch.find(from->second);
+        if (bi != g_batch.end()) {
+            Batch &b = bi->second;
+            b.done++; b.bytes += data.size();
+            if (b.done >= b.files) {                      // load complete: one line, bar ends
+                std::string who;
+                for (auto &n : b.nicks) who += (who.empty() ? "" : ", ") + n;
+                lobbyPrint("hats" + (who.empty() ? std::string() : " from " + who) + ": " + std::to_string(b.files) +
+                           (b.files == 1 ? " file" : " files") + " received (" + std::to_string((b.bytes + 512) / 1024) + " KB)");
+                g_batch.erase(bi);
+            }
+        }
+        g_wantFrom.erase(from);
+    }
+    refreshLobby();
     if (fnv64(data) != hash || data.size() < 16 || memcmp(data.data(), "SPR\x1a", 4)) {
         logf("sync: file %s rejected (hash or header wrong)\n", hash.c_str());
         return;
@@ -425,9 +452,14 @@ static void receiveChunk(const json &j) {
     g_pending.erase(hash);
 }
 
-static void want(const std::string &hash, int fromSlot) {   // ask the owner (host: slot) or the host
+static void want(const std::string &hash, int fromSlot, const std::string &nick = "") {   // ask the owner (host: slot) or the host
     if (g_wanted.count(hash)) return;
     g_wanted.insert(hash);
+    g_wantFrom[hash] = fromSlot;
+    Batch &b = g_batch[fromSlot];
+    b.files++;
+    if (!nick.empty()) b.nicks.insert(nick);
+    refreshLobby();
     json j = {{"type", "Get"}, {"module", MODULE}, {"hash", hash}};
     if (fromSlot >= 0) sendToSlot(fromSlot, j); else sendToHost(j);
 }
@@ -442,6 +474,15 @@ struct Peer { DWORD seen = 0; bool greeted = false; };
 static Peer g_peers[HOST_SLOTS];
 static bool g_inLobby = false;                      // never send anything during a match
 static bool g_infoSent = false;                     // client: Info sent to this host
+// Client: "Knock" – without it the host only notices a quiet client when it adds a team or chats
+// (the join handshake doesn't pass the lobby handler). The client knocks KNOCK_MS after its lobby
+// screen is up *and* a normal W:A lobby packet from the host has arrived: the host only sends those
+// to a machine it has admitted, so the knock can't fall into the admission phase (where an unknown
+// packet type drops the player). A host without wkHatFun ignores the knock (unknown type after
+// admission = ignored, WormForge proto.rs). A host with it greets at once.
+static const DWORD KNOCK_MS = 2000;
+static DWORD g_clientScreenAt = 0, g_clientLobbyPacketAt = 0;
+static bool g_knocked = false;
 static std::map<int, json> g_players;               // host: slot → Info of that client
 
 static bool slotConnected(int slot) {
@@ -451,7 +492,8 @@ static bool slotConnected(int slot) {
 static void newLobby() {
     for (Peer &p : g_peers) p = Peer();
     g_infoSent = false; g_players.clear(); g_noticed.clear();
-    g_wanted.clear(); g_incoming.clear(); g_pending.clear();
+    g_clientScreenAt = 0; g_knocked = false;            // g_clientLobbyPacketAt: reset when the connection goes
+    g_wanted.clear(); g_incoming.clear(); g_pending.clear(); g_wantFrom.clear(); g_batch.clear();
     g_remoteTeams.clear();
     g_remoteAll.clear();
     g_infos.clear();
@@ -465,11 +507,22 @@ static void broadcastTable() {
     sendToAll({{"type", "Table"}, {"module", MODULE}, {"players", players}});
 }
 
+static void greet(int slot, const char *why) {
+    Peer &p = g_peers[slot];
+    if (!p.seen) p.seen = GetTickCount() | 1;
+    p.greeted = true;
+    sendToSlot(slot, {{"type", "Hello"}, {"module", MODULE}, {"version", WKHATFUN_VERSION},
+                      {"protocol", WKHATFUN_PROTOCOL}});
+    logf("sync: greeted slot %d (%s)\n", slot, why);
+}
+
 static void onHostMessage(int slot, const json &j) {
     std::string type = j.value("type", "");
-    if (type == "Info") {
+    if (type == "Knock") {
+        if (slot >= 0 && slot < HOST_SLOTS && !g_peers[slot].greeted) greet(slot, "knock");
+    } else if (type == "Info") {
         g_players[slot] = j;
-        for (const std::string &hash : applyPlayer(j, slot)) want(hash, slot);
+        for (const std::string &hash : applyPlayer(j, slot)) want(hash, slot, j.value("nick", ""));
         broadcastTable();
     } else if (type == "Get") {
         std::string hash = j.value("hash", "");
@@ -489,7 +542,7 @@ static void onClientMessage(const json &j) {
         if (!j.contains("players") || !j["players"].is_array()) return;
         for (auto &info : j["players"])
             if (info.is_object())
-                for (const std::string &hash : applyPlayer(info, -1)) want(hash, -1);
+                for (const std::string &hash : applyPlayer(info, -1)) want(hash, -1, info.value("nick", ""));
     } else if (type == "Get") {
         std::string hash = j.value("hash", "");
         if (isHash(hash) && g_ownFiles.count(hash)) sendFile(hash, -1);
@@ -533,7 +586,7 @@ static void reapplyAll() {                             // block list changed: re
     g_remoteAll.clear();
     for (auto &[nick, pi] : infos)
         for (const std::string &hash : applyPlayer(pi.info, pi.slot))
-            if (g_inLobby) want(hash, pi.slot);          // in a match: nothing is sent – fetched in the next room
+            if (g_inLobby) want(hash, pi.slot, nick);          // in a match: nothing is sent – fetched in the next room
     g_hatGeneration++;
 }
 // The other players' team hats as numbered lines. onlyMatch: just the teams that really are in the
@@ -689,21 +742,118 @@ static ClientPacket_t origClientLobby = nullptr, origClientEnd = nullptr;
 static void hostSaw(int slot) {                        // a packet from this slot: note when we first saw it
     if (slot >= 0 && slot < HOST_SLOTS && !g_peers[slot].seen) g_peers[slot].seen = GetTickCount() | 1;
 }
+// ---------------------------------------------------------------- progress bar over the player's name
+// W:A's lobby player list asks a callback per row for a colour and a fraction; the row is filled
+// with the colour and, if fraction < 1, the part right of fraction·width is painted grey – that is
+// the bar W:A shows while a map is transferred (research 2026-12-10, NOTES.org). The widget keeps
+// the callback and its context side by side; we put our own callback in between: W:A's runs first,
+// and only when it shows no bar do we show the share of the hat files we have *received* from that
+// row's player (W:A's host bar counts bytes *sent*, which runs ahead of the client).
+//   client screen: callback 0x4BB970, context = screen+0x39C74 (only row 0 = host)
+//   host screen:   callback 0x4ABC00, context = screen+0x3A514 (rows = CPlayers records, slot at +0x78)
+typedef void(__stdcall *RowProgress_t)(int row, void *ctx, unsigned *colour, double *fraction);
+struct RowBar { DWORD *field = nullptr; RowProgress_t orig = nullptr; void *ctx = nullptr; };
+static RowBar g_rowBar;
+
+// Share of the files wanted from one source that has arrived; false = nothing wanted from it.
+static bool incomingShare(int source, double &share) {
+    auto bi = g_batch.find(source);
+    if (bi == g_batch.end() || bi->second.files <= 0) return false;
+    double partial = 0;                               // files under way count by their pieces
+    for (auto &[hash, from] : g_wantFrom) {
+        if (from != source) continue;
+        auto it = g_incoming.find(hash);
+        if (it != g_incoming.end() && it->second.parts > 0) partial += (double)it->second.got / it->second.parts;
+    }
+    share = (bi->second.done + partial) / bi->second.files;
+    return true;
+}
+
+static void __stdcall rowProgress(int row, void *ctx, unsigned *colour, double *fraction) {
+    if (g_rowBar.orig) g_rowBar.orig(row, ctx, colour, fraction);
+    if (!g_config.syncBar || !colour || !fraction || *fraction < 1.0) return;   // W:A's own bar wins
+    int source;
+    if (isHost()) {
+        DWORD players = playersTable();
+        if (!players || row <= 0 || row > 12) return;
+        // TODO double-check / confirmation
+        source = *(const short *)(players + row * 0x78 + 0x78);              // connection slot of that row
+    } else {
+        if (row != 0) return;                                              // a client receives everything via the host
+        source = -1;
+    }
+    double share;
+    if (g_barDemoUntil && GetTickCount() < g_barDemoUntil) share = 0.6;
+    else if (!incomingShare(source, share)) return;
+    *fraction = share < 0.02 ? 0.02 : share;                               // a sliver at once: "something is coming"
+    *colour = (*colour & 0xFF) | ((unsigned)g_config.syncBarColour << 16);
+}
+// After a lobby screen is built: find the (callback, context) pair of its player list and wrap it.
+// The host's end screen builds its list only after the constructor we hook (wrapper 0x4ADCA0) →
+// if it isn't there yet, the lobby timer tries again (quiet) until it is.
+static int g_rowBarTries = 0;
+static void installRowBar(DWORD screen, bool retry = false) {
+    if (!retry) { g_rowBar = RowBar(); g_rowBarTries = 0; }
+    if (!screen) return;
+    MEMORY_BASIC_INFORMATION mbi;
+    if (!VirtualQuery((void *)screen, &mbi, sizeof mbi)) return;
+    DWORD end = (DWORD)mbi.BaseAddress + mbi.RegionSize, limit = screen + 0x48000;
+    if (end > limit) end = limit;
+    const DWORD ctxs[] = {screen + 0x39C74, screen + 0x3A514};
+    for (DWORD a = screen; a + 8 <= end; a += 4) {
+        DWORD *f = (DWORD *)a;
+        if (f[0] && (f[1] == ctxs[0] || f[1] == ctxs[1]) && f[0] != (DWORD)&rowProgress) {
+            g_rowBar = {f, (RowProgress_t)f[0], (void *)f[1]};
+            f[0] = (DWORD)&rowProgress;
+            logf("sync: progress bar hooked (player list +0x%X%s)\n", (unsigned)(a - screen), retry ? ", later" : "");
+            return;
+        }
+    }
+    if (++g_rowBarTries == 25) logf("sync: player list not found – no progress bar\n");   // ~5 s of retries
+}
+// Redraw the lobby screen (W:A does the same after a map piece: screen vtable +0x174).
+static void refreshLobby() {
+    if (!g_inLobby || !g_lobbyScreen || !g_rowBar.field || !g_config.syncBar) return;
+    typedef void(__thiscall *Refresh_t)(DWORD self);
+    Refresh_t refresh = *(Refresh_t *)(*(DWORD *)g_lobbyScreen + 0x174);
+    try { refresh(g_lobbyScreen); } catch (...) {}
+}
+
 // Timer on the lobby thread (every 200 ms): greet slots that have settled, forget slots that left.
 static void CALLBACK syncTick(HWND, UINT, UINT_PTR, DWORD) {
-    if (!g_inLobby || !isHost()) return;
+    if (!g_inLobby) return;
     DWORD now = GetTickCount();
+    if (g_barDemoUntil && now >= g_barDemoUntil) { g_barDemoUntil = 0; refreshLobby(); }
+    if (g_config.syncBar && !g_rowBar.field && g_lobbyScreen && g_rowBarTries < 25) installRowBar(g_lobbyScreen, true);
+    if (!isHost()) {                                    // client: knock once, when it is safe (see g_knocked)
+        if (!isClient()) { g_clientLobbyPacketAt = 0; return; }
+        if (!g_knocked && !g_infoSent && g_clientScreenAt && g_clientLobbyPacketAt
+            && now - g_clientScreenAt >= KNOCK_MS && now - g_clientLobbyPacketAt >= KNOCK_MS) {
+            g_knocked = true;
+            sendToHost({{"type", "Knock"}, {"module", MODULE}, {"version", WKHATFUN_VERSION}});
+            logf("sync: knocked (lobby screen %lu ms, first lobby packet %lu ms ago)\n",
+                 (unsigned long)(now - g_clientScreenAt), (unsigned long)(now - g_clientLobbyPacketAt));
+        }
+        return;
+    }
     try {
         for (int slot = 0; slot < HOST_SLOTS; slot++) {
             Peer &p = g_peers[slot];
             if (!slotConnected(slot)) {
-                if (p.seen) { logf("sync: slot %d left\n", slot); g_players.erase(slot); }
+                if (p.seen) {
+                    logf("sync: slot %d left\n", slot);
+                    auto pl = g_players.find(slot);
+                    if (pl != g_players.end()) g_noticed.erase(pl->second.value("nick", ""));   // greet again on rejoin
+                    g_players.erase(slot);
+                    g_batch.erase(slot);
+                    for (auto it = g_wantFrom.begin(); it != g_wantFrom.end();)            // nothing more comes from it
+                        if (it->second == slot) { g_wanted.erase(it->first); g_incoming.erase(it->first); it = g_wantFrom.erase(it); }
+                        else ++it;
+                    refreshLobby();
+                }
                 p = Peer();
             } else if (p.seen && !p.greeted && now - p.seen >= SETTLE_MS) {
-                p.greeted = true;
-                sendToSlot(slot, {{"type", "Hello"}, {"module", MODULE}, {"version", WKHATFUN_VERSION},
-                                  {"protocol", WKHATFUN_PROTOCOL}});
-                logf("sync: greeted slot %d\n", slot);
+                greet(slot, "settled");                 // clients without knock (wkHatFun ≤ 0.5.1)
             }
         }
     } catch (...) { logf("sync: timer error\n"); }
@@ -712,6 +862,7 @@ static void enterLobby(DWORD screen, bool fresh) {
     static UINT_PTR timer = 0;
     g_lobbyScreen = screen;
     if (fresh) newLobby();
+    installRowBar(screen);
     g_inLobby = true;
     if (!timer) {                                       // created here: the lobby thread runs the message loop
         timer = SetTimer(nullptr, 0, 200, syncTick);
@@ -755,7 +906,10 @@ static int clientPacket(ClientPacket_t orig, DWORD self, DWORD edx, unsigned cha
         if (!j.is_null()) try { onClientMessage(j); } catch (...) { logf("sync: bad message from host\n"); }
         return 0;
     }
-    return orig(self, edx, p, size);
+    int r = orig(self, edx, p, size);
+    //TODO watch – join-kick relevant
+    if (!g_clientLobbyPacketAt) g_clientLobbyPacketAt = GetTickCount() | 1;
+    return r;
 }
 static int __fastcall hookClientLobby(DWORD self, DWORD edx, unsigned char *p, size_t size) {
     return clientPacket(origClientLobby, self, edx, p, size);
@@ -774,7 +928,7 @@ static Ctor1_t origClientEndScreen = nullptr;
 static int __stdcall hookHostScreen(int a1, int a2) {
     int r = origHostScreen(a1, a2); enterLobby(a1, true); return r; }
 static int __stdcall hookClientScreen(int a1, int a2) {
-    int r = origClientScreen(a1, a2); enterLobby(a1, true); return r; }
+    int r = origClientScreen(a1, a2); enterLobby(a1, true); g_clientScreenAt = GetTickCount() | 1; return r; }
 static int __stdcall hookHostEndScreen(DWORD a1, unsigned a2, char a3, int a4) {
     int r = origHostEndScreen(a1, a2, a3, a4); enterLobby(a1, false); return r; }
 static int __stdcall hookClientEndScreen(DWORD a1) {
@@ -785,7 +939,25 @@ static int __stdcall hookClientEndScreen(DWORD a1) {
 // wkRealTime, WTFPL). Return 1 = handled, the game does nothing more with the line.
 typedef int(__fastcall *Commands_t)(void *self, void *edx, char **command, char **args);
 static Commands_t origHostCommands = nullptr, origClientCommands = nullptr;
+// "/sync …": the sync itself, not hats – for now only "/sync bar [colour]" (try a bar colour: 5 s demo
+// bar at 60 % on every row that can show one; [Sync] BarColour= keeps it). Lobby only: the bar lives there.
+static void syncCommand(const std::string &args) {
+    logf("command: /sync %s\n", args.c_str());
+    size_t i = args.find_first_not_of(' '), j = i == std::string::npos ? i : args.find(' ', i);
+    std::string verb = i == std::string::npos ? "" : lower(args.substr(i, j - i));
+    size_t k = j == std::string::npos ? j : args.find_first_not_of(' ', j);
+    std::string arg = k == std::string::npos ? "" : args.substr(k, args.find(' ', k) - k);
+    if (verb != "bar") { say("/sync bar [colour 0-255] – shows a progress bar for 5 s in that colour"); return; }
+    if (!arg.empty()) g_config.syncBarColour = (int)strtol(arg.c_str(), nullptr, 0) & 0xFF;
+    g_barDemoUntil = (GetTickCount() + 5000) | 1;
+    say("progress bar colour " + std::to_string(g_config.syncBarColour) + " – demo for 5 s ([Sync] BarColour= keeps it)");
+    refreshLobby();
+}
 static bool lobbyCommand(char **command, char **args) {
+    if (command && command[0] && lower(command[0]) == "sync") {
+        try { syncCommand(args && args[0] ? args[0] : ""); } catch (...) { logf("sync: /sync failed\n"); }
+        return true;
+    }
     if (!command || !command[0] || (lower(command[0]) != "hat" && lower(command[0]) != "hats")) return false;
     try { hatsCommand(lower(command[0]) == "hats", args && args[0] ? args[0] : ""); } catch (...) { logf("sync: /hats failed\n"); }
     return true;

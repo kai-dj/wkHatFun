@@ -292,6 +292,8 @@ void loadConfig(const std::string &dllDir) {
         } else if (section == "Sync") {
             for (auto &[k, v] : keys)
                 if (k == "Enabled") c.syncEnabled = toInt(v, 1) != 0;
+                else if (k == "ProgressBar") c.syncBar = toInt(v, 1) != 0;
+                else if (k == "BarColour") c.syncBarColour = (int)strtol(v.c_str(), nullptr, 0) & 0xFF;
         } else if (section == "Default") {
             for (auto &[k, v] : keys) {
                 if (k == "Hat") c.defaultHat = v;

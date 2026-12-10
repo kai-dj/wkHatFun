@@ -44,6 +44,8 @@ struct TeamHats {
 struct Config {
     bool hatsEnabled = true;
     bool syncEnabled = true;   // [Sync] Enabled=: exchange hats with other wkHatFun players in the lobby
+    bool syncBar = true;       // [Sync] ProgressBar=: show incoming syncs as W:A's bar over the player's name
+    int syncBarColour = 200;   // [Sync] BarColour=: front-end palette index of that bar (200 yellowish, aik; W:A map bar 0xE6)
     // [General] ToggleKey=Ctrl+H: in-game hotkey that switches hats on/off (empty or "none" = no hotkey).
     // Stored as a Windows virtual-key code plus the modifiers that must be held with it.
     int toggleVk = 'H';

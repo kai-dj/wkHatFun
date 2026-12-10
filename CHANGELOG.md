@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.5.2-alpha – 2026-12-10
+
+- **Hat sync starts right after joining**: a client with wkHatFun now knocks ~2 s after its lobby
+  screen is up (and after the first normal lobby packet from the host), and the host greets it at
+  once. Before, the host only noticed a quiet client when it added a team or chatted – a spectator
+  never got hats. Hosts without wkHatFun ignore the knock; older clients are greeted as before.
+  Tested over a simulated bad connection (up to 400 ms delay, 6 KB/s, stalls) and against a host
+  without the module.
+- **Progress bar for hat syncs**: while hats come in from a player, their row in the lobby's player
+  list shows W:A's own progress bar (the one it uses for big maps) in yellow – counting what has
+  *arrived*, not what was sent. W:A's map bar always wins. `[Sync] ProgressBar=0` turns it off,
+  `BarColour=` picks another palette colour; try colours with `/sync bar <number>` (5 s demo bar).
+- Clearer lobby lines: "hats: connected with X – fetching 6 hat files" / "– all hats already here",
+  then "hats from X: 6 files received (126 KB)". Rejoining players get the line again.
+
+Both were tested with a small proxy that makes the connection between two local games slow and
+laggy on purpose (6 KB/s, 400 ms delay, stalls) – the internet test with real players is still open.
+
 ## 0.5.1-alpha – 2026-12-10
 
 - **Labels above hats**: name, team, health and jetpack-fuel labels move up for worms with a hat,
