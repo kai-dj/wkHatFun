@@ -400,6 +400,22 @@ extern "C" DWORD __cdecl onDrawSprite(DWORD scene, DWORD y, DWORD layer, DWORD x
     // the backflip runs on past 1.0 while the worm is still in the air (stays on the last frame).
     // Ping-pong sprites (flag 2: breathing, blinking …) play forwards and back within one cycle.
     long p = (long)frame;
+    // Before that, BlitSprite (0x56B080, 3.8.1) looks at flag bits of the sprite id:
+    //  0x0800000 "reverse": play backwards, p → 0x10000 − p (a worm putting a weapon away; WormForge
+    //            SPRITE_REVERSE). Sprites 0x1D5–0x1D7 also scale by 8/9 – not worm sprites, left out here.
+    //  0x1000000 "quarter turns": p is an angle (0x10000 = a full turn). t = 4·p + 0x8000 → quarter
+    //            q = (t >> 16) mod 4, new progress t & 0xFFFF. Quarter 2 is drawn as it is, the others
+    //            turned by 90°/180°/270° (blit modes 0xC/0x8/0x4). Used by wbungee: the sprite's frames
+    //            cover ±45° around hanging upside down, bigger swings are the same frames turned.
+    //            Example: p = 0x18000 (1.5 turns, straight down) → t = 0x68000 → q = 2, p = 0x8000 → frame 8.
+    DWORD spriteFlags = sprite & 0xFFFF0000;
+    if (spriteFlags & 0x800000) p = 0x10000 - p;
+    int quarter = 0;                                  // extra turn of the drawn sprite, in quarters ccw
+    if (spriteFlags & 0x1000000) {
+        long t = p * 4 + 0x8000;
+        quarter = (int)(((t >> 16) % 4 + 4) % 4) - 2;   // −2 = 180°, −1 / +1 = ∓90°
+        p = t & 0xFFFF;
+    }
     if (sa.animFlags & 1) p &= 0xFFFF;
     else if (p < 0) p = 0;
     else if (p >= 0x10000) p = 0xFFFF;
@@ -412,6 +428,12 @@ extern "C" DWORD __cdecl onDrawSprite(DWORD scene, DWORD y, DWORD layer, DWORD x
     if (f >= n) f = n - 1;
     const Anchor &a = sa.frames[f];
     if (a.visible == 0) return ret;
+    static int turnsLogged = 0;   // log the turned quarters seen (the mirror order at ±90° is not verified yet)
+    if (quarter && turnsLogged < 40) {
+        turnsLogged++;
+        logf("turned sprite %s: flags 0x%08lX frame 0x%05lX → quarter %+d, frame %d/%d\n",
+             g_spriteNames[id].c_str(), spriteFlags, frame, quarter, f, n);
+    }
 
     if (!g_renderingHat || g_renderingHat->spriteId < 0) return ret;   // no hat / sprite not loaded
     const Hat &hat = *g_renderingHat;
@@ -424,9 +446,17 @@ extern "C" DWORD __cdecl onDrawSprite(DWORD scene, DWORD y, DWORD layer, DWORD x
     // (both are the 0° vectors turned by `angle`). Mirroring the worm flips x below, which turns
     // "forward" to the right with it.
     bool mirrored = (sprite & 0x40000) != 0;
-    double rad = a.angle * 3.14159265358979 / 180.0, s = std::sin(rad), c = std::cos(rad);
-    double dx = a.mx - sa.width / 2.0 - s * hat.offsetY - c * hat.offsetX;
-    double dy = a.my - sa.height / 2.0 - c * hat.offsetY + s * hat.offsetX;
+    // Line centre relative to the sprite centre; a turned sprite (quarter ≠ 0) turns it around the centre.
+    // Turning (x, y) by θ counter-clockwise on screen (y down): (x·cosθ + y·sinθ, −x·sinθ + y·cosθ).
+    double cx = a.mx - sa.width / 2.0, cy = a.my - sa.height / 2.0, angle = a.angle + 90.0 * quarter;
+    if (quarter) {
+        double qr = 90.0 * quarter * 3.14159265358979 / 180.0, qs = std::sin(qr), qc = std::cos(qr);
+        double tx = cx * qc + cy * qs, ty = -cx * qs + cy * qc;
+        cx = tx; cy = ty;
+    }
+    double rad = angle * 3.14159265358979 / 180.0, s = std::sin(rad), c = std::cos(rad);
+    double dx = cx - s * hat.offsetY - c * hat.offsetX;
+    double dy = cy - c * hat.offsetY + s * hat.offsetX;
     if (mirrored) dx = -dx;
     // The worm's position has 16 fractional bits; the game rounds worm and hat separately. With a
     // fractional offset (x.5 – typical for brow-line centres) the hat would jump 1 px against the worm
@@ -441,7 +471,7 @@ extern "C" DWORD __cdecl onDrawSprite(DWORD scene, DWORD y, DWORD layer, DWORD x
     // counter-clockwise) → frame 0 + 3. The second line keeps the result in 0 … frames−1 (C's %
     // can return negative numbers). The hat sprite is not animated, so we ask for the *middle* of
     // frame `step` as animation progress: (step + 0.5) / frames in 16.16.
-    int step = hat.baseFrame - hat.direction * (int)std::lround(a.angle / (360.0 / hat.frames));
+    int step = hat.baseFrame - hat.direction * (int)std::lround(angle / (360.0 / hat.frames));
     step = ((step % hat.frames) + hat.frames) % hat.frames;
     DWORD hatFrame = (DWORD)((step * 65536 + 32768) / hat.frames);
     DWORD hatSprite = (DWORD)hat.spriteId | (sprite & 0x40000);   // mirror like the worm
@@ -449,7 +479,7 @@ extern "C" DWORD __cdecl onDrawSprite(DWORD scene, DWORD y, DWORD layer, DWORD x
     if (g_hatsLogged < g_config.logHats) {
         g_hatsLogged++;
         logf("hat %s on %s frame %d/%d angle %.1f mirrored %d step %d\n", hat.name.c_str(),
-             g_spriteNames[id].c_str(), f, n, a.angle, mirrored, step);
+             g_spriteNames[id].c_str(), f, n, angle, mirrored, step);
     }
     // queue the hat: same scene, layer shifted so it is drawn after (in front of) the worm
     callOrigDraw(scene, (DWORD)hy, layer + g_config.layerDelta, (DWORD)hx, hatSprite, hatFrame);

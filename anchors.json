@@ -37456,7 +37456,119 @@
    }
   },
   "wselbak": {
-   "lines": {}
+   "lines": {
+    "0": {
+     "line": [
+      21,
+      21,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      21,
+      21,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      21,
+      21,
+      36,
+      21
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      21,
+      21,
+      36,
+      21
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      21,
+      21,
+      36,
+      21
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      21,
+      21,
+      36,
+      21
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      21,
+      21,
+      36,
+      21
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      20,
+      21,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      20,
+      21,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
   },
   "wuzifu": {
    "lines": {
@@ -39278,7 +39390,8 @@
     }
    },
    "by": [
-    "prod-hatline-prod-prod-prod"
+    "prod-hatline-prod-prod-prod",
+    "aik-himself"
    ]
   },
   "wprodd": {
@@ -39330,7 +39443,8 @@
     }
    },
    "by": [
-    "prod-hatline-prod-prod-prod"
+    "prod-hatline-prod-prod-prod",
+    "aik-himself"
    ]
   },
   "wprodu": {
@@ -39382,7 +39496,12174 @@
     }
    },
    "by": [
-    "prod-hatline-prod-prod-prod"
+    "prod-hatline-prod-prod-prod",
+    "aik-himself"
+   ]
+  },
+  "wkami4": {
+   "lines": {
+    "0": {
+     "line": [
+      11,
+      42,
+      12,
+      26
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      11,
+      42,
+      12,
+      26
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      11,
+      43,
+      12,
+      27
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      12,
+      44,
+      13,
+      28
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      12,
+      44,
+      13,
+      28
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wselbakd": {
+   "lines": {
+    "0": {
+     "line": [
+      20,
+      21,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      20,
+      21,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      20,
+      21,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      21,
+      21,
+      36,
+      21
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      21,
+      21,
+      36,
+      21
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      21,
+      21,
+      36,
+      21
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      21,
+      21,
+      36,
+      21
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      20,
+      21,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      20,
+      21,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wselbaku": {
+   "lines": {
+    "0": {
+     "line": [
+      21,
+      21,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      21,
+      21,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      21,
+      21,
+      36,
+      21
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      21,
+      21,
+      36,
+      21
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      21,
+      21,
+      36,
+      21
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      21,
+      21,
+      36,
+      21
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      21,
+      21,
+      36,
+      21
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      20,
+      21,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      20,
+      21,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      20,
+      21,
+      35,
+      21
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wthrhgr": {
+   "lines": {
+    "0": {
+     "line": [
+      18,
+      25,
+      33,
+      22
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      18.1,
+      24.9,
+      33.2,
+      22.2
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      18.2,
+      24.8,
+      33.3,
+      22.5
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      18.4,
+      24.6,
+      33.6,
+      22.6
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      18.9,
+      24.1,
+      34.2,
+      22.2
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      19,
+      23.9,
+      34.4,
+      22.2
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      19,
+      23.7,
+      34.5,
+      22.1
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      18.6,
+      23.4,
+      34.7,
+      21.9
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      19.3,
+      22.9,
+      34.7,
+      21.5
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      20,
+      22.5,
+      34.6,
+      21
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      20.5,
+      22.3,
+      34.4,
+      20.3
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      21,
+      22,
+      34,
+      19
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      21.7,
+      21.8,
+      35,
+      20.2
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      22.4,
+      21.6,
+      36,
+      20.5
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      23,
+      21,
+      37,
+      21
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      23.9,
+      20.1,
+      39,
+      22.8
+     ],
+     "confirmed": true
+    },
+    "16": {
+     "line": [
+      25,
+      19,
+      40.8,
+      24.9
+     ],
+     "confirmed": true
+    },
+    "17": {
+     "line": [
+      26,
+      19,
+      40.8,
+      24.9
+     ],
+     "confirmed": true
+    },
+    "18": {
+     "line": [
+      26,
+      19,
+      40.8,
+      24.9
+     ],
+     "confirmed": true
+    },
+    "19": {
+     "line": [
+      26,
+      19,
+      40.8,
+      24.9
+     ],
+     "confirmed": true
+    },
+    "20": {
+     "line": [
+      27,
+      18.5,
+      40.8,
+      24.9
+     ],
+     "confirmed": true
+    },
+    "21": {
+     "line": [
+      27,
+      18,
+      40.8,
+      24.9
+     ],
+     "confirmed": true
+    },
+    "22": {
+     "line": [
+      27,
+      18,
+      40.8,
+      24.9
+     ],
+     "confirmed": true
+    },
+    "23": {
+     "line": [
+      27,
+      18,
+      40.8,
+      24.9
+     ],
+     "confirmed": true
+    },
+    "24": {
+     "line": [
+      27.7,
+      18,
+      40.8,
+      25.1
+     ],
+     "confirmed": true
+    },
+    "25": {
+     "line": [
+      28.3,
+      18.1,
+      40.9,
+      25.2
+     ],
+     "confirmed": true
+    },
+    "26": {
+     "line": [
+      28.6,
+      18.2,
+      41,
+      25.5
+     ],
+     "confirmed": true
+    },
+    "27": {
+     "line": [
+      28.6,
+      18.2,
+      40.9,
+      25.1
+     ],
+     "confirmed": true
+    },
+    "28": {
+     "line": [
+      28.5,
+      18.1,
+      40.9,
+      25.1
+     ],
+     "confirmed": true
+    },
+    "29": {
+     "line": [
+      28.3,
+      18.1,
+      40.9,
+      25
+     ],
+     "confirmed": true
+    },
+    "30": {
+     "line": [
+      28,
+      18,
+      41,
+      25
+     ],
+     "confirmed": true
+    },
+    "31": {
+     "line": [
+      29,
+      18,
+      41,
+      25
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wthrhgrd": {
+   "lines": {
+    "0": {
+     "line": [
+      18,
+      25,
+      33,
+      22
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      18.1,
+      24.9,
+      33.2,
+      22.2
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      18.2,
+      24.8,
+      33.3,
+      22.5
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      18.4,
+      24.6,
+      33.6,
+      22.6
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      18.9,
+      24.1,
+      34.2,
+      22.2
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      19,
+      23.9,
+      34.4,
+      22.2
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      19,
+      23.7,
+      34.5,
+      22.1
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      18.6,
+      23.4,
+      34.7,
+      21.9
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      19.3,
+      22.9,
+      34.7,
+      21.5
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      20,
+      22.5,
+      34.6,
+      21
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      20.5,
+      22.3,
+      34.4,
+      20.3
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      21,
+      22,
+      34,
+      19
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      21.7,
+      21.8,
+      35,
+      20.2
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      22.4,
+      21.6,
+      36,
+      20.5
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      23,
+      21,
+      37,
+      21
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      23.9,
+      20.1,
+      39,
+      22.8
+     ],
+     "confirmed": true
+    },
+    "16": {
+     "line": [
+      25,
+      19,
+      40.8,
+      24.9
+     ],
+     "confirmed": true
+    },
+    "17": {
+     "line": [
+      26,
+      19,
+      40.8,
+      24.9
+     ],
+     "confirmed": true
+    },
+    "18": {
+     "line": [
+      26,
+      19,
+      40.8,
+      24.9
+     ],
+     "confirmed": true
+    },
+    "19": {
+     "line": [
+      26,
+      19,
+      40.8,
+      24.9
+     ],
+     "confirmed": true
+    },
+    "20": {
+     "line": [
+      27,
+      18.5,
+      40.8,
+      24.9
+     ],
+     "confirmed": true
+    },
+    "21": {
+     "line": [
+      27,
+      18,
+      40.8,
+      24.9
+     ],
+     "confirmed": true
+    },
+    "22": {
+     "line": [
+      27,
+      18,
+      40.8,
+      24.9
+     ],
+     "confirmed": true
+    },
+    "23": {
+     "line": [
+      27,
+      18,
+      40.8,
+      24.9
+     ],
+     "confirmed": true
+    },
+    "24": {
+     "line": [
+      27.7,
+      18,
+      40.8,
+      25.1
+     ],
+     "confirmed": true
+    },
+    "25": {
+     "line": [
+      28.3,
+      18.1,
+      40.9,
+      25.2
+     ],
+     "confirmed": true
+    },
+    "26": {
+     "line": [
+      28.6,
+      18.2,
+      41,
+      25.5
+     ],
+     "confirmed": true
+    },
+    "27": {
+     "line": [
+      28.6,
+      18.2,
+      40.9,
+      25.1
+     ],
+     "confirmed": true
+    },
+    "28": {
+     "line": [
+      28.5,
+      18.1,
+      40.9,
+      25.1
+     ],
+     "confirmed": true
+    },
+    "29": {
+     "line": [
+      28.3,
+      18.1,
+      40.9,
+      25
+     ],
+     "confirmed": true
+    },
+    "30": {
+     "line": [
+      28,
+      18,
+      41,
+      25
+     ],
+     "confirmed": true
+    },
+    "31": {
+     "line": [
+      29,
+      18,
+      41,
+      25
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wthrhgru": {
+   "lines": {
+    "0": {
+     "line": [
+      18,
+      25,
+      33,
+      22
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      18.1,
+      24.9,
+      33.2,
+      22.2
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      18.2,
+      24.8,
+      33.3,
+      22.5
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      18.4,
+      24.6,
+      33.6,
+      22.6
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      18.9,
+      24.1,
+      34.2,
+      22.2
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      19,
+      23.9,
+      34.4,
+      22.2
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      19,
+      23.7,
+      34.5,
+      22.1
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      18.6,
+      23.4,
+      34.7,
+      21.9
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      19.3,
+      22.9,
+      34.7,
+      21.5
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      20,
+      22.5,
+      34.6,
+      21
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      20.5,
+      22.3,
+      34.4,
+      20.3
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      21,
+      22,
+      34,
+      19
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      21.7,
+      21.8,
+      35,
+      20.2
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      22.4,
+      21.6,
+      36,
+      20.5
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      23,
+      21,
+      37,
+      21
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      23.9,
+      20.1,
+      39,
+      22.8
+     ],
+     "confirmed": true
+    },
+    "16": {
+     "line": [
+      25,
+      19,
+      40.8,
+      24.9
+     ],
+     "confirmed": true
+    },
+    "17": {
+     "line": [
+      26,
+      19,
+      40.8,
+      24.9
+     ],
+     "confirmed": true
+    },
+    "18": {
+     "line": [
+      26,
+      19,
+      40.8,
+      24.9
+     ],
+     "confirmed": true
+    },
+    "19": {
+     "line": [
+      26,
+      19,
+      40.8,
+      24.9
+     ],
+     "confirmed": true
+    },
+    "20": {
+     "line": [
+      27,
+      18.5,
+      40.8,
+      24.9
+     ],
+     "confirmed": true
+    },
+    "21": {
+     "line": [
+      27,
+      18,
+      40.8,
+      24.9
+     ],
+     "confirmed": true
+    },
+    "22": {
+     "line": [
+      27,
+      18,
+      40.8,
+      24.9
+     ],
+     "confirmed": true
+    },
+    "23": {
+     "line": [
+      27,
+      18,
+      40.8,
+      24.9
+     ],
+     "confirmed": true
+    },
+    "24": {
+     "line": [
+      27.7,
+      18,
+      40.8,
+      25.1
+     ],
+     "confirmed": true
+    },
+    "25": {
+     "line": [
+      28.3,
+      18.1,
+      40.9,
+      25.2
+     ],
+     "confirmed": true
+    },
+    "26": {
+     "line": [
+      28.6,
+      18.2,
+      41,
+      25.5
+     ],
+     "confirmed": true
+    },
+    "27": {
+     "line": [
+      28.6,
+      18.2,
+      40.9,
+      25.1
+     ],
+     "confirmed": true
+    },
+    "28": {
+     "line": [
+      28.5,
+      18.1,
+      40.9,
+      25.1
+     ],
+     "confirmed": true
+    },
+    "29": {
+     "line": [
+      28.3,
+      18.1,
+      40.9,
+      25
+     ],
+     "confirmed": true
+    },
+    "30": {
+     "line": [
+      28,
+      18,
+      41,
+      25
+     ],
+     "confirmed": true
+    },
+    "31": {
+     "line": [
+      29,
+      18,
+      41,
+      25
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wicelnk": {
+   "lines": {
+    "0": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      20,
+      22,
+      34,
+      22
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      21,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      21,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      21,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      21,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      21,
+      22,
+      34,
+      22
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      21,
+      22,
+      34,
+      22
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      21,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      21,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      21,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      21,
+      22,
+      34,
+      22
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      21,
+      22,
+      34,
+      22
+     ],
+     "confirmed": true
+    },
+    "16": {
+     "line": [
+      21,
+      22,
+      34,
+      22
+     ],
+     "confirmed": true
+    },
+    "17": {
+     "line": [
+      21,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wicelnkd": {
+   "lines": {
+    "0": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      20,
+      22,
+      34,
+      22
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      21,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      21,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      21,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      21,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      21,
+      22,
+      34,
+      22
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      21,
+      22,
+      34,
+      22
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      21,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      21,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      21,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      21,
+      22,
+      34,
+      22
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      21,
+      22,
+      34,
+      22
+     ],
+     "confirmed": true
+    },
+    "16": {
+     "line": [
+      21,
+      22,
+      34,
+      22
+     ],
+     "confirmed": true
+    },
+    "17": {
+     "line": [
+      21,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wicelnku": {
+   "lines": {
+    "0": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      20,
+      22,
+      34,
+      22
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      21,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      21,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      21,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      21,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      21,
+      22,
+      34,
+      22
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      21,
+      22,
+      34,
+      22
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      21,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      21,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      21,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      21,
+      22,
+      34,
+      22
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      21,
+      22,
+      34,
+      22
+     ],
+     "confirmed": true
+    },
+    "16": {
+     "line": [
+      21,
+      22,
+      34,
+      22
+     ],
+     "confirmed": true
+    },
+    "17": {
+     "line": [
+      21,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wpbrtlk": {
+   "lines": {
+    "0": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      19,
+      22,
+      34,
+      22
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      19,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      19,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      24,
+      34,
+      24
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      19,
+      25,
+      34,
+      25
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      19,
+      25,
+      34,
+      25
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      19,
+      25,
+      34,
+      25
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      19,
+      25,
+      34,
+      25
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      19,
+      25,
+      34,
+      25
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wpbrtlkd": {
+   "lines": {
+    "0": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      19,
+      22,
+      34,
+      22
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      19,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      19,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      24,
+      34,
+      24
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      19,
+      25,
+      34,
+      25
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      19,
+      25,
+      34,
+      25
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      19,
+      25,
+      34,
+      25
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      19,
+      25,
+      34,
+      25
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      19,
+      25,
+      34,
+      25
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wpbrtlku": {
+   "lines": {
+    "0": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      19,
+      22,
+      34,
+      22
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      19,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      19,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      24,
+      34,
+      24
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      19,
+      25,
+      34,
+      25
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      19,
+      25,
+      34,
+      25
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      19,
+      25,
+      34,
+      25
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      19,
+      25,
+      34,
+      25
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      19,
+      25,
+      34,
+      25
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wbsbbak": {
+   "lines": {
+    "0": {
+     "line": [
+      23,
+      22,
+      41,
+      24
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      23,
+      22,
+      40,
+      24
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      22,
+      22,
+      39,
+      22
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      22,
+      21,
+      39,
+      21
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      21,
+      21,
+      38,
+      21
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      20,
+      21,
+      37,
+      21
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      19,
+      21,
+      36,
+      21
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wbsbbakd": {
+   "lines": {
+    "0": {
+     "line": [
+      23,
+      22,
+      41,
+      24
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      23,
+      22,
+      40,
+      24
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      22,
+      22,
+      39,
+      22
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      22,
+      21,
+      39,
+      21
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      21,
+      21,
+      38,
+      21
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      20,
+      21,
+      37,
+      21
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      19,
+      21,
+      36,
+      21
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wbsbbaku": {
+   "lines": {
+    "0": {
+     "line": [
+      23,
+      22,
+      41,
+      24
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      23,
+      22,
+      40,
+      24
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      22,
+      22,
+      39,
+      22
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      22,
+      21,
+      39,
+      21
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      21,
+      21,
+      38,
+      21
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      20,
+      21,
+      37,
+      21
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      19,
+      21,
+      36,
+      21
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wcowbak": {
+   "lines": {
+    "0": {
+     "line": [
+      23,
+      20,
+      41,
+      22
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      23,
+      20,
+      40,
+      22
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      23,
+      21,
+      40,
+      21
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      22,
+      20.5,
+      39,
+      20.5
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      21,
+      20,
+      38,
+      20
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      20,
+      20,
+      37,
+      20
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      19,
+      20,
+      36,
+      20
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      19,
+      20.5,
+      35,
+      20.5
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wcowbakd": {
+   "lines": {
+    "0": {
+     "line": [
+      23,
+      20,
+      41,
+      22
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      23,
+      20,
+      40,
+      22
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      23,
+      21,
+      40,
+      21
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      22,
+      20.5,
+      39,
+      20.5
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      21,
+      20,
+      38,
+      20
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      20,
+      20,
+      37,
+      20
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      19,
+      20,
+      36,
+      20
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      19,
+      20.5,
+      35,
+      20.5
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wcowbaku": {
+   "lines": {
+    "0": {
+     "line": [
+      23,
+      20,
+      41,
+      22
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      23,
+      20,
+      40,
+      22
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      23,
+      21,
+      40,
+      21
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      22,
+      20.5,
+      39,
+      20.5
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      21,
+      20,
+      38,
+      20
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      20,
+      20,
+      37,
+      20
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      19,
+      20,
+      36,
+      20
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      19,
+      20.5,
+      35,
+      20.5
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wsknbak": {
+   "lines": {
+    "0": {
+     "line": [
+      23,
+      19,
+      41,
+      21
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      23,
+      19,
+      40,
+      21
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      24,
+      19,
+      40,
+      20
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      23,
+      19,
+      39,
+      20
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      22,
+      19,
+      38,
+      20
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      20.5,
+      19.5,
+      37,
+      20
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      19.7,
+      20,
+      36,
+      20.2
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      19.3,
+      20.5,
+      35,
+      20.6
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      19.1,
+      20.8,
+      34.5,
+      20.8
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wsknbakd": {
+   "lines": {
+    "0": {
+     "line": [
+      23,
+      19,
+      41,
+      21
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      23,
+      19,
+      40,
+      21
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      24,
+      19,
+      40,
+      20
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      23,
+      19,
+      39,
+      20
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      22,
+      19,
+      38,
+      20
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      20.5,
+      19.5,
+      37,
+      20
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      19.7,
+      20,
+      36,
+      20.2
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      19.3,
+      20.5,
+      35,
+      20.6
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      19.1,
+      20.8,
+      34.5,
+      20.8
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wsknbaku": {
+   "lines": {
+    "0": {
+     "line": [
+      23,
+      19,
+      41,
+      21
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      23,
+      19,
+      40,
+      21
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      24,
+      19,
+      40,
+      20
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      23,
+      19,
+      39,
+      20
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      22,
+      19,
+      38,
+      20
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      20.5,
+      19.5,
+      37,
+      20
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      19.7,
+      20,
+      36,
+      20.2
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      19.3,
+      20.5,
+      35,
+      20.6
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      19.1,
+      20.8,
+      34.5,
+      20.8
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "whgrbak": {
+   "lines": {
+    "0": {
+     "line": [
+      26,
+      19,
+      38,
+      22
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      25.3,
+      19,
+      38.1,
+      21.8
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      24.6,
+      19,
+      38.1,
+      21.5
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      23.2,
+      19,
+      38.1,
+      20.9
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      22,
+      19.2,
+      37.6,
+      20.7
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      20.9,
+      19.6,
+      36.9,
+      20.7
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      20.1,
+      20,
+      36,
+      21.2
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      19.5,
+      20.5,
+      35,
+      22
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      19.2,
+      20.8,
+      34.7,
+      20.8
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "whgrbakd": {
+   "lines": {
+    "0": {
+     "line": [
+      26,
+      19,
+      38,
+      22
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      25.3,
+      19,
+      38.1,
+      21.8
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      24.6,
+      19,
+      38.1,
+      21.5
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      23.2,
+      19,
+      38.1,
+      20.9
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      22,
+      19.2,
+      37.6,
+      20.7
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      20.9,
+      19.6,
+      36.9,
+      20.7
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      20.1,
+      20,
+      36,
+      21.2
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      19.5,
+      20.5,
+      35,
+      22
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      19.2,
+      20.8,
+      34.7,
+      20.8
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "whgrbaku": {
+   "lines": {
+    "0": {
+     "line": [
+      26,
+      19,
+      38,
+      22
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      25.3,
+      19,
+      38.1,
+      21.8
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      24.6,
+      19,
+      38.1,
+      21.5
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      23.2,
+      19,
+      38.1,
+      20.9
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      22,
+      19.2,
+      37.6,
+      20.7
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      20.9,
+      19.6,
+      36.9,
+      20.7
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      20.1,
+      20,
+      36,
+      21.2
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      19.5,
+      20.5,
+      35,
+      22
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      19.2,
+      20.8,
+      34.7,
+      20.8
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19.2,
+      20.8,
+      34.7,
+      20.8
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wmgnbak": {
+   "lines": {
+    "0": {
+     "line": [
+      23,
+      19,
+      38,
+      19
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      23,
+      19,
+      38,
+      19
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      22,
+      19,
+      37,
+      19
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      22,
+      19,
+      37,
+      19
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      21,
+      20,
+      36,
+      20
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      20,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wfirbl1": {
+   "lines": {
+    "0": {
+     "line": [
+      19,
+      23,
+      36,
+      22
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      19.5,
+      21.5,
+      35.5,
+      21
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      20,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      19,
+      21.5,
+      36,
+      22
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      17.2,
+      24.2,
+      35.7,
+      24.5
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      15.5,
+      25.9,
+      35.3,
+      26
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      15,
+      27,
+      33,
+      27
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      15,
+      27,
+      33,
+      27
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      16,
+      19,
+      34,
+      19
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      11,
+      34,
+      11
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      17,
+      13,
+      36,
+      13
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      18,
+      11,
+      35,
+      11
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      19,
+      10,
+      34,
+      10
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      19,
+      11,
+      34,
+      10
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      18,
+      13,
+      34,
+      10
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      18,
+      13,
+      34,
+      10
+     ],
+     "confirmed": true
+    },
+    "16": {
+     "line": [
+      18,
+      13,
+      34,
+      10
+     ],
+     "confirmed": true
+    },
+    "17": {
+     "line": [
+      19,
+      17,
+      34,
+      10
+     ],
+     "confirmed": true
+    },
+    "18": {
+     "line": [
+      19,
+      17,
+      31,
+      9
+     ],
+     "confirmed": true
+    },
+    "19": {
+     "line": [
+      21,
+      22,
+      31,
+      11
+     ],
+     "confirmed": true
+    },
+    "20": {
+     "line": [
+      21,
+      22,
+      31,
+      11
+     ],
+     "confirmed": true
+    },
+    "21": {
+     "line": [
+      22,
+      17,
+      33,
+      8
+     ],
+     "confirmed": true
+    },
+    "22": {
+     "line": [
+      22,
+      14,
+      39,
+      14
+     ],
+     "confirmed": true
+    },
+    "23": {
+     "line": [
+      25,
+      12,
+      38,
+      12
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wfirbl1d": {
+   "lines": {
+    "0": {
+     "line": [
+      19,
+      23,
+      36,
+      22
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      19.5,
+      21.5,
+      35.5,
+      21
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      20,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      19,
+      21.5,
+      36,
+      22
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      17.2,
+      24.2,
+      35.7,
+      24.5
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      15.5,
+      25.9,
+      35.3,
+      26
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      15,
+      27,
+      33,
+      27
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      15,
+      27,
+      33,
+      27
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      16,
+      19,
+      34,
+      19
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      11,
+      34,
+      11
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      17,
+      13,
+      36,
+      13
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      18,
+      11,
+      35,
+      11
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      19,
+      10,
+      34,
+      10
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      19,
+      11,
+      34,
+      10
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      18,
+      13,
+      34,
+      10
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      18,
+      13,
+      34,
+      10
+     ],
+     "confirmed": true
+    },
+    "16": {
+     "line": [
+      18,
+      13,
+      34,
+      10
+     ],
+     "confirmed": true
+    },
+    "17": {
+     "line": [
+      19,
+      17,
+      34,
+      10
+     ],
+     "confirmed": true
+    },
+    "18": {
+     "line": [
+      19,
+      17,
+      31,
+      9
+     ],
+     "confirmed": true
+    },
+    "19": {
+     "line": [
+      21,
+      22,
+      31,
+      11
+     ],
+     "confirmed": true
+    },
+    "20": {
+     "line": [
+      21,
+      22,
+      31,
+      11
+     ],
+     "confirmed": true
+    },
+    "21": {
+     "line": [
+      22,
+      17,
+      33,
+      8
+     ],
+     "confirmed": true
+    },
+    "22": {
+     "line": [
+      22,
+      14,
+      39,
+      14
+     ],
+     "confirmed": true
+    },
+    "23": {
+     "line": [
+      25,
+      12,
+      38,
+      12
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wfirbl1u": {
+   "lines": {
+    "0": {
+     "line": [
+      19,
+      23,
+      36,
+      22
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      19.5,
+      21.5,
+      35.5,
+      21
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      20,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      19,
+      21.5,
+      36,
+      22
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      17.2,
+      24.2,
+      35.7,
+      24.5
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      15.5,
+      25.9,
+      35.3,
+      26
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      15,
+      27,
+      33,
+      27
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      15,
+      27,
+      33,
+      27
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      16,
+      19,
+      34,
+      19
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      11,
+      34,
+      11
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      17,
+      13,
+      36,
+      13
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      18,
+      11,
+      35,
+      11
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      19,
+      10,
+      34,
+      10
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      19,
+      11,
+      34,
+      10
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      18,
+      13,
+      34,
+      10
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      18,
+      13,
+      34,
+      10
+     ],
+     "confirmed": true
+    },
+    "16": {
+     "line": [
+      18,
+      13,
+      34,
+      10
+     ],
+     "confirmed": true
+    },
+    "17": {
+     "line": [
+      19,
+      17,
+      34,
+      10
+     ],
+     "confirmed": true
+    },
+    "18": {
+     "line": [
+      19,
+      17,
+      31,
+      9
+     ],
+     "confirmed": true
+    },
+    "19": {
+     "line": [
+      21,
+      22,
+      31,
+      11
+     ],
+     "confirmed": true
+    },
+    "20": {
+     "line": [
+      21,
+      22,
+      31,
+      11
+     ],
+     "confirmed": true
+    },
+    "21": {
+     "line": [
+      22,
+      17,
+      33,
+      8
+     ],
+     "confirmed": true
+    },
+    "22": {
+     "line": [
+      22,
+      14,
+      39,
+      14
+     ],
+     "confirmed": true
+    },
+    "23": {
+     "line": [
+      25,
+      12,
+      38,
+      12
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wjetbak": {
+   "lines": {
+    "0": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      19,
+      19,
+      34,
+      19
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      19,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      19,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      19,
+      19,
+      34,
+      19
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      19,
+      19,
+      34,
+      19
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      19,
+      19,
+      34,
+      19
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wjetbakd": {
+   "lines": {
+    "0": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      19,
+      19,
+      34,
+      19
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      19,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      19,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      19,
+      22,
+      34,
+      22
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      19,
+      19,
+      34,
+      19
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      19,
+      19,
+      34,
+      19
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wjetbaku": {
+   "lines": {
+    "0": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      19,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      19,
+      23,
+      34,
+      23
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      19,
+      22,
+      34,
+      22
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      19,
+      19,
+      34,
+      19
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      19,
+      19,
+      34,
+      19
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      19,
+      19,
+      34,
+      19
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "whandf": {
+   "lines": {
+    "0": {
+     "line": [
+      18,
+      25,
+      33,
+      22
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      18.5,
+      24.5,
+      33,
+      22.5
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      18.3,
+      24.5,
+      33.5,
+      22.7
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      18.1,
+      23.7,
+      32.1,
+      22.9
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      18.5,
+      23.1,
+      32.5,
+      23
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      18.7,
+      22.6,
+      33.3,
+      23
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      18.8,
+      22.3,
+      33.7,
+      23
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      18.9,
+      22.2,
+      33.9,
+      23
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      18.9,
+      22.1,
+      34.5,
+      23
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      21,
+      35,
+      22
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      19,
+      21,
+      35,
+      22
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      21,
+      20,
+      36,
+      23
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      22,
+      20,
+      37,
+      23
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      22,
+      20,
+      37,
+      23
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      23,
+      19,
+      38,
+      22
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      24,
+      19,
+      39,
+      24
+     ],
+     "confirmed": true
+    },
+    "16": {
+     "line": [
+      25,
+      18,
+      40,
+      23
+     ],
+     "confirmed": true
+    },
+    "17": {
+     "line": [
+      25,
+      18,
+      40,
+      23
+     ],
+     "confirmed": true
+    },
+    "18": {
+     "line": [
+      26,
+      18,
+      41,
+      23
+     ],
+     "confirmed": true
+    },
+    "19": {
+     "line": [
+      26,
+      18,
+      41,
+      23
+     ],
+     "confirmed": true
+    },
+    "20": {
+     "line": [
+      26,
+      18,
+      41,
+      23
+     ],
+     "confirmed": true
+    },
+    "21": {
+     "line": [
+      26,
+      18,
+      41,
+      23
+     ],
+     "confirmed": true
+    },
+    "22": {
+     "line": [
+      27.1,
+      17.5,
+      41,
+      23.3
+     ],
+     "confirmed": true
+    },
+    "23": {
+     "line": [
+      28.3,
+      17,
+      40.9,
+      23.5
+     ],
+     "confirmed": true
+    },
+    "24": {
+     "line": [
+      29.1,
+      16.9,
+      41.3,
+      24
+     ],
+     "confirmed": true
+    },
+    "25": {
+     "line": [
+      29.9,
+      16.9,
+      41.7,
+      24.4
+     ],
+     "confirmed": true
+    },
+    "26": {
+     "line": [
+      29.9,
+      16.9,
+      41,
+      26
+     ],
+     "confirmed": true
+    },
+    "27": {
+     "line": [
+      29.9,
+      16.9,
+      41,
+      26
+     ],
+     "confirmed": true
+    },
+    "28": {
+     "line": [
+      29.9,
+      16.9,
+      41,
+      26
+     ],
+     "confirmed": true
+    },
+    "29": {
+     "line": [
+      29.9,
+      16.9,
+      41,
+      26
+     ],
+     "confirmed": true
+    },
+    "30": {
+     "line": [
+      29.9,
+      16.9,
+      41,
+      26
+     ],
+     "confirmed": true
+    },
+    "31": {
+     "line": [
+      29.9,
+      16.9,
+      41,
+      26
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "whandfd": {
+   "lines": {
+    "0": {
+     "line": [
+      18,
+      25,
+      33,
+      22
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      18.5,
+      24.5,
+      33,
+      22.5
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      18.3,
+      24.5,
+      33.5,
+      22.7
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      18.1,
+      23.7,
+      32.1,
+      22.9
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      18.5,
+      23.1,
+      32.5,
+      23
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      18.7,
+      22.6,
+      33.3,
+      23
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      18.8,
+      22.3,
+      33.7,
+      23
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      18.9,
+      22.2,
+      33.9,
+      23
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      18.9,
+      22.1,
+      34.5,
+      23
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      21,
+      35,
+      22
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      19,
+      21,
+      35,
+      22
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      21,
+      20,
+      36,
+      23
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      22,
+      20,
+      37,
+      23
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      22,
+      20,
+      37,
+      23
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      23,
+      19,
+      38,
+      22
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      24,
+      19,
+      39,
+      24
+     ],
+     "confirmed": true
+    },
+    "16": {
+     "line": [
+      25,
+      18,
+      40,
+      23
+     ],
+     "confirmed": true
+    },
+    "17": {
+     "line": [
+      25,
+      18,
+      40,
+      23
+     ],
+     "confirmed": true
+    },
+    "18": {
+     "line": [
+      26,
+      18,
+      41,
+      23
+     ],
+     "confirmed": true
+    },
+    "19": {
+     "line": [
+      26,
+      18,
+      41,
+      23
+     ],
+     "confirmed": true
+    },
+    "20": {
+     "line": [
+      26,
+      18,
+      41,
+      23
+     ],
+     "confirmed": true
+    },
+    "21": {
+     "line": [
+      26,
+      18,
+      41,
+      23
+     ],
+     "confirmed": true
+    },
+    "22": {
+     "line": [
+      27.1,
+      17.5,
+      41,
+      23.3
+     ],
+     "confirmed": true
+    },
+    "23": {
+     "line": [
+      28.3,
+      17,
+      40.9,
+      23.5
+     ],
+     "confirmed": true
+    },
+    "24": {
+     "line": [
+      29.1,
+      16.9,
+      41.3,
+      24
+     ],
+     "confirmed": true
+    },
+    "25": {
+     "line": [
+      29.9,
+      16.9,
+      41.7,
+      24.4
+     ],
+     "confirmed": true
+    },
+    "26": {
+     "line": [
+      29.9,
+      16.9,
+      41,
+      26
+     ],
+     "confirmed": true
+    },
+    "27": {
+     "line": [
+      29.9,
+      16.9,
+      41,
+      26
+     ],
+     "confirmed": true
+    },
+    "28": {
+     "line": [
+      29.9,
+      16.9,
+      41,
+      26
+     ],
+     "confirmed": true
+    },
+    "29": {
+     "line": [
+      29.9,
+      16.9,
+      41,
+      26
+     ],
+     "confirmed": true
+    },
+    "30": {
+     "line": [
+      29.9,
+      16.9,
+      41,
+      26
+     ],
+     "confirmed": true
+    },
+    "31": {
+     "line": [
+      29.9,
+      16.9,
+      41,
+      26
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "whandfu": {
+   "lines": {
+    "0": {
+     "line": [
+      18,
+      25,
+      33,
+      22
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      18.5,
+      24.5,
+      33,
+      22.5
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      18.3,
+      24.5,
+      33.5,
+      22.7
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      18.1,
+      23.7,
+      32.1,
+      22.9
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      18.5,
+      23.1,
+      32.5,
+      23
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      18.7,
+      22.6,
+      33.3,
+      23
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      18.8,
+      22.3,
+      33.7,
+      23
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      18.9,
+      22.2,
+      33.9,
+      23
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      18.9,
+      22.1,
+      34.5,
+      23
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      21,
+      35,
+      22
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      19,
+      21,
+      35,
+      22
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      21,
+      20,
+      36,
+      23
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      22,
+      20,
+      37,
+      23
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      22,
+      20,
+      37,
+      23
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      23,
+      19,
+      38,
+      22
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      24,
+      19,
+      39,
+      24
+     ],
+     "confirmed": true
+    },
+    "16": {
+     "line": [
+      25,
+      18,
+      40,
+      23
+     ],
+     "confirmed": true
+    },
+    "17": {
+     "line": [
+      25,
+      18,
+      40,
+      23
+     ],
+     "confirmed": true
+    },
+    "18": {
+     "line": [
+      26,
+      18,
+      41,
+      23
+     ],
+     "confirmed": true
+    },
+    "19": {
+     "line": [
+      26,
+      18,
+      41,
+      23
+     ],
+     "confirmed": true
+    },
+    "20": {
+     "line": [
+      26,
+      18,
+      41,
+      23
+     ],
+     "confirmed": true
+    },
+    "21": {
+     "line": [
+      26,
+      18,
+      41,
+      23
+     ],
+     "confirmed": true
+    },
+    "22": {
+     "line": [
+      27.1,
+      17.5,
+      41,
+      23.3
+     ],
+     "confirmed": true
+    },
+    "23": {
+     "line": [
+      28.3,
+      17,
+      40.9,
+      23.5
+     ],
+     "confirmed": true
+    },
+    "24": {
+     "line": [
+      29.1,
+      16.9,
+      41.3,
+      24
+     ],
+     "confirmed": true
+    },
+    "25": {
+     "line": [
+      29.9,
+      16.9,
+      41.7,
+      24.4
+     ],
+     "confirmed": true
+    },
+    "26": {
+     "line": [
+      29.9,
+      16.9,
+      41,
+      26
+     ],
+     "confirmed": true
+    },
+    "27": {
+     "line": [
+      29.9,
+      16.9,
+      41,
+      26
+     ],
+     "confirmed": true
+    },
+    "28": {
+     "line": [
+      29.9,
+      16.9,
+      41,
+      26
+     ],
+     "confirmed": true
+    },
+    "29": {
+     "line": [
+      29.9,
+      16.9,
+      41,
+      26
+     ],
+     "confirmed": true
+    },
+    "30": {
+     "line": [
+      29.9,
+      16.9,
+      41,
+      26
+     ],
+     "confirmed": true
+    },
+    "31": {
+     "line": [
+      29.9,
+      16.9,
+      41,
+      26
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wminif": {
+   "lines": {
+    "0": {
+     "line": [
+      33,
+      39,
+      48,
+      36
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      33.2,
+      38.7,
+      48,
+      36.2
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      33.6,
+      38.3,
+      48,
+      36.4
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      34.3,
+      37.6,
+      48,
+      36.7
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      34.6,
+      37.3,
+      48,
+      36.9
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      35.3,
+      37.1,
+      48.5,
+      37
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      35.6,
+      36,
+      48.8,
+      36
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      35.8,
+      36,
+      48.9,
+      36
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      36.4,
+      35.5,
+      49.4,
+      35.5
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      36.7,
+      35.3,
+      49.7,
+      35.3
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      37,
+      34.7,
+      50.2,
+      35.6
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      37.5,
+      33.9,
+      50.6,
+      36.3
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      38.2,
+      33,
+      51.3,
+      36.1
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      38.6,
+      32.5,
+      51.7,
+      36
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      38.8,
+      32,
+      51.9,
+      36.2
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      39.1,
+      31.7,
+      52.2,
+      36.4
+     ],
+     "confirmed": true
+    },
+    "16": {
+     "line": [
+      39.5,
+      31.4,
+      52.6,
+      36.7
+     ],
+     "confirmed": true
+    },
+    "17": {
+     "line": [
+      39.7,
+      31.2,
+      52.8,
+      36.8
+     ],
+     "confirmed": true
+    },
+    "18": {
+     "line": [
+      40.1,
+      30.8,
+      53.2,
+      36.7
+     ],
+     "confirmed": true
+    },
+    "19": {
+     "line": [
+      40.5,
+      30.4,
+      53.6,
+      36.4
+     ],
+     "confirmed": true
+    },
+    "20": {
+     "line": [
+      41.3,
+      30.2,
+      54.3,
+      36.2
+     ],
+     "confirmed": true
+    },
+    "21": {
+     "line": [
+      41.7,
+      30.1,
+      54.7,
+      36.1
+     ],
+     "confirmed": true
+    },
+    "22": {
+     "line": [
+      42.8,
+      30,
+      54.9,
+      36.6
+     ],
+     "confirmed": true
+    },
+    "23": {
+     "line": [
+      43.4,
+      30,
+      55.5,
+      37.3
+     ],
+     "confirmed": true
+    },
+    "24": {
+     "line": [
+      43.7,
+      30,
+      55.8,
+      37.6
+     ],
+     "confirmed": true
+    },
+    "25": {
+     "line": [
+      44.3,
+      29.5,
+      56.4,
+      37.3
+     ],
+     "confirmed": true
+    },
+    "26": {
+     "line": [
+      45.1,
+      29.2,
+      56.2,
+      37.7
+     ],
+     "confirmed": true
+    },
+    "27": {
+     "line": [
+      46,
+      29.1,
+      56.6,
+      37.9
+     ],
+     "confirmed": true
+    },
+    "28": {
+     "line": [
+      46.5,
+      29,
+      56.8,
+      38
+     ],
+     "confirmed": true
+    },
+    "29": {
+     "line": [
+      47.3,
+      29,
+      57.4,
+      38
+     ],
+     "confirmed": true
+    },
+    "30": {
+     "line": [
+      47.7,
+      29,
+      57.7,
+      38
+     ],
+     "confirmed": true
+    },
+    "31": {
+     "line": [
+      48,
+      29,
+      58,
+      38
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wminifd": {
+   "lines": {
+    "0": {
+     "line": [
+      33,
+      39,
+      45,
+      35
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      33,
+      39,
+      45,
+      35
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      33,
+      39,
+      45,
+      35
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      34,
+      39,
+      46,
+      35
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      34,
+      38,
+      46,
+      34
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      34,
+      38,
+      46,
+      34
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      34,
+      38,
+      46,
+      34
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      35,
+      38,
+      47,
+      34
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      35,
+      38,
+      47,
+      34
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      35,
+      37,
+      48,
+      34
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      35,
+      37,
+      48,
+      34
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      36,
+      35.5,
+      49,
+      34
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      36.5,
+      34.7,
+      49.5,
+      34
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      37.8,
+      33.5,
+      51.3,
+      35.1
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      38.9,
+      33,
+      52.5,
+      35.7
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      39.8,
+      32.7,
+      53.3,
+      36.2
+     ],
+     "confirmed": true
+    },
+    "16": {
+     "line": [
+      40.9,
+      32.6,
+      54.2,
+      36.6
+     ],
+     "confirmed": true
+    },
+    "17": {
+     "line": [
+      41.9,
+      32.3,
+      54.6,
+      36.8
+     ],
+     "confirmed": true
+    },
+    "18": {
+     "line": [
+      42.4,
+      32.1,
+      54.8,
+      37.9
+     ],
+     "confirmed": true
+    },
+    "19": {
+     "line": [
+      43.7,
+      32,
+      54.9,
+      38.5
+     ],
+     "confirmed": true
+    },
+    "20": {
+     "line": [
+      44.3,
+      32,
+      55,
+      38.8
+     ],
+     "confirmed": true
+    },
+    "21": {
+     "line": [
+      44.7,
+      32,
+      55,
+      38.9
+     ],
+     "confirmed": true
+    },
+    "22": {
+     "line": [
+      45.9,
+      32,
+      55,
+      39
+     ],
+     "confirmed": true
+    },
+    "23": {
+     "line": [
+      46.5,
+      32,
+      55,
+      39
+     ],
+     "confirmed": true
+    },
+    "24": {
+     "line": [
+      46.8,
+      32,
+      55,
+      39
+     ],
+     "confirmed": true
+    },
+    "25": {
+     "line": [
+      46.9,
+      32,
+      55,
+      39
+     ],
+     "confirmed": true
+    },
+    "26": {
+     "line": [
+      47,
+      32,
+      55,
+      39
+     ],
+     "confirmed": true
+    },
+    "27": {
+     "line": [
+      47,
+      32,
+      55,
+      39
+     ],
+     "confirmed": true
+    },
+    "28": {
+     "line": [
+      47,
+      32,
+      55,
+      39
+     ],
+     "confirmed": true
+    },
+    "29": {
+     "line": [
+      47,
+      32,
+      55,
+      39
+     ],
+     "confirmed": true
+    },
+    "30": {
+     "line": [
+      47,
+      32,
+      55,
+      39
+     ],
+     "confirmed": true
+    },
+    "31": {
+     "line": [
+      47,
+      32,
+      55,
+      39
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wminifu": {
+   "lines": {
+    "0": {
+     "line": [
+      33,
+      39,
+      48,
+      36
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      33.2,
+      38.7,
+      48,
+      36.2
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      33.6,
+      38.3,
+      48,
+      36.4
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      33.6,
+      38.3,
+      48,
+      36.4
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      33.6,
+      38.3,
+      48,
+      36.4
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      35.6,
+      36,
+      48.8,
+      36
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      35.6,
+      36,
+      48.8,
+      36
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      35.8,
+      36,
+      48.9,
+      36
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      36.7,
+      35.3,
+      49.7,
+      35.3
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      36.7,
+      35.3,
+      49.7,
+      35.3
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      37.5,
+      33.9,
+      50.6,
+      36.3
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      37.5,
+      33.9,
+      50.6,
+      36.3
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      38.6,
+      32.5,
+      51.7,
+      36
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      38.6,
+      32.5,
+      51.7,
+      36
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      39.1,
+      31.7,
+      52.2,
+      36.4
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      39.1,
+      31.7,
+      52.2,
+      36.4
+     ],
+     "confirmed": true
+    },
+    "16": {
+     "line": [
+      39.1,
+      31.7,
+      52.2,
+      36.4
+     ],
+     "confirmed": true
+    },
+    "17": {
+     "line": [
+      39.7,
+      31.2,
+      52.8,
+      36.8
+     ],
+     "confirmed": true
+    },
+    "18": {
+     "line": [
+      40.1,
+      30.8,
+      53.2,
+      36.7
+     ],
+     "confirmed": true
+    },
+    "19": {
+     "line": [
+      40.1,
+      30.8,
+      53.2,
+      36.7
+     ],
+     "confirmed": true
+    },
+    "20": {
+     "line": [
+      41.3,
+      30.2,
+      54.3,
+      36.2
+     ],
+     "confirmed": true
+    },
+    "21": {
+     "line": [
+      43.4,
+      30,
+      55.5,
+      37.3
+     ],
+     "confirmed": true
+    },
+    "22": {
+     "line": [
+      43.4,
+      30,
+      55.5,
+      37.3
+     ],
+     "confirmed": true
+    },
+    "23": {
+     "line": [
+      44.3,
+      29.5,
+      56.4,
+      37.3
+     ],
+     "confirmed": true
+    },
+    "24": {
+     "line": [
+      44.3,
+      29.5,
+      56.4,
+      37.3
+     ],
+     "confirmed": true
+    },
+    "25": {
+     "line": [
+      45.1,
+      29.2,
+      56.2,
+      37.7
+     ],
+     "confirmed": true
+    },
+    "26": {
+     "line": [
+      45.1,
+      29.2,
+      56.2,
+      37.7
+     ],
+     "confirmed": true
+    },
+    "27": {
+     "line": [
+      46.5,
+      29,
+      56.8,
+      38
+     ],
+     "confirmed": true
+    },
+    "28": {
+     "line": [
+      46.5,
+      29,
+      56.8,
+      38
+     ],
+     "confirmed": true
+    },
+    "29": {
+     "line": [
+      47.7,
+      29,
+      57.7,
+      38
+     ],
+     "confirmed": true
+    },
+    "30": {
+     "line": [
+      47.7,
+      29,
+      57.7,
+      38
+     ],
+     "confirmed": true
+    },
+    "31": {
+     "line": [
+      48,
+      29,
+      58,
+      38
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "waxelk2": {
+   "lines": {
+    "0": {
+     "line": [
+      41,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      41,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      41,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      42.9,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      42.9,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      42.9,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      42.9,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      42.9,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      42.9,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      42.9,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      42.9,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      43.9,
+      43,
+      61,
+      43
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      43.9,
+      43,
+      61,
+      43
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      43.9,
+      43,
+      61,
+      43
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      43.9,
+      43,
+      61,
+      43
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      44.4,
+      42.5,
+      61,
+      43.5
+     ],
+     "confirmed": true
+    },
+    "16": {
+     "line": [
+      45,
+      42,
+      61,
+      44
+     ],
+     "confirmed": true
+    },
+    "17": {
+     "line": [
+      45,
+      42,
+      61,
+      44
+     ],
+     "confirmed": true
+    },
+    "18": {
+     "line": [
+      45,
+      42,
+      61,
+      44
+     ],
+     "confirmed": true
+    },
+    "19": {
+     "line": [
+      45,
+      42,
+      61,
+      44
+     ],
+     "confirmed": true
+    },
+    "20": {
+     "line": [
+      45,
+      42,
+      61,
+      44
+     ],
+     "confirmed": true
+    },
+    "21": {
+     "line": [
+      45,
+      42,
+      61,
+      44
+     ],
+     "confirmed": true
+    },
+    "22": {
+     "line": [
+      45,
+      42,
+      61,
+      44
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wselectu": {
+   "lines": {
+    "0": {
+     "line": [
+      21,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      21,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      21,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      21,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      21,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      21,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      21,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      21,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      21,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      21,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      21,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      21,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      21,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      21,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      21,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      21,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wkami2": {
+   "lines": {
+    "0": {
+     "line": [
+      18,
+      12,
+      32,
+      16
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      18,
+      12,
+      32,
+      16
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      18,
+      12,
+      32,
+      16
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      17,
+      13,
+      32,
+      16
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      17,
+      13,
+      32,
+      16
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wfirbl2": {
+   "lines": {
+    "0": {
+     "line": [
+      26,
+      10,
+      37,
+      17
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      21,
+      12,
+      34,
+      15
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      16,
+      15,
+      28,
+      13
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      16,
+      15,
+      28,
+      13
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      17,
+      15,
+      29,
+      13
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      17,
+      15,
+      29,
+      13
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      17,
+      16,
+      29,
+      14
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      15,
+      26,
+      31,
+      26
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      17,
+      23,
+      33,
+      23
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      20,
+      33,
+      20
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      20,
+      22,
+      33,
+      20
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      20,
+      22,
+      33,
+      20
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wfirbl2d": {
+   "lines": {
+    "0": {
+     "line": [
+      26,
+      10,
+      37,
+      17
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      21,
+      12,
+      34,
+      15
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      16,
+      15,
+      28,
+      13
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      16,
+      15,
+      28,
+      13
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      17,
+      15,
+      29,
+      13
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      17,
+      15,
+      29,
+      13
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      17,
+      16,
+      29,
+      14
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      15,
+      26,
+      31,
+      26
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      17,
+      23,
+      33,
+      23
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      20,
+      33,
+      20
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      20,
+      22,
+      33,
+      20
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      20,
+      22,
+      33,
+      20
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wfirbl2u": {
+   "lines": {
+    "0": {
+     "line": [
+      26,
+      10,
+      37,
+      17
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      21,
+      12,
+      34,
+      15
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      16,
+      15,
+      28,
+      13
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      16,
+      15,
+      28,
+      13
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      17,
+      15,
+      29,
+      13
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      17,
+      15,
+      29,
+      13
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      17,
+      16,
+      29,
+      14
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      15,
+      26,
+      31,
+      26
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      17,
+      23,
+      33,
+      23
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      20,
+      33,
+      20
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      20,
+      22,
+      33,
+      20
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      20,
+      22,
+      33,
+      20
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wprdbak": {
+   "lines": {
+    "0": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wprdbakd": {
+   "lines": {
+    "0": {
+     "line": [
+      20,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      20,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      20,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wprdbaku": {
+   "lines": {
+    "0": {
+     "line": [
+      20,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      20,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      20,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      20.1,
+      19,
+      34.9,
+      21
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wprdbk2": {
+   "lines": {
+    "0": {
+     "line": [
+      18,
+      20,
+      33,
+      20
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      18,
+      20,
+      33,
+      20
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wprdbk2d": {
+   "lines": {
+    "0": {
+     "line": [
+      18,
+      20,
+      33,
+      20
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      18,
+      20,
+      33,
+      20
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      20,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      20,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      20,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      20,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wprdbk2u": {
+   "lines": {
+    "0": {
+     "line": [
+      18,
+      20,
+      33,
+      20
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      20,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      20,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      20,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      20,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      20,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      20.1,
+      19,
+      34.9,
+      21
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wkamlnk": {
+   "lines": {
+    "0": {
+     "line": [
+      17,
+      21,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      18,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      18,
+      18,
+      34,
+      18
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      18,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      14,
+      23,
+      36,
+      23
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      5,
+      27,
+      40,
+      27
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      3,
+      27,
+      41,
+      27
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      8,
+      27,
+      36,
+      27
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      12,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wkamlnkd": {
+   "lines": {
+    "0": {
+     "line": [
+      17,
+      21,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      18,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      18,
+      18,
+      34,
+      18
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      18,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      14,
+      23,
+      36,
+      23
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      5,
+      27,
+      40,
+      27
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      3,
+      27,
+      41,
+      27
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      8,
+      27,
+      36,
+      27
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      12,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wkamlnku": {
+   "lines": {
+    "0": {
+     "line": [
+      17,
+      21,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      18,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      18,
+      18,
+      34,
+      18
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      18,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      14,
+      23,
+      36,
+      23
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      5,
+      27,
+      40,
+      27
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      3,
+      27,
+      41,
+      27
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      8,
+      27,
+      36,
+      27
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      12,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wsvblnk": {
+   "lines": {
+    "0": {
+     "line": [
+      21,
+      20,
+      31,
+      20
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      21,
+      20,
+      31,
+      20
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      21,
+      20,
+      31,
+      20
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      21,
+      20,
+      31,
+      20
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      21,
+      20,
+      31,
+      20
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      21,
+      20,
+      31,
+      20
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      21,
+      20,
+      31,
+      20
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      21,
+      20,
+      31,
+      20
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      21,
+      20,
+      31,
+      20
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      21,
+      20,
+      31,
+      20
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wbowf": {
+   "lines": {
+    "0": {
+     "line": [
+      19,
+      25,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      19,
+      24.8,
+      33.1,
+      21.1
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      19,
+      24.5,
+      33.1,
+      21.2
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      19,
+      24.1,
+      33.1,
+      21.4
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      19.1,
+      23.2,
+      33.1,
+      21.8
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      19.2,
+      22.5,
+      33.2,
+      22.5
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      19.3,
+      22,
+      33.4,
+      22
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      19.5,
+      22,
+      33.7,
+      22
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      20.1,
+      22,
+      34.4,
+      22.1
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      20.3,
+      21.9,
+      34.7,
+      22.3
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      20.7,
+      21.8,
+      35.3,
+      22.7
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      21.4,
+      21.5,
+      36.6,
+      23.5
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      22.2,
+      21.2,
+      37.3,
+      24.3
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      23.1,
+      21.1,
+      38.2,
+      24.6
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      23.5,
+      20.5,
+      38.6,
+      24.3
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      24,
+      20,
+      39,
+      24
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wbowfd": {
+   "lines": {
+    "0": {
+     "line": [
+      19,
+      25,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      19,
+      24.8,
+      33.1,
+      21.1
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      19.1,
+      23.2,
+      33.1,
+      21.8
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      19.1,
+      23.2,
+      33.1,
+      21.8
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      19.1,
+      23.2,
+      33.1,
+      21.8
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      19.1,
+      23.2,
+      33.1,
+      21.8
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      19.3,
+      22,
+      33.4,
+      22
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      19.5,
+      22,
+      33.7,
+      22
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      20.1,
+      22,
+      34.4,
+      22.1
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      20.3,
+      21.9,
+      34.7,
+      22.3
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      20.7,
+      21.8,
+      35.3,
+      22.7
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      21.4,
+      21.5,
+      36.6,
+      23.5
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      22.2,
+      21.2,
+      37.3,
+      24.3
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      23.1,
+      21.1,
+      38.2,
+      24.6
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      23.5,
+      20.5,
+      38.6,
+      24.3
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      24,
+      20,
+      39,
+      24
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wbowfu": {
+   "lines": {
+    "0": {
+     "line": [
+      19,
+      25,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      19,
+      24.8,
+      33.1,
+      21.1
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      19,
+      24.5,
+      33.1,
+      21.2
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      19,
+      24.1,
+      33.1,
+      21.4
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      19.1,
+      23.2,
+      33.1,
+      21.8
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      19.2,
+      22.5,
+      33.2,
+      22.5
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      19.3,
+      22,
+      33.4,
+      22
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      19.5,
+      22,
+      33.7,
+      22
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      20.1,
+      22,
+      34.4,
+      22.1
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      20.3,
+      21.9,
+      34.7,
+      22.3
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      20.7,
+      21.8,
+      35.3,
+      22.7
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      21.4,
+      21.5,
+      36.6,
+      23.5
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      22.2,
+      21.2,
+      37.3,
+      24.3
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      23.1,
+      21.1,
+      38.2,
+      24.6
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      23.5,
+      20.5,
+      38.6,
+      24.3
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      24,
+      20,
+      39,
+      24
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wkambmr": {
+   "lines": {
+    "0": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      18,
+      23,
+      35,
+      23
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      17,
+      24,
+      35,
+      24
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      17,
+      23,
+      35,
+      23
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      17,
+      22,
+      35,
+      22
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      16,
+      20,
+      36,
+      20
+     ],
+     "confirmed": true
+    },
+    "16": {
+     "line": [
+      16,
+      16,
+      37,
+      16
+     ],
+     "confirmed": true
+    },
+    "17": {
+     "line": [
+      14,
+      12,
+      36,
+      12
+     ],
+     "confirmed": true
+    },
+    "18": {
+     "line": [
+      15,
+      11,
+      37,
+      11
+     ],
+     "confirmed": true
+    },
+    "19": {
+     "line": [
+      15,
+      10,
+      37,
+      10
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wkambmrd": {
+   "lines": {
+    "0": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      18,
+      23,
+      35,
+      23
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      17,
+      24,
+      35,
+      24
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      17,
+      23,
+      35,
+      23
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      17,
+      22,
+      35,
+      22
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      16,
+      20,
+      36,
+      20
+     ],
+     "confirmed": true
+    },
+    "16": {
+     "line": [
+      16,
+      16,
+      37,
+      16
+     ],
+     "confirmed": true
+    },
+    "17": {
+     "line": [
+      14,
+      12,
+      36,
+      12
+     ],
+     "confirmed": true
+    },
+    "18": {
+     "line": [
+      15,
+      11,
+      37,
+      11
+     ],
+     "confirmed": true
+    },
+    "19": {
+     "line": [
+      15,
+      10,
+      37,
+      10
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wkambmru": {
+   "lines": {
+    "0": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      19,
+      21,
+      34,
+      21
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      18,
+      23,
+      35,
+      23
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      17,
+      24,
+      35,
+      24
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      17,
+      23,
+      35,
+      23
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      17,
+      22,
+      35,
+      22
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      16,
+      20,
+      36,
+      20
+     ],
+     "confirmed": true
+    },
+    "16": {
+     "line": [
+      16,
+      16,
+      37,
+      16
+     ],
+     "confirmed": true
+    },
+    "17": {
+     "line": [
+      14,
+      12,
+      36,
+      12
+     ],
+     "confirmed": true
+    },
+    "18": {
+     "line": [
+      15,
+      11,
+      37,
+      11
+     ],
+     "confirmed": true
+    },
+    "19": {
+     "line": [
+      15,
+      10,
+      37,
+      10
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wbowbk2": {
+   "lines": {
+    "0": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wbowbk2d": {
+   "lines": {
+    "0": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wbowbk2u": {
+   "lines": {
+    "0": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      20,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wbowpu": {
+   "lines": {
+    "0": {
+     "line": [
+      20,
+      24,
+      32,
+      20
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      19.9,
+      23.9,
+      32.1,
+      20
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      19.8,
+      23.8,
+      32.1,
+      20
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      19.6,
+      23.5,
+      32.2,
+      20.1
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      19.3,
+      23,
+      32.4,
+      20.3
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      19.2,
+      22.5,
+      32.8,
+      20.7
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      19.5,
+      22,
+      33.6,
+      21.5
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      20,
+      22,
+      34.1,
+      22
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      20,
+      21.9,
+      34.2,
+      22
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      20.1,
+      21.8,
+      34.4,
+      22.1
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      20.3,
+      21.6,
+      34.7,
+      22.2
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      20.7,
+      21.1,
+      35.3,
+      22.4
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      21.4,
+      20.1,
+      36.6,
+      22.9
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      22.2,
+      19.1,
+      37.8,
+      23.4
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      22.6,
+      18.6,
+      38.4,
+      23.7
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      23,
+      18,
+      39,
+      24
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wpnctop": {
+   "lines": {
+    "0": {
+     "line": [
+      24,
+      13,
+      34,
+      14
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      19,
+      14,
+      34,
+      14
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      22,
+      12,
+      36,
+      15
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      24,
+      9,
+      37,
+      18
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      24,
+      9,
+      37,
+      18
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      24,
+      9,
+      37,
+      18
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      22,
+      10,
+      35,
+      17
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      20,
+      12,
+      35,
+      14
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      20,
+      12,
+      35,
+      14
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      20,
+      13,
+      33,
+      13
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      20,
+      14,
+      33,
+      14
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      20,
+      14,
+      33,
+      14
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      20,
+      14,
+      33,
+      14
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wsellnk": {
+   "lines": {
+    "0": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      20,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      20,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      21,
+      20,
+      36,
+      20
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      21,
+      20,
+      36,
+      20
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      21,
+      20,
+      36,
+      20
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      21,
+      20,
+      36,
+      20
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      21,
+      20,
+      36,
+      20
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      21,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      21,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wsellnkd": {
+   "lines": {
+    "0": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      20,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      20,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      21,
+      20,
+      36,
+      20
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      21,
+      20,
+      36,
+      20
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      21,
+      20,
+      36,
+      20
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      21,
+      20,
+      36,
+      20
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      21,
+      20,
+      36,
+      20
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      21,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      21,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wsellnku": {
+   "lines": {
+    "0": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      19,
+      20,
+      34,
+      20
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      20,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      20,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      21,
+      20,
+      36,
+      20
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      21,
+      20,
+      36,
+      20
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      21,
+      20,
+      36,
+      20
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      21,
+      20,
+      36,
+      20
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      21,
+      20,
+      36,
+      20
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      21,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      21,
+      20,
+      35,
+      20
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wfirair": {
+   "lines": {
+    "0": {
+     "line": [
+      27,
+      10,
+      37,
+      16
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      21,
+      11,
+      35,
+      14
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      16,
+      14,
+      29,
+      12
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      16.5,
+      13.5,
+      30.5,
+      12
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      17,
+      13,
+      32,
+      12
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      20,
+      13,
+      31,
+      13
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      21,
+      13,
+      32,
+      13
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      21,
+      14,
+      32,
+      14
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      21,
+      15,
+      32,
+      15
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      21,
+      15,
+      32,
+      15
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      21,
+      15,
+      32,
+      15
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wkamjmp": {
+   "lines": {
+    "0": {
+     "line": [
+      20,
+      15,
+      33,
+      13
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      20,
+      15,
+      33,
+      13
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      20,
+      15,
+      33,
+      13
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      20,
+      15,
+      33,
+      13
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      20,
+      15,
+      33,
+      13
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      20,
+      15,
+      33,
+      13
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      18,
+      15,
+      34,
+      15
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      18,
+      16,
+      34,
+      16
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      18,
+      16,
+      34,
+      16
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      18,
+      16,
+      34,
+      16
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      18,
+      16,
+      34,
+      16
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wbatbk2d": {
+   "lines": {
+    "0": {
+     "line": [
+      21,
+      18,
+      36,
+      18
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      21,
+      18,
+      36,
+      18
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      21,
+      18,
+      36,
+      18
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      21,
+      18,
+      36,
+      18
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      21,
+      18,
+      36,
+      18
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      21,
+      18,
+      36,
+      18
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      21,
+      19,
+      36,
+      19
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      21,
+      19,
+      36,
+      19
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      21,
+      20,
+      36,
+      20
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      21,
+      20,
+      36,
+      20
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wbatbk2u": {
+   "lines": {
+    "0": {
+     "line": [
+      23.1,
+      18.6,
+      36.9,
+      21.4
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      23.1,
+      18.6,
+      36.9,
+      21.4
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      23.1,
+      18.6,
+      36.9,
+      21.4
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      22.1,
+      17.6,
+      35.9,
+      20.4
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      22.1,
+      17.6,
+      35.9,
+      20.4
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      23.1,
+      17.6,
+      36.9,
+      20.4
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      23.1,
+      16.6,
+      36.9,
+      19.4
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      23.1,
+      17.6,
+      36.9,
+      20.4
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      23.1,
+      18.6,
+      36.9,
+      21.4
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      23.1,
+      18.6,
+      37,
+      22
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wjapbak": {
+   "lines": {
+    "0": {
+     "line": [
+      16,
+      28,
+      35,
+      27
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      16,
+      27,
+      35,
+      26
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      16,
+      27,
+      35,
+      26
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      16,
+      26,
+      35,
+      25
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      16,
+      25,
+      35,
+      24
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      16,
+      24,
+      35,
+      23
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      16,
+      23,
+      35,
+      22
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      16,
+      22,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      16,
+      22,
+      35,
+      21
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wjapbakd": {
+   "lines": {
+    "0": {
+     "line": [
+      16,
+      28,
+      35,
+      27
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      16,
+      27,
+      35,
+      26
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      16,
+      27,
+      35,
+      26
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      16,
+      26,
+      35,
+      25
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      16,
+      25,
+      35,
+      24
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      16,
+      24,
+      35,
+      23
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      16,
+      23,
+      35,
+      22
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      16,
+      22,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      16,
+      22,
+      35,
+      21
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wjapbaku": {
+   "lines": {
+    "0": {
+     "line": [
+      16,
+      28,
+      35,
+      27
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      16,
+      27,
+      35,
+      26
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      16,
+      27,
+      35,
+      26
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      16,
+      26,
+      35,
+      25
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      16,
+      25,
+      35,
+      24
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      16,
+      24,
+      35,
+      23
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      16,
+      23,
+      35,
+      22
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      16,
+      22,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      16,
+      22,
+      35,
+      21
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wpnclnk": {
+   "lines": {
+    "0": {
+     "line": [
+      17,
+      22,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      17,
+      22,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      17,
+      22,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      17,
+      23,
+      35,
+      22
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      16,
+      25,
+      34,
+      24
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      16,
+      26,
+      34,
+      25
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      15.5,
+      26.5,
+      33.5,
+      25.5
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      15,
+      27,
+      33,
+      26
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      15,
+      28,
+      33,
+      27
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wpnclnkd": {
+   "lines": {
+    "0": {
+     "line": [
+      17,
+      22,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      17,
+      22,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      17,
+      22,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      17,
+      23,
+      35,
+      22
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      16,
+      25,
+      34,
+      24
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      16,
+      26,
+      34,
+      25
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      15.5,
+      26.5,
+      33.5,
+      25.5
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      15,
+      27,
+      33,
+      26
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      15,
+      28,
+      33,
+      27
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wpnclnku": {
+   "lines": {
+    "0": {
+     "line": [
+      17,
+      22,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      17,
+      22,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      17,
+      22,
+      35,
+      21
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      17,
+      23,
+      35,
+      22
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      16,
+      25,
+      34,
+      24
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      16,
+      26,
+      34,
+      25
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      15.5,
+      26.5,
+      33.5,
+      25.5
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      15,
+      27,
+      33,
+      26
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      15,
+      28,
+      33,
+      27
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wpncbak": {
+   "lines": {
+    "0": {
+     "line": [
+      17,
+      28,
+      32,
+      27
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      17,
+      27,
+      32,
+      26
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      18,
+      26,
+      33,
+      25
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      18,
+      24.5,
+      33,
+      23.5
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      18.5,
+      23.2,
+      33,
+      22.8
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      19,
+      22,
+      33,
+      22
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      19,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      19,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wpncbakd": {
+   "lines": {
+    "0": {
+     "line": [
+      17,
+      28,
+      32,
+      27
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      17,
+      27,
+      32,
+      26
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      17,
+      27,
+      32,
+      26
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      18,
+      26,
+      33,
+      25
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      18,
+      24.5,
+      33,
+      23.5
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      18.5,
+      23.2,
+      33,
+      22.8
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      19,
+      22,
+      33,
+      22
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      19,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wpncbaku": {
+   "lines": {
+    "0": {
+     "line": [
+      17,
+      28,
+      32,
+      27
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      17,
+      27,
+      32,
+      26
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      17,
+      27,
+      32,
+      26
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      18,
+      26,
+      33,
+      25
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      18,
+      24.5,
+      33,
+      23.5
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      18.5,
+      23.2,
+      33,
+      22.8
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      19,
+      22,
+      33,
+      22
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      19,
+      21,
+      33,
+      21
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wkami1": {
+   "lines": {
+    "0": {
+     "line": [
+      36,
+      8,
+      43,
+      18
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      36,
+      8,
+      43,
+      18
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      36,
+      8,
+      43,
+      18
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      35,
+      8,
+      42,
+      18
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      35,
+      8,
+      42,
+      18
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wkami3": {
+   "lines": {
+    "0": {
+     "line": [
+      7,
+      25,
+      19,
+      16
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      7,
+      25,
+      19,
+      16
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      7,
+      26,
+      19,
+      16
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      7,
+      26,
+      19,
+      16
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      7,
+      26,
+      19,
+      16
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "wkami5": {
+   "lines": {
+    "0": {
+     "line": [
+      25.2,
+      51.5,
+      14.8,
+      36.5
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      25.2,
+      51.5,
+      14.8,
+      36.5
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      25.2,
+      51.5,
+      14.8,
+      36.5
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      26.2,
+      51.5,
+      15.8,
+      36.5
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      26.2,
+      51.5,
+      15.8,
+      36.5
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "waxelk2d": {
+   "lines": {
+    "0": {
+     "line": [
+      41,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      41,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      41,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      42.9,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      42.9,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      42.9,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      42.9,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      42.9,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      42.9,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      42.9,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      42.9,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      43.9,
+      43,
+      61,
+      43
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      43.9,
+      43,
+      61,
+      43
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      43.9,
+      43,
+      61,
+      43
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      43.9,
+      43,
+      61,
+      43
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      44.4,
+      42.5,
+      61,
+      43.5
+     ],
+     "confirmed": true
+    },
+    "16": {
+     "line": [
+      45,
+      42,
+      61,
+      44
+     ],
+     "confirmed": true
+    },
+    "17": {
+     "line": [
+      45,
+      42,
+      61,
+      44
+     ],
+     "confirmed": true
+    },
+    "18": {
+     "line": [
+      45,
+      42,
+      61,
+      44
+     ],
+     "confirmed": true
+    },
+    "19": {
+     "line": [
+      45,
+      42,
+      61,
+      44
+     ],
+     "confirmed": true
+    },
+    "20": {
+     "line": [
+      45,
+      42,
+      61,
+      44
+     ],
+     "confirmed": true
+    },
+    "21": {
+     "line": [
+      45,
+      42,
+      61,
+      44
+     ],
+     "confirmed": true
+    },
+    "22": {
+     "line": [
+      45,
+      42,
+      61,
+      44
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "waxelk2u": {
+   "lines": {
+    "0": {
+     "line": [
+      41,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      41,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      41,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      42.9,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      42.9,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      42.9,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      42.9,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      42.9,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      42.9,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      42.9,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      42.9,
+      43,
+      60,
+      43
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      43.9,
+      43,
+      61,
+      43
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      43.9,
+      43,
+      61,
+      43
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      43.9,
+      43,
+      61,
+      43
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      43.9,
+      43,
+      61,
+      43
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      44.4,
+      42.5,
+      61,
+      43.5
+     ],
+     "confirmed": true
+    },
+    "16": {
+     "line": [
+      45,
+      42,
+      61,
+      44
+     ],
+     "confirmed": true
+    },
+    "17": {
+     "line": [
+      45,
+      42,
+      61,
+      44
+     ],
+     "confirmed": true
+    },
+    "18": {
+     "line": [
+      45,
+      42,
+      61,
+      44
+     ],
+     "confirmed": true
+    },
+    "19": {
+     "line": [
+      45,
+      42,
+      61,
+      44
+     ],
+     "confirmed": true
+    },
+    "20": {
+     "line": [
+      45,
+      42,
+      61,
+      44
+     ],
+     "confirmed": true
+    },
+    "21": {
+     "line": [
+      45,
+      42,
+      61,
+      44
+     ],
+     "confirmed": true
+    },
+    "22": {
+     "line": [
+      45,
+      42,
+      61,
+      44
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "waxebak": {
+   "lines": {
+    "0": {
+     "line": [
+      39,
+      46,
+      54,
+      39
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      38,
+      42,
+      54,
+      42
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      39,
+      46,
+      53,
+      41
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      39,
+      44,
+      56,
+      44
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      38.9,
+      45.6,
+      55.1,
+      43.4
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      39,
+      47,
+      54.1,
+      43
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      39,
+      46.9,
+      54.1,
+      43
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      39.1,
+      46.8,
+      54.2,
+      43
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      39.2,
+      46.6,
+      54.4,
+      43.1
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      39.5,
+      46.1,
+      54.8,
+      43.2
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      40.1,
+      45.2,
+      55.5,
+      43.4
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      40.2,
+      44.4,
+      55.9,
+      42.9
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      40.5,
+      43.8,
+      56.8,
+      42.9
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      41,
+      43.5,
+      57.5,
+      42.9
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      41,
+      43,
+      58,
+      42.8
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      41,
+      43,
+      58,
+      42.5
+     ],
+     "confirmed": true
+    },
+    "16": {
+     "line": [
+      41,
+      43,
+      58,
+      42
+     ],
+     "confirmed": true
+    },
+    "17": {
+     "line": [
+      41,
+      43,
+      58,
+      41
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "waxebakd": {
+   "lines": {
+    "0": {
+     "line": [
+      39,
+      46,
+      54,
+      39
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      38,
+      42,
+      54,
+      42
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      39,
+      46,
+      53,
+      41
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      39,
+      44,
+      56,
+      44
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      38.9,
+      45.6,
+      55.1,
+      43.4
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      39,
+      47,
+      54.1,
+      43
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      39,
+      46.9,
+      54.1,
+      43
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      39.1,
+      46.8,
+      54.2,
+      43
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      39.2,
+      46.6,
+      54.4,
+      43.1
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      39.5,
+      46.1,
+      54.8,
+      43.2
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      40.1,
+      45.2,
+      55.5,
+      43.4
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      40.2,
+      44.4,
+      55.9,
+      42.9
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      40.5,
+      43.8,
+      56.8,
+      42.9
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      41,
+      43.5,
+      57.5,
+      42.9
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      41,
+      43,
+      58,
+      42.8
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      41,
+      43,
+      58,
+      42.5
+     ],
+     "confirmed": true
+    },
+    "16": {
+     "line": [
+      41,
+      43,
+      58,
+      42
+     ],
+     "confirmed": true
+    },
+    "17": {
+     "line": [
+      41,
+      43,
+      58,
+      41
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "waxebaku": {
+   "lines": {
+    "0": {
+     "line": [
+      39,
+      46,
+      54,
+      39
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      38,
+      42,
+      54,
+      42
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      39,
+      46,
+      53,
+      41
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      39,
+      44,
+      56,
+      44
+     ],
+     "confirmed": true
+    },
+    "4": {
+     "line": [
+      38.9,
+      45.6,
+      55.1,
+      43.4
+     ],
+     "confirmed": true
+    },
+    "5": {
+     "line": [
+      39,
+      47,
+      54.1,
+      43
+     ],
+     "confirmed": true
+    },
+    "6": {
+     "line": [
+      39,
+      46.9,
+      54.1,
+      43
+     ],
+     "confirmed": true
+    },
+    "7": {
+     "line": [
+      39.1,
+      46.8,
+      54.2,
+      43
+     ],
+     "confirmed": true
+    },
+    "8": {
+     "line": [
+      39.2,
+      46.6,
+      54.4,
+      43.1
+     ],
+     "confirmed": true
+    },
+    "9": {
+     "line": [
+      39.5,
+      46.1,
+      54.8,
+      43.2
+     ],
+     "confirmed": true
+    },
+    "10": {
+     "line": [
+      40.1,
+      45.2,
+      55.5,
+      43.4
+     ],
+     "confirmed": true
+    },
+    "11": {
+     "line": [
+      40.2,
+      44.4,
+      55.9,
+      42.9
+     ],
+     "confirmed": true
+    },
+    "12": {
+     "line": [
+      40.5,
+      43.8,
+      56.8,
+      42.9
+     ],
+     "confirmed": true
+    },
+    "13": {
+     "line": [
+      41,
+      43.5,
+      57.5,
+      42.9
+     ],
+     "confirmed": true
+    },
+    "14": {
+     "line": [
+      41,
+      43,
+      58,
+      42.8
+     ],
+     "confirmed": true
+    },
+    "15": {
+     "line": [
+      41,
+      43,
+      58,
+      42.5
+     ],
+     "confirmed": true
+    },
+    "16": {
+     "line": [
+      41,
+      43,
+      58,
+      42
+     ],
+     "confirmed": true
+    },
+    "17": {
+     "line": [
+      41,
+      43,
+      58,
+      41
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "waxeswn": {
+   "lines": {
+    "0": {
+     "line": [
+      45,
+      41,
+      58,
+      44
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      45,
+      41,
+      58,
+      44
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      40,
+      45,
+      56,
+      45
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      39,
+      47,
+      55,
+      47
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "waxeswnd": {
+   "lines": {
+    "0": {
+     "line": [
+      45,
+      41,
+      58,
+      44
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      45,
+      41,
+      58,
+      44
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      40,
+      45,
+      56,
+      45
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      39,
+      47,
+      55,
+      47
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
+   ]
+  },
+  "waxeswnu": {
+   "lines": {
+    "0": {
+     "line": [
+      45,
+      41,
+      58,
+      44
+     ],
+     "confirmed": true
+    },
+    "1": {
+     "line": [
+      45,
+      41,
+      58,
+      44
+     ],
+     "confirmed": true
+    },
+    "2": {
+     "line": [
+      40,
+      45,
+      56,
+      45
+     ],
+     "confirmed": true
+    },
+    "3": {
+     "line": [
+      39,
+      47,
+      55,
+      47
+     ],
+     "confirmed": true
+    }
+   },
+   "by": [
+    "aik-himself"
    ]
   }
  },
@@ -41566,8 +53847,730 @@
     "wjetfly4",
     1
    ]
+  ],
+  "whandf": [
+   [
+    "whandf",
+    1
+   ],
+   [
+    "whandg",
+    1
+   ]
+  ],
+  "whandfd": [
+   [
+    "whandfd",
+    1
+   ],
+   [
+    "whandgd",
+    1
+   ]
+  ],
+  "whandfu": [
+   [
+    "whandfu",
+    1
+   ],
+   [
+    "whandgu",
+    1
+   ]
+  ],
+  "wsvblnk": [
+   [
+    "wsvblnk",
+    1
+   ],
+   [
+    "wsvclnk",
+    1
+   ],
+   [
+    "wsvglnk",
+    1
+   ],
+   [
+    "wsvplnk",
+    1
+   ],
+   [
+    "wsvrlnk",
+    1
+   ],
+   [
+    "wsvylnk",
+    1
+   ]
+  ],
+  "wsknbak": [
+   [
+    "wsknbak",
+    1
+   ],
+   [
+    "wsknlnk",
+    -1
+   ],
+   [
+    "wwmn2bk",
+    1
+   ],
+   [
+    "wwmn2lk",
+    -1
+   ]
+  ],
+  "wsknbakd": [
+   [
+    "wsknbakd",
+    1
+   ],
+   [
+    "wsknlnkd",
+    -1
+   ],
+   [
+    "wwmn2bkd",
+    1
+   ],
+   [
+    "wwmn2lkd",
+    -1
+   ]
+  ],
+  "wsknbaku": [
+   [
+    "wsknbaku",
+    1
+   ],
+   [
+    "wsknlnku",
+    -1
+   ],
+   [
+    "wwmn2bku",
+    1
+   ],
+   [
+    "wwmn2lku",
+    -1
+   ]
+  ],
+  "wbowf": [
+   [
+    "wbowf",
+    1
+   ],
+   [
+    "wbowp",
+    1
+   ]
+  ],
+  "wbowfd": [
+   [
+    "wbowfd",
+    1
+   ],
+   [
+    "wbowpd",
+    1
+   ]
+  ],
+  "wminif": [
+   [
+    "wminif",
+    1
+   ]
+  ],
+  "wminifd": [
+   [
+    "wminifd",
+    1
+   ]
+  ],
+  "wminifu": [
+   [
+    "wminifu",
+    1
+   ]
+  ],
+  "wthrhgr": [
+   [
+    "wthrhgr",
+    1
+   ]
+  ],
+  "wthrhgrd": [
+   [
+    "wthrhgrd",
+    1
+   ]
+  ],
+  "wthrhgru": [
+   [
+    "wthrhgru",
+    1
+   ]
+  ],
+  "wfirbl1": [
+   [
+    "wfirbl1",
+    1
+   ]
+  ],
+  "wfirbl1d": [
+   [
+    "wfirbl1d",
+    1
+   ]
+  ],
+  "wfirbl1u": [
+   [
+    "wfirbl1u",
+    1
+   ]
+  ],
+  "waxelk2": [
+   [
+    "waxelk2",
+    1
+   ]
+  ],
+  "waxelk2d": [
+   [
+    "waxelk2d",
+    1
+   ]
+  ],
+  "waxelk2u": [
+   [
+    "waxelk2u",
+    1
+   ]
+  ],
+  "wbsbbak": [
+   [
+    "wbsbbak",
+    1
+   ],
+   [
+    "wbsblnk",
+    -1
+   ]
+  ],
+  "wbsbbakd": [
+   [
+    "wbsbbakd",
+    1
+   ],
+   [
+    "wbsblnkd",
+    -1
+   ]
+  ],
+  "wbsbbaku": [
+   [
+    "wbsbbaku",
+    1
+   ],
+   [
+    "wbsblnku",
+    -1
+   ]
+  ],
+  "wcowbak": [
+   [
+    "wcowbak",
+    1
+   ],
+   [
+    "wcowlnk",
+    -1
+   ]
+  ],
+  "wcowbakd": [
+   [
+    "wcowbakd",
+    1
+   ],
+   [
+    "wcowlnkd",
+    -1
+   ]
+  ],
+  "wcowbaku": [
+   [
+    "wcowbaku",
+    1
+   ],
+   [
+    "wcowlnku",
+    -1
+   ]
+  ],
+  "whgrbak": [
+   [
+    "whgrbak",
+    1
+   ],
+   [
+    "whgrlnk",
+    -1
+   ]
+  ],
+  "whgrbakd": [
+   [
+    "whgrbakd",
+    1
+   ],
+   [
+    "whgrlnkd",
+    -1
+   ]
+  ],
+  "whgrbaku": [
+   [
+    "whgrbaku",
+    1
+   ],
+   [
+    "whgrlnku",
+    -1
+   ]
+  ],
+  "wjetbak": [
+   [
+    "wjetbak",
+    1
+   ],
+   [
+    "wjetlnk",
+    -1
+   ]
+  ],
+  "wjetbakd": [
+   [
+    "wjetbakd",
+    1
+   ],
+   [
+    "wjetlnkd",
+    -1
+   ]
+  ],
+  "wjetbaku": [
+   [
+    "wjetbaku",
+    1
+   ],
+   [
+    "wjetlnku",
+    -1
+   ]
+  ],
+  "wkambmr": [
+   [
+    "wkambmr",
+    1
+   ]
+  ],
+  "wkambmrd": [
+   [
+    "wkambmrd",
+    1
+   ]
+  ],
+  "wkambmru": [
+   [
+    "wkambmru",
+    1
+   ]
+  ],
+  "wmgnbak": [
+   [
+    "wmgnbak",
+    1
+   ],
+   [
+    "wmgnlnk",
+    -1
+   ]
+  ],
+  "wbungee": [
+   [
+    "wbungee",
+    1
+   ]
+  ],
+  "waxebak": [
+   [
+    "waxebak",
+    1
+   ]
+  ],
+  "waxebakd": [
+   [
+    "waxebakd",
+    1
+   ]
+  ],
+  "waxebaku": [
+   [
+    "waxebaku",
+    1
+   ]
+  ],
+  "wicelnk": [
+   [
+    "wicelnk",
+    1
+   ]
+  ],
+  "wicelnkd": [
+   [
+    "wicelnkd",
+    1
+   ]
+  ],
+  "wicelnku": [
+   [
+    "wicelnku",
+    1
+   ]
+  ],
+  "wbowbk2": [
+   [
+    "wbowbk2",
+    1
+   ]
+  ],
+  "wbowbk2d": [
+   [
+    "wbowbk2d",
+    1
+   ]
+  ],
+  "wbowbk2u": [
+   [
+    "wbowbk2u",
+    1
+   ]
+  ],
+  "wbowfu": [
+   [
+    "wbowfu",
+    1
+   ]
+  ],
+  "wbowpu": [
+   [
+    "wbowpu",
+    1
+   ]
+  ],
+  "wselectu": [
+   [
+    "wselectu",
+    1
+   ]
+  ],
+  "wpbrtlk": [
+   [
+    "wpbrtlk",
+    1
+   ]
+  ],
+  "wpbrtlkd": [
+   [
+    "wpbrtlkd",
+    1
+   ]
+  ],
+  "wpbrtlku": [
+   [
+    "wpbrtlku",
+    1
+   ]
+  ],
+  "wpnctop": [
+   [
+    "wpnctop",
+    1
+   ]
+  ],
+  "wfirbl2": [
+   [
+    "wfirbl2",
+    1
+   ]
+  ],
+  "wfirbl2d": [
+   [
+    "wfirbl2d",
+    1
+   ]
+  ],
+  "wfirbl2u": [
+   [
+    "wfirbl2u",
+    1
+   ]
+  ],
+  "wprdbak": [
+   [
+    "wprdbak",
+    1
+   ],
+   [
+    "wprdlnk",
+    -1
+   ]
+  ],
+  "wprdbakd": [
+   [
+    "wprdbakd",
+    1
+   ],
+   [
+    "wprdlnkd",
+    -1
+   ]
+  ],
+  "wprdbaku": [
+   [
+    "wprdbaku",
+    1
+   ],
+   [
+    "wprdlnku",
+    -1
+   ]
+  ],
+  "wselbakd": [
+   [
+    "wselbakd",
+    1
+   ]
+  ],
+  "wselbaku": [
+   [
+    "wselbaku",
+    1
+   ]
+  ],
+  "wsellnk": [
+   [
+    "wsellnk",
+    1
+   ]
+  ],
+  "wsellnkd": [
+   [
+    "wsellnkd",
+    1
+   ]
+  ],
+  "wsellnku": [
+   [
+    "wsellnku",
+    1
+   ]
+  ],
+  "wfirair": [
+   [
+    "wfirair",
+    1
+   ]
+  ],
+  "wkamjmp": [
+   [
+    "wkamjmp",
+    1
+   ]
+  ],
+  "wbatbk2d": [
+   [
+    "wbatbk2d",
+    1
+   ]
+  ],
+  "wbatbk2u": [
+   [
+    "wbatbk2u",
+    1
+   ]
+  ],
+  "wprdbk2": [
+   [
+    "wprdbk2",
+    1
+   ]
+  ],
+  "wprdbk2d": [
+   [
+    "wprdbk2d",
+    1
+   ]
+  ],
+  "wprdbk2u": [
+   [
+    "wprdbk2u",
+    1
+   ]
+  ],
+  "wjapbak": [
+   [
+    "wjapbak",
+    1
+   ]
+  ],
+  "wjapbakd": [
+   [
+    "wjapbakd",
+    1
+   ]
+  ],
+  "wjapbaku": [
+   [
+    "wjapbaku",
+    1
+   ]
+  ],
+  "wkamlnk": [
+   [
+    "wkamlnk",
+    1
+   ]
+  ],
+  "wkamlnkd": [
+   [
+    "wkamlnkd",
+    1
+   ]
+  ],
+  "wkamlnku": [
+   [
+    "wkamlnku",
+    1
+   ]
+  ],
+  "wpnclnk": [
+   [
+    "wpnclnk",
+    1
+   ]
+  ],
+  "wpnclnkd": [
+   [
+    "wpnclnkd",
+    1
+   ]
+  ],
+  "wpnclnku": [
+   [
+    "wpnclnku",
+    1
+   ]
+  ],
+  "wpncbak": [
+   [
+    "wpncbak",
+    1
+   ]
+  ],
+  "wpncbakd": [
+   [
+    "wpncbakd",
+    1
+   ]
+  ],
+  "wpncbaku": [
+   [
+    "wpncbaku",
+    1
+   ]
+  ],
+  "wkami1": [
+   [
+    "wkami1",
+    1
+   ]
+  ],
+  "wkami2": [
+   [
+    "wkami2",
+    1
+   ]
+  ],
+  "wkami3": [
+   [
+    "wkami3",
+    1
+   ]
+  ],
+  "wkami4": [
+   [
+    "wkami4",
+    1
+   ]
+  ],
+  "wkami5": [
+   [
+    "wkami5",
+    1
+   ]
+  ],
+  "wprod": [
+   [
+    "wprod",
+    1
+   ]
+  ],
+  "wprodd": [
+   [
+    "wprodd",
+    1
+   ]
+  ],
+  "wprodu": [
+   [
+    "wprodu",
+    1
+   ]
+  ],
+  "waxeswn": [
+   [
+    "waxeswn",
+    1
+   ]
+  ],
+  "waxeswnd": [
+   [
+    "waxeswnd",
+    1
+   ]
+  ],
+  "waxeswnu": [
+   [
+    "waxeswnu",
+    1
+   ]
   ]
  },
  "sprites": {},
- "frames": {}
+ "frames": {
+  "wbatbk2u": {
+   "0": {
+    "line": [
+     23.1,
+     18.6,
+     36.9,
+     21.4
+    ],
+    "confirmed": true
+   }
+  }
+ }
 }

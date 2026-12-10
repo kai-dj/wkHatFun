@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.0-alpha – 2026-12-10
+
+- **Every worm sprite has hand-set hat lines now**: all 574 sprites / 9,425 frames, 297 animation
+  families – 92 of them new since 0.4.1 (axes, bows, baseball bat, cow, sheep, holy hand grenade,
+  fire punch, kamikaze, jetpack bits, selection/landing animations …). No more automatic guesses.
+  "Confirmed" still means *good enough for the beta*: hats can jitter here and there.
+- **Bungee fix**: depending on the swing direction the hat sat mirrored. The game draws the bungee
+  worm by *angle* (the frames cover ±45° around hanging upside down, bigger swings are the same frames
+  turned by 90°/180°) – the DLL now picks the frame and the turn like the game does.
+- Sprites the game plays backwards (e.g. putting a weapon away) now get the hat line of the frame
+  that is really shown.
+
+thx: WormForge (sprite flag "reverse", MIT) – the rest of the bungee riddle came out of WA.exe itself.
+
 ## 0.4.1-alpha – 2026-12-09
 
 Hat lines only – nothing else changed in the module, 0.4.0 keeps working (just with a shakier prod).

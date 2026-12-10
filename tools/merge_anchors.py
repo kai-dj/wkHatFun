@@ -14,6 +14,10 @@ exceptions. Merging works per family:
 Without --apply only a report is printed. With --apply anchors.json is rewritten (a backup
 anchors.json.bak-<date> is kept) and the author goes into each family's "by" list.
 
+Patches carry only lines, not the family's member sprites. Like the editor does on saving, the
+member list ("familyMembers": which sprites, played forwards or backwards) is taken from the
+current grouping in editor/data.js – without it, tools/coverage.py would not count the family.
+
 Hat lines are a matter of taste (worm animations are hand-drawn and ambiguous), so a conflict is
 never solved automatically.
 """
@@ -24,6 +28,13 @@ from datetime import date
 from pathlib import Path
 
 
+def editor_members():
+    """family id → [[sprite, direction], …] from editor/data.js ("window.X = {…};")."""
+    js = (Path(__file__).resolve().parent.parent / "editor" / "data.js").read_text()
+    data = json.loads(js.split("=", 1)[1].rstrip().rstrip(";"))
+    return {f["id"]: f["members"] for f in data["families"]}
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     apply = "--apply" in sys.argv
@@ -31,6 +42,7 @@ def main():
         sys.exit(__doc__)
     target = Path(args[0])
     anchors = json.loads(target.read_text())
+    members = editor_members()
     touched = set()                                   # families changed by a patch in this run
     report, taken = [], 0
     for pf in args[1:]:
@@ -59,10 +71,15 @@ def main():
             taken += 1
             if state is None:
                 fams.pop(fid, None)
+                anchors.get("familyMembers", {}).pop(fid, None)
                 report.append(f"reset    {fid} by {who}")
             else:
                 by = list(dict.fromkeys((fams.get(fid) or {}).get("by", []) + [who]))
                 fams[fid] = dict(state, by=by)
+                if fid in members:
+                    anchors.setdefault("familyMembers", {})[fid] = members[fid]
+                else:
+                    report.append(f"WARNING  {fid}: not a family in editor/data.js – no member list, check by hand")
                 n = sum(1 for l in state.get("lines", {}).values() if l.get("confirmed"))
                 report.append(f"take     {fid} by {who}: {len(state.get('lines', {}))} lines, {n} confirmed")
         for key in ("sprites", "frames"):

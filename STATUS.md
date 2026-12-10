@@ -1,8 +1,8 @@
-# Status – alpha (0.2.0-alpha)
+# Status – alpha (0.5.0-alpha)
 
 Short version: hats are drawn on worms in game, follow the worm through most animations, and can be
-assigned per team and per worm; other wkHatFun players in the lobby see your hats (hat sync). The hat *positions* are hand-placed for the animations you see most
-(~82 % of all worm frames). Eleven hats ship. Layering and masks are still missing.
+assigned per team and per worm; other wkHatFun players in the lobby see your hats (hat sync). The hat *positions* are hand-placed for every worm animation (since 0.5.0: all 9,425 frames).
+Eleven hats ship. Layering and masks are still missing.
 
 Tested only with W:A **3.8.1 (CD and Steam) under Wine/Proton on Linux**. Native Windows has not been
 tested yet; feedback there is very welcome.
@@ -32,8 +32,8 @@ tested yet; feedback there is very welcome.
       (hat file or player), in the game room and during a match. Block file tested; the commands not yet in a real network game.
 - [ ] Wildcards in team names.
 
-- [ ] **Hat lines for the remaining 129 sprites** (axes, bows, cow, bungee, fire punch, hand gun,
-      jetpack, kamikaze, minigun, …). They use automatic lines now and are often off.
+- [x] **Hat lines for all sprites** (0.5.0): the last 129 sprites (axes, bows, cow, bungee, fire punch,
+      kamikaze, …) were set by hand too.
 - [ ] **Hats jitter in places** – even where the lines were placed by hand with care. It is tedious
       pixel work over thousands of frames, and even the most worked-on animations are still rough in
       places. To do: sub-pixel points, smoothing, a second pass, `SnapToPixel=0/1` compared in game.
@@ -104,10 +104,10 @@ checked by a human (aik):
 | part | | notes |
 |---|---|---|
 | Concept and design (hat line, families, per-team/worm assignment, palette approach, file formats) | ✋ | aik's decisions; implemented with AI |
-| Hat lines in `anchors.json` – 445 sprites / 7,706 frames | ✋ | placed by aik in the editor; copy/interpolation helped, every family was looked at (aik's wrists can confirm). "Confirmed" means *good enough for the beta*, not pixel-perfect – hats can still jitter |
-| Hat lines for the other 129 sprites | 🤖 | automatic brow detection (calibrated against 48 frames aik marked by hand, median error 0.6 px) |
+| Hat lines in `anchors.json` – all 574 sprites / 9,425 frames | ✋ | placed by aik in the editor; copy/interpolation helped, every family was looked at (aik's wrists can confirm). "Confirmed" means *good enough for the beta*, not pixel-perfect – hats can still jitter |
+| Automatic hat-line suggestions (starting point in the editor) | 🤖 | automatic brow detection (calibrated against 48 frames aik marked by hand, median error 0.6 px) |
 | Animation families | 👀 | grouped automatically (`tools/families.py`), reviewed and corrected by aik while editing |
-| DLL (`dll/src/`) | ✅ | written with AI to aik's design; every line read and checked by aik (except the Ctrl+H hotkey, the hat sync `sync.cpp`, and the 0.4.0 hat folders / offsets / block list / `/hat`, added after the alpha: tested in game resp. in replays, code not yet reviewed). Behaviour also tested in game: assignment per team/worm, rotations (aiming, backflip, roll), breathing loop, own hat sprites and palette, the "hat flips when aiming up" fix |
+| DLL (`dll/src/`) | ✅ | written with AI to aik's design; every line read and checked by aik (except the Ctrl+H hotkey, the hat sync `sync.cpp`, the 0.4.0 hat folders / offsets / block list / `/hat`, and the 0.5.0 bungee / reverse frame choice, added after the alpha: tested in game resp. in replays, code not yet reviewed). Behaviour also tested in game: assignment per team/worm, rotations (aiming, backflip, roll), breathing loop, own hat sprites and palette, the "hat flips when aiming up" fix |
 | `HideHeadwear` + `masks.txt` / `tools/masks.py` | 🤖 | experimental, off by default; aik had a quick look |
 | Editor (`editor/`) | 🤖 | vibe-coded to aik's spec; used by aik for many hours of hat-line work, bugs found that way were fixed. Code not reviewed |
 | `tools/wadir.py`, `tools/waspr.py` | ✅ | read by aik, who had worked out Team17's sprite compression years ago, before LLMs; automatic round trip over all 770 game sprites (`tools/test_waspr.py`) |
