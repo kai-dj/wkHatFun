@@ -16,15 +16,19 @@
 //
 // The conversation (host H, client C)
 // -----------------------------------
-//   C joins          H → C  Hello  {version, protocol}      (3 s after the slot's first packet)
+//   C joins          C → H  Knock  {version}               (2 s after C is admitted, see g_knocked)
+//                   H → C  Hello  {version, protocol}
 //                   C → H  Info   {nick, version, teams, hats}
 //   H stores Info   H → C  Get    {hash}                   (for each hat file H doesn't have yet)
 //                   C → H  Data   {hash, part, parts, b64} (the .spr file in pieces)
 //                   H → all Table {players: [Info, …]}     (all players incl. the host itself)
 //   C reads Table   C → H  Get    {hash}                   (hat files C doesn't have)
 //                   H → C  Data   …                        (from its own files or its cache)
-// A client only ever talks after the host said Hello – so a game without wkHatFun on the host never
-// receives anything unknown from us. Received hat files are checked (size, hash, "SPR" header) and
+// The host only ever talks to a client that knocked – so a player without wkHatFun never receives
+// anything unknown from us (0.5.3: before, the host also greeted every quiet slot after 3 s, for
+// clients ≤ 0.5.1 that don't knock – a W:A without wkHatFun dropped out of the room on that Hello,
+// FoxHound's report 2026-12-18; WormForge saw the same: an unknown packet type drops the peer).
+// A client without a Hello from the host stays quiet apart from its one knock. Received hat files are checked (size, hash, "SPR" header) and
 // stored by hash only (wkHatFun\sync\<hash>.spr), never under a name another player chose.
 //
 // Whose hat wins? Your own wkHatFun-hats.ini always wins. Assignments from other players only fill
@@ -44,14 +48,18 @@
 
 #include "config.h"
 #include "json.hpp"
-#include "log.h"
 #include "MinHook.h"
-#include "scan.h"
 #include "version.h"
+#include "wk/hook.h"
+#include "wk/log.h"
+#include "wk/scan.h"
 
 using json = nlohmann::json;
 
 namespace wkhat {
+
+using wk::logf;
+using wk::scanPattern;
 
 static const unsigned short PACKET_TYPE = 0x6868;     // our lobby packet type ("hh")
 static const size_t MAX_HAT_FILE = 256 * 1024;        // a hat .spr is ~5–30 KB
@@ -122,7 +130,9 @@ static void sendToSlot(int slot, const json &j) {
     std::string p = packet(j);
     callHostUnicast(g_hostUnicast, g_hostSlot, slot, p.data(), p.size());
 }
-static void sendToAll(const json &j) {
+// W:A's broadcast reaches *every* client – also players without wkHatFun, whom our packet type drops
+// from the room (0.5.3). Not used any more: the host sends to each slot that knocked instead.
+[[maybe_unused]] static void sendToAll(const json &j) {
     if (!isHost()) return;
     std::string p = packet(j);
     callHostBroadcast(g_hostBroadcast, g_hostSlot, p.data(), p.size());
@@ -469,7 +479,6 @@ static void want(const std::string &hash, int fromSlot, const std::string &nick 
 // while W:A is still admitting a machine, a packet type it doesn't know counts as a protocol
 // error and drops the player (found by WormForge, crates/engine/src/transfer.rs, MIT).
 static const int HOST_SLOTS = 6, SLOT_STRIDE = 0x19118, SLOT_STATE = 0x25C, CONNECTED = 3;
-static const DWORD SETTLE_MS = 3000;
 struct Peer { DWORD seen = 0; bool greeted = false; };
 static Peer g_peers[HOST_SLOTS];
 static bool g_inLobby = false;                      // never send anything during a match
@@ -504,7 +513,8 @@ static void broadcastTable() {
     json players = json::array();
     players.push_back(ownInfo());
     for (auto &[slot, info] : g_players) players.push_back(info);
-    sendToAll({{"type", "Table"}, {"module", MODULE}, {"players", players}});
+    json table = {{"type", "Table"}, {"module", MODULE}, {"players", players}};
+    for (auto &[slot, info] : g_players) sendToSlot(slot, table);   // only slots that knocked + sent Info
 }
 
 static void greet(int slot, const char *why) {
@@ -819,7 +829,7 @@ static void refreshLobby() {
     try { refresh(g_lobbyScreen); } catch (...) {}
 }
 
-// Timer on the lobby thread (every 200 ms): greet slots that have settled, forget slots that left.
+// Timer on the lobby thread (every 200 ms): the client's knock; the host forgets slots that left.
 static void CALLBACK syncTick(HWND, UINT, UINT_PTR, DWORD) {
     if (!g_inLobby) return;
     DWORD now = GetTickCount();
@@ -852,9 +862,10 @@ static void CALLBACK syncTick(HWND, UINT, UINT_PTR, DWORD) {
                     refreshLobby();
                 }
                 p = Peer();
-            } else if (p.seen && !p.greeted && now - p.seen >= SETTLE_MS) {
-                greet(slot, "settled");                 // clients without knock (wkHatFun ≤ 0.5.1)
             }
+            // No greeting without a knock: a slot that never knocked may run W:A without wkHatFun,
+            // and our packet type would drop it from the room (0.5.3). Clients ≤ 0.5.1 don't knock
+            // and simply get no hats from this host any more.
         }
     } catch (...) { logf("sync: timer error\n"); }
 }
@@ -1008,10 +1019,7 @@ _hookGameChat:
 )");
 
 static void hookFn(const char *name, DWORD target, void *detour, void **original, bool &ok) {
-    if (!target || MH_CreateHook((void *)target, detour, original) != MH_OK || MH_EnableHook((void *)target) != MH_OK) {
-        logf("sync: hook %s FAILED\n", name);
-        ok = false;
-    }
+    if (!wk::createEnableHook(name, target, detour, original)) ok = false;
 }
 
 void syncGameStarted() { g_inLobby = false; }

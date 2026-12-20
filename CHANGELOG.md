@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.5.3-alpha – 2026-12-20
+
+- **Safer towards players without wkHatFun**: a player without the module kept being dropped from a
+  wkHatFun host's room (FoxHound's report). I couldn't reproduce it here, but the host used to send
+  a greeting to every player after 3 s and the hat table to everybody. Now it only ever sends to
+  players that knocked first, one by one – a player without wkHatFun gets nothing from it.
+  Clients ≤ 0.5.1 don't knock, so they get no hats from a 0.5.3 host: please update.
+- `/hat` during a match could miss a team when the same teams played again after the lobby
+  (the per-worm cache outlived the match; worms can get the same memory address again). The cache
+  is now cleared at every match start. Lesson from wkBallisticHistory.
+- A sprite id that another module reuses at run time no longer counts as a worm sprite.
+
+Tested: a host with wkHatFun and clients *without* any WormKit (W:A 3.8.1 and 3.8, also over a
+deliberately bad connection) – nobody dropped; hat sync between two wkHatFun players still works.
+Thanks to FoxHound for the report.
+
 ## 0.5.2-alpha – 2026-12-10
 
 - **Hat sync starts right after joining**: a client with wkHatFun now knocks ~2 s after its lobby

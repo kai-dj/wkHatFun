@@ -1,7 +1,8 @@
 // wkHatFun – configuration: settings, hat catalogue and team hats (wkHatFun.ini next to the DLL),
 //            anchors (wkHatFun\anchors.txt); old team file User\Teams\wkHatFun-hats.ini still read
 #include "config.h"
-#include "log.h"
+#include "wk/ini.h"
+#include "wk/log.h"
 
 #include <algorithm>
 #include <windows.h>
@@ -21,11 +22,8 @@ std::map<std::string, std::vector<FrameMask>> g_masks;
 // Own parser instead of GetPrivateProfileString: team and worm names may contain non-ASCII
 // characters, and the file is meant to be edited as UTF-8.
 using IniSections = std::vector<std::pair<std::string, std::vector<std::pair<std::string, std::string>>>>;
-
-static std::string trim(const std::string &s) {
-    size_t a = s.find_first_not_of(" \t\r\n"), b = s.find_last_not_of(" \t\r\n");
-    return a == std::string::npos ? "" : s.substr(a, b - a + 1);
-}
+using wk::logf;
+using wk::trim;
 
 static IniSections readIni(const std::string &path) {
     IniSections out;

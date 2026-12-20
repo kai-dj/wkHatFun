@@ -37,9 +37,11 @@
 //    installation (finding the functions and switching the hooks on)
 #include "hooks.h"
 #include "config.h"
-#include "log.h"
-#include "scan.h"
 #include "sync.h"
+#include "wk/hook.h"
+#include "wk/log.h"
+#include "wk/mem.h"
+#include "wk/scan.h"
 
 #include <windows.h>
 #include <algorithm>
@@ -53,6 +55,9 @@
 #include "MinHook.h"
 
 namespace wkhat {
+
+using wk::logf;
+using wk::scanPattern;
 
 // ================================================================ sprite loading
 // __thiscall(display, palette, id, a4, vfs, fileName) – modelled as __fastcall with dummy EDX
@@ -97,6 +102,9 @@ static DWORD __fastcall hookLoadSprite(DWORD display, DWORD edx, int palette, in
         if (hat.sprite == fileName) hat.spriteId = id;
 
     auto it = g_anchors.find(fileName);
+    // An id that held a worm sprite before and now gets another file (other modules load sprites at run
+    // time under ids of their own) must stop counting as a worm sprite.
+    if (it == g_anchors.end() && id >= 0 && id < (int)g_anchorsById.size()) g_anchorsById[id] = nullptr;
     if (it != g_anchors.end() && id >= 0 && id < 0x10000) {
         if ((int)g_anchorsById.size() <= id) g_anchorsById.resize(id + 1, nullptr);
         g_anchorsById[id] = &it->second;
@@ -147,21 +155,12 @@ static int teamOf(BYTE *worm) {
 }
 
 // ---------------------------------------------------------------- debug: find names in memory
-// Number of readable bytes from p (within the current memory region), capped at `limit`.
-static size_t readableBytes(const BYTE *p, size_t limit) {
-    MEMORY_BASIC_INFORMATION mbi;
-    if (!VirtualQuery(p, &mbi, sizeof mbi) || mbi.State != MEM_COMMIT) return 0;
-    if (mbi.Protect & (PAGE_NOACCESS | PAGE_GUARD)) return 0;
-    size_t left = (const BYTE *)mbi.BaseAddress + mbi.RegionSize - p;
-    return left < limit ? left : limit;
-}
-
 static bool printable(BYTE c) { return c >= 0x20 && c < 0x7F; }
 
 // Logs printable strings (≥ 3 chars) inside [base, base+limit) and strings reached through
 // pointers stored there (one level deep) – used to locate team and worm names.
 static void dumpStrings(const char *label, const BYTE *base, size_t limit) {
-    size_t n = readableBytes(base, limit);
+    size_t n = wk::readable(base, limit);
     logf("dump %s %p (%u readable bytes)\n", label, base, (unsigned)n);
     for (size_t i = 0; i < n;) {
         size_t j = i;
@@ -173,7 +172,7 @@ static void dumpStrings(const char *label, const BYTE *base, size_t limit) {
     for (size_t off = 0; off + 4 <= n; off += 4) {
         const BYTE *p = *(const BYTE *const *)(base + off);
         if ((DWORD)p < 0x10000) continue;
-        size_t m = readableBytes(p, 64);
+        size_t m = wk::readable(p, 64);
         size_t k = 0;
         while (k < m && printable(p[k])) k++;
         if (k >= 3 && k < m && p[k] == 0)
@@ -545,7 +544,7 @@ _callProcessSprite:                 # cdecl(sprite, palette, data, fn) → Proce
 // (a colour another hat already brought in matches exactly and costs nothing)
 static int g_hatSlotsTaken = 0;
 static void fitPalette(BYTE *spr, long size, BYTE *pal) {
-    if (size < 12 || !pal || readableBytes(pal, 0x710) < 0x710) return;
+    if (size < 12 || !pal || wk::readable(pal, 0x710) < 0x710) return;
     int n = *(WORD *)(spr + 10);
     if (12 + 3 * n > size) return;
     int used = *(short *)(pal + 0x606), freeSlots = *(WORD *)(pal + 0x504);
@@ -631,7 +630,7 @@ static void logPalettes(const char *when) {
     for (int i = 1; i <= 3; i++) {
         BYTE *pal = *(BYTE **)(g_display + 0x311C + 4 * i);
         char b[64];
-        if (!pal || readableBytes(pal, 0x710) < 0x710) snprintf(b, sizeof b, "  #%d -", i);
+        if (!pal || wk::readable(pal, 0x710) < 0x710) snprintf(b, sizeof b, "  #%d -", i);
         else snprintf(b, sizeof b, "  #%d %p used %d free %d", i, pal, *(short *)(pal + 0x606), *(WORD *)(pal + 0x504));
         line += b;
     }
@@ -643,7 +642,7 @@ static void logPalettes(const char *when) {
 static void dumpSpritePalette() {
     if (!g_display) return;
     BYTE *pal = *(BYTE **)(g_display + 0x311C + 4);
-    if (!pal || readableBytes(pal, 0x710) < 0x710) return;
+    if (!pal || wk::readable(pal, 0x710) < 0x710) return;
     FILE *f = fopen((g_paths.dataDir + "\\log\\palette1.txt").c_str(), "w");
     if (!f) return;
     int used = *(short *)(pal + 0x606);
@@ -660,6 +659,10 @@ static void loadCustomHats(DWORD display, DWORD edx, int palette, int a4, int vf
     logf("custom hats into palette #%d\n", palette);
     syncGameStarted();
     g_matchTeams.clear();
+    // Worm objects of the last game are gone; a new worm may get the same address again. With the old entry
+    // (same names) updateWormInfo would return early – the team would be missing in g_matchTeams (/hat in a
+    // match) and an unnamed worm would keep the old hat for a few frames. (Per-match lesson from wkBallisticHistory.)
+    g_worms.clear();
     g_hatSlotsTaken = 0;
     if (!g_origOpenVfs) return;
     // Only hats somebody actually wears (our team list, what other players sent, the default and the
@@ -742,10 +745,10 @@ static void loadCustomHats(DWORD display, DWORD edx, int palette, int a4, int vf
 // x2, y2 – the box of the non-transparent pixels inside the cell).
 static std::map<std::string, std::vector<int>> g_frameTops;
 static void noteFrameTops(const char *file, BYTE *sprite) {
-    if (readableBytes(sprite, 0x70) < 0x70) return;
+    if (wk::readable(sprite, 0x70) < 0x70) return;
     int cellH = *(WORD *)(sprite + 0x0E), n = *(WORD *)(sprite + 0x16);
     BYTE *table = *(BYTE **)(sprite + 0x28);
-    if (!table || n <= 0 || n > 4096 || readableBytes(table, 12 * n) < (size_t)(12 * n)) return;
+    if (!table || n <= 0 || n > 4096 || wk::readable(table, 12 * n) < (size_t)(12 * n)) return;
     std::vector<int> tops(n);
     for (int i = 0; i < n; i++) tops[i] = cellH / 2 - *(WORD *)(table + 12 * i + 6);
     g_frameTops[file] = std::move(tops);
@@ -777,7 +780,7 @@ static int labelLift(BYTE *worm, const Hat *hat) {
     int row = 17;
     if (g_labelRowTable) {
         BYTE *world = *(BYTE **)(worm + 0x2C), *game = world ? *(BYTE **)(world + 0x24) : nullptr;
-        bool bigFont = game && readableBytes(game + 0xF380, 4) == 4 && *(DWORD *)(game + 0xF380);
+        bool bigFont = game && wk::readable(game + 0xF380, 4) == 4 && *(DWORD *)(game + 0xF380);
         row = ((int *)g_labelRowTable)[bigFont ? 2 : 1];
     }
     double labelBottom = 25 - row / 2.0;
@@ -870,12 +873,12 @@ extern "C" void __cdecl onSpriteProcessed(BYTE *sprite) {
     if (!g_config.hideHeadwear || !g_loadingFile || !sprite) return;
     auto it = g_masks.find(g_loadingFile);
     if (it == g_masks.end()) return;
-    if (readableBytes(sprite, 0x70) < 0x70) { logf("mask %s: sprite object %p not readable\n", g_loadingFile, sprite); return; }
+    if (wk::readable(sprite, 0x70) < 0x70) { logf("mask %s: sprite object %p not readable\n", g_loadingFile, sprite); return; }
     int nframes = *(WORD *)(sprite + 0x16);
     BYTE *table = *(BYTE **)(sprite + 0x28), *data = *(BYTE **)(sprite + 0x64);
     logf("mask %s: sprite %p, %d frames, table %p, data %p (+0x60 %p, +0x68 %p)\n", g_loadingFile, sprite,
          nframes, table, data, *(void **)(sprite + 0x60), *(void **)(sprite + 0x68));
-    if (!table || !data || readableBytes(table, 12 * nframes) < (size_t)(12 * nframes)) return;
+    if (!table || !data || wk::readable(table, 12 * nframes) < (size_t)(12 * nframes)) return;
     int patched = 0;
     for (const FrameMask &m : it->second) {
         if (m.frame >= nframes) continue;
@@ -884,7 +887,7 @@ extern "C" void __cdecl onSpriteProcessed(BYTE *sprite) {
         int w = *(WORD *)(e + 8) - *(WORD *)(e + 4), h = *(WORD *)(e + 10) - *(WORD *)(e + 6);
         BYTE *px = data + off;
         size_t size = (size_t)m.w * m.h;
-        bool readable = w == m.w && h == m.h && readableBytes(px, size) == size;
+        bool readable = w == m.w && h == m.h && wk::readable(px, size) == size;
         unsigned crc = readable ? shapeCrc(px, size) : 0;
         if (!readable || crc != m.crc) {
             logf("  frame %d: offset 0x%lX size %dx%d (expected %dx%d), crc %08X (expected %08X) – NOT patched; "
@@ -902,11 +905,7 @@ extern "C" void __cdecl onSpriteProcessed(BYTE *sprite) {
 
 // ================================================================ installation
 static void hook(const char *name, DWORD target, void *detour, void **original) {
-    if (!target) return;
-    if (MH_CreateHook((void *)target, detour, original) == MH_OK && MH_EnableHook((void *)target) == MH_OK)
-        logf("hook %-26s active\n", name);
-    else
-        logf("hook %-26s FAILED\n", name);
+    wk::createEnableHook(name, target, detour, original);
 }
 
 // Patterns: the bytes at the start of each game function; mask 'x' = this byte must match, '?' = any
@@ -960,7 +959,7 @@ void installHooks() {
     if (addrWormLabels) {
         // "mov edx, [edx*4 + table]" at +0x32: the 4 bytes at +0x35 are the address of the row heights
         DWORD table = *(DWORD *)(addrWormLabels + 0x35);
-        if (readableBytes((BYTE *)table, 12) == 12) {
+        if (wk::readable((BYTE *)table, 12) == 12) {
             g_labelRowTable = table;
             logf("label row heights at 0x%08lX: %d / %d px\n", table, ((int *)table)[1], ((int *)table)[2]);
         }

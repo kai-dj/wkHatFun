@@ -8,24 +8,18 @@
 
 #include "config.h"
 #include "hooks.h"
-#include "log.h"
 #include "MinHook.h"
 #include "version.h"
+#include "wk/ini.h"
+#include "wk/log.h"
 
 using namespace wkhat;
-
-static std::string moduleDir(HINSTANCE self) {
-    char path[MAX_PATH] = "";
-    GetModuleFileNameA(self, path, sizeof path);
-    std::string p(path);
-    size_t slash = p.find_last_of("\\/");
-    return slash == std::string::npos ? "." : p.substr(0, slash);
-}
+using wk::logf;
 
 BOOL WINAPI DllMain(HINSTANCE self, DWORD reason, LPVOID) {
     if (reason == DLL_PROCESS_ATTACH) {
-        loadConfig(moduleDir(self));            // wkHatFun.ini next to the DLL
-        logOpen(g_paths.dataDir.c_str());
+        loadConfig(wk::dllDir(self));           // wkHatFun.ini next to the DLL
+        wk::logOpenInSubdir(g_paths.dataDir.c_str(), "log", "wkHatFun.log", "wkHatFun.log");
         logf("wkHatFun " WKHATFUN_VERSION " loaded\n");
         logConfig();
         loadTeamHats(g_paths.teamHats);
@@ -37,7 +31,7 @@ BOOL WINAPI DllMain(HINSTANCE self, DWORD reason, LPVOID) {
         else
             logf("MinHook initialisation failed – no hooks installed\n");
     } else if (reason == DLL_PROCESS_DETACH) {
-        logClose();
+        wk::logClose();
     }
     return TRUE;
 }

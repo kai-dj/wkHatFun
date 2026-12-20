@@ -1,7 +1,7 @@
 # build output
 dll/build/
 # MinHook checkout (see README → Building)
-third_party/
+third_party/minhook/
 # copied from your own W:A installation by tools/setup.py – Team17 files, never commit
 game/
 # generated from your own game files by tools/export_editor.py – Team17 graphics, never commit

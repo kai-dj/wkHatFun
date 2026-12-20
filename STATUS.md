@@ -1,4 +1,4 @@
-# Status – alpha (0.5.2-alpha)
+# Status – alpha (0.5.3-alpha)
 
 Short version: hats are drawn on worms in game, follow the worm through most animations, and can be
 assigned per team and per worm; other wkHatFun players in the lobby see your hats (hat sync). The hat *positions* are hand-placed for every worm animation (since 0.5.0: all 9,425 frames).
@@ -117,7 +117,7 @@ checked by a human (aik):
 | `tools/export_editor.py`, `export_anchors.py`, `brows.py`, `families.py`, `motion.py`, `spin.py` | 👀 | AI-written, but calibrated against and adapted to aik's manual work (hand-marked frames, family corrections); outputs checked in the editor and in game |
 | Hat `mushroom-helmet`, `purple-top-hat`, `party-top-hat` | 👀 | shapes from aik's Worms Reloaded favourites, shrunk to game size and recoloured to the W:A palette (colours chosen by aik) |
 | Hats `black-top-hat`, `bobble-hat(-green)`, `pirate-hat`, `crown`, `wizard-hat` | 👀 | aik's picks (pirate captain, second bobble hat …), drawn from scratch by script (`hats/source/*.py`), checked by aik in game |
-| Hat sync (`dll/src/sync.cpp`, sprite id handling in `hooks.cpp`) | ✅ | AI-written to aik's spec, tested by aik with two games (transfer, own and web-made hats, several rounds, leaving and rejoining) and over a deliberately bad connection (`netsim`); code reviewed by aik (0.5.2) |
+| Hat sync (`dll/src/sync.cpp`, sprite id handling in `hooks.cpp`) | ✅ | AI-written to aik's spec, tested by aik with two games (transfer, own and web-made hats, several rounds, leaving and rejoining) and over a deliberately bad connection (`netsim`); code reviewed by aik (0.5.2); the 0.5.3 change (host only talks to players that knocked) not yet read by aik, tested with two games |
 | Web hat maker (`hatmaker/`) | 👀 | vibe-coded; output compared with `hatgen.py` + `hat2spr.py`, used by aik to make the tin foil hat, checked in game. 0.4.0 pivot sliders + zip download (`zip.js`): checked by aik before release, not used for a real hat yet |
 | Hat `tinfoil-hat` | 👀 | idea by FoxHound (TUS); drawn by script (`hats/source/tinfoil-hat.py`), made into a sprite by aik with the web hat maker, checked in game |
 | `tools/pixelhat.py` | 🤖 | pixel-exact variant of hatgen; used once for a test; aik had a quick look |

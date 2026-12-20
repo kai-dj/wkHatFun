@@ -89,6 +89,11 @@ NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
+## wkcommon (third_party/wkcommon)
+
+Small shared helpers for WormKit modules (log, pattern scan, ini, hooks, lobby announcement) from
+aik's wkToolbox (MIT, credits in its README). Bundled as a copy so the DLL builds on its own.
+
 ## JSON for Modern C++ (nlohmann/json 3.10.5)
 
 `dll/src/json.hpp`, used for the hat sync messages. https://github.com/nlohmann/json
